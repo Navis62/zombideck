@@ -309,15 +309,15 @@ const INVADER_EDDIE_ART = {
 const INVADER_XENO_ART = {
   biter: require('../../assets/invader/zombies/biter-official.png'), // restored from the French printed card
   worker: require('../../assets/invader/zombies/xeno-worker-official.jpg'),
-  tank: require('../../assets/invader/zombies/xeno-tank-official.jpg'),
+  tank: require('../../assets/invader/zombies/xeno-tank-official.png'),
   hunter: require('../../assets/invader/zombies/xeno-hunter-official.jpg'),
   drillerWorker: require('../../assets/invader/zombies/driller-worker-official.jpg'),
   drillerTank: require('../../assets/invader/zombies/driller-tank-official.jpg'),
   drillerHunter: require('../../assets/invader/zombies/driller-hunter-official.jpg'),
   drillerBlitzer: require('../../assets/invader/zombies/driller-blitzer-official.jpg'),
   flinger: require('../../assets/invader/zombies/flinger-official.jpg'),
-  seekerWorker: require('../../assets/invader/zombies/seeker-worker-official.jpg'), // cut from the printed card
-  xenomoth: require('../../assets/invader/zombies/xenomoth-official.jpg'), // cut from the printed card
+  seekerWorker: require('../../assets/invader/zombies/seeker-worker-official.png'),
+  xenomoth: require('../../assets/invader/zombies/xenomoth-official.png'),
 } satisfies Partial<Record<InvaderXeno, ImageSourcePropType>>;
 
 const STEPMOTHER_ART = require('../../assets/invader/abominations/stepmother-abomination-official.png');
@@ -334,27 +334,24 @@ const INVADER_ABOMINATION_ART = {
   shadow: require('../../assets/invader/abominations/shadow-abomination-official.jpg'),
   stomper: require('../../assets/invader/abominations/stomper-abomination-official.jpg'),
   widowmaker: require('../../assets/invader/abominations/widowmaker-abomination-official.jpg'),
-  broodMother: require('../../assets/invader/abominations/brood-mother-abomination-official.jpg'),
+  broodMother: require('../../assets/invader/abominations/brood-mother-abomination-official.png'),
   xeniumHorror: require('../../assets/invader/abominations/xenium-horror-abomination-official.jpg'),
-  thraex: require('../../assets/invader/abominations/thraex-abomination-official.jpg'), // cut from the printed card
-  gutslug: require('../../assets/invader/abominations/gutslug-abomination-official.jpg'), // cut from the printed card
+  thraex: require('../../assets/invader/abominations/thraex-abomination-official.png'),
+  gutslug: require('../../assets/invader/abominations/gutslug-abomination-official.png'),
   stepmother: STEPMOTHER_ART,
-  shaila: require('../../assets/invader/abominations/shaila-abomination-official.jpg'), // cut from the printed card
-  synkrasis: require('../../assets/invader/abominations/synkrasis-official.jpg'), // cut from the printed card
-  dimbutcher: require('../../assets/invader/abominations/dimbutcher-abomination-official.jpg'), // cut from the printed card
+  shaila: require('../../assets/invader/abominations/shaila-abomination-official.png'),
+  synkrasis: require('../../assets/invader/abominations/synkrasis-abomination-official.png'),
+  dimbutcher: require('../../assets/invader/abominations/dimbutcher-abomination-official.png'),
 } satisfies Partial<Record<InvaderAbomination, ImageSourcePropType>>;
 
+/** Cut-outs restored from the printed cards: with no scenery of their own, they stand on the card's background, without the red veil. */
+const INVADER_CUTOUTS: ReadonlySet<ArtSubject> = new Set([
+  'biter', 'tank', 'seekerWorker', 'xenomoth', 'broodMother', 'thraex', 'gutslug', 'shaila', 'synkrasis', 'dimbutcher', 'stepmother',
+  ...(Object.keys(INVADER_EDDIE_ART) as ArtSubject[]),
+]);
+export const isInvaderCutout = (subject: ArtSubject) => INVADER_CUTOUTS.has(subject);
+
 const INVADER_OFFICIAL: Partial<Record<ArtSubject, ImageSourcePropType>> = { ...INVADER_XENO_ART, ...INVADER_ABOMINATION_ART };
-
-// Abomination windows and Eddie canvases are about 6:5.
-const INVADER_ABOMINATION_RATIO = 6 / 5;
-
-// Pictures cut from a printed card (840 x 700) are sharp in their top 63 % and blurred dark red below, meant to sit behind
-// the rule box: `scale` them and move them `down` until the sharp edge falls behind the box.
-const INVADER_BLURRED_FILL: Partial<Record<ArtSubject, { scale: number; down: `${number}%` }>> = {
-  shaila: { scale: 1.15, down: '5%' },
-  dimbutcher: { scale: 1.15, down: '5%' },
-};
 
 const INVADER_ART: Record<InvaderXeno | InvaderAbomination, ImageSourcePropType> = {
   ...INVADER_XENO_ART,
@@ -463,8 +460,6 @@ const WIDE_RATIO = 1;
 const CUTOUT_WIDE_ZOOM = 1.08;
 const DRAWN_ZOOM = 1.12;
 const INVADER_XENO_ZOOM = 1.12;
-/** Used when `INVADER_BLURRED_FILL` sets no scale. */
-const INVADER_ABOMINATION_ZOOM = 1.1;
 /** Share of the window width a drawn illustration overflows on each side, to hide its torn border. */
 const FILL_BLEED = 0.06;
 const CARD_RATIO = 88 / 63;
@@ -599,6 +594,7 @@ export function ZombieFigure({
       </>
     );
   }
+  if (isInvaderCutout(subject)) return <Image source={source} style={styles.fullFigure} resizeMode="contain" />;
   if (subject === 'translucent') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
   if (anchor === 'card') {
     const scaled = width * CARD_DRAWING.oversize;
@@ -617,18 +613,8 @@ export function ZombieFigure({
   if (anchor === 'fill') {
     const official = INVADER_OFFICIAL[subject];
     if (official) {
-      // A landscape Abomination hangs from the top over the red backdrop; a portrait Xeno covers the window.
-      if (subject in INVADER_ABOMINATION_ART) {
-        const fit = INVADER_BLURRED_FILL[subject];
-        const wide = fit?.scale ?? INVADER_ABOMINATION_ZOOM;
-        return (
-          <Image
-            source={official}
-            style={[styles.topFigure, { aspectRatio: INVADER_ABOMINATION_RATIO, width: `${wide * 100}%`, left: `${((1 - wide) / 2) * 100}%`, top: fit?.down ?? 0 }]}
-            resizeMode="cover"
-          />
-        );
-      }
+      // An Abomination's rule is on the back, so its render covers the whole window; a Xeno's is enlarged from the top.
+      if (subject in INVADER_ABOMINATION_ART) return <Image source={official} style={styles.fullFigure} resizeMode="cover" />;
       return <Image source={official} style={[styles.fullFigure, { transform: [{ scale: INVADER_XENO_ZOOM }], transformOrigin: 'center top' }]} resizeMode="cover" />;
     }
     return (
@@ -660,6 +646,5 @@ export function ZombieFigure({
 // `figure` overflows its panel so the printed cream border is trimmed.
 const styles = StyleSheet.create({
   fullFigure: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
-  topFigure: { position: 'absolute', top: 0, left: 0, width: '100%', height: 'auto' },
   figure: { position: 'absolute', top: '-2%', left: '-4%', width: '108%', height: '104%' },
 });

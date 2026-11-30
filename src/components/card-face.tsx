@@ -9,7 +9,7 @@ import { MODERN_FOOTER_SIZE, MODERN_FOOTER_TEXT, MODERN_HEADER_SIZE, MODERN_PAPE
 import { modernTextSize } from '@/components/modern-text';
 import { SCROLL_TRACKING } from '@/components/scroll-guard';
 import { COUNT_LABEL_STRIP, WESTERN_PARTS } from '@/components/western-parts';
-import { type ArtSubject, artSubject, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernTextCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
+import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernTextCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
 import { ABOMINATIONS, BOSS_RULE_IDS, type BossRuleId, NAMED_NECROMANCERS, NAMED_ZOMBIES, PLAIN_RULE_NECROMANCERS } from '@/data/fantasy';
 import { type BossName, isBossName, isModernAbomination, isWesternAbomination } from '@/data/threat';
 import { DANGER_LEVELS } from '@/game/engine';
@@ -82,23 +82,6 @@ const WESTERN_RULE_TEXT = { top: 0.665, height: 0.32, left: 0.07, width: 0.86 };
 const WESTERN_EXTRA_FOOTER = { top: 0.89, height: 0.075 };
 const WESTERN_EXTRA_PLANK = { top: 0.865, height: 0.135 };
 const WESTERN_LABEL_ONE_LINE_CHARS = 10;
-// A rule's fit is decided outside the layout (`cardHasBack`), so it is estimated from the smallest readable size (10 design px on a 12.5 px line).
-const WESTERN_PANEL_LINE = 12.5;
-const WESTERN_PANEL_CHARS_PER_LINE = 34;
-const WESTERN_PANEL_PADDING = 12;
-const WESTERN_HEADER_TALLEST = 84;
-const panelChars = (height: number) => Math.max(0, Math.floor((height - WESTERN_PANEL_PADDING) / WESTERN_PANEL_LINE)) * WESTERN_PANEL_CHARS_PER_LINE;
-const westernPanelChars = (boss?: WesternAbomination) => {
-  const cardHeight = (DESIGN_WIDTH * 88) / 63;
-  return panelChars(boss ? cardHeight - WESTERN_HEADER_TALLEST - DESIGN_WIDTH / westernWindow(boss).ratio : cardHeight * WESTERN_RULE_TEXT.height);
-};
-// A named Abomination's panel shows its printed rule alone; the text card's panel shows its whole text.
-const westernFits = (footer: string, t: Translate, boss?: WesternAbomination) =>
-  (boss ? t(`card.${boss}Rule`) : footer).length <= westernPanelChars(boss);
-const westernBossOf = (card: ZombieCard, reveal?: Reveal): WesternAbomination | undefined => {
-  const named = revealedAbomination(card, reveal);
-  return named && isWesternAbomination(named) ? named : undefined;
-};
 
 const westernGlow = (s: number) => ({ textShadowColor: WESTERN_COLORS.inkGlow, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 3 * s });
 
@@ -516,16 +499,11 @@ export function cardHasBack(card: ZombieCard, danger: DangerLevel, t: Translate,
   const shown = asRevealed(card, reveal);
   const { footer } = cardText(shown, danger, t, reveal);
   const printed = isFantasyCard(shown) && revealedName(reveal) && (shown.kind === 'bossCall' || shown.kind === 'necromancer');
-  if (isInvaderCard(shown) && shown.kind !== 'xeno' && shown.kind !== 'xenoExtra') return false;
-  // A Western rule stays on the front as long as it fits its panel; an Extra Activation line is short anyway.
-  if (isWesternCard(shown) && shown.kind !== 'westernExtra') return !!footer && !westernFits(footer, t, westernBossOf(shown, reveal));
   return !!footer && (!isShort(footer) || !!printed);
 }
 
 export const bossHasBack = (reveal: Reveal, t: Translate): boolean => {
   const { footer } = bossFaceText(reveal, t);
-  const named = revealedName(reveal);
-  if (named && isWesternAbomination(named)) return !!footer && !westernFits(footer, t, named);
   return !!footer && !isShort(footer);
 };
 
@@ -873,8 +851,9 @@ function InvaderFace({ card, danger, text, footerOnFront }: { card: InvaderCard;
   const fonts = invaderFonts(language);
   const current = cardDisplay === 'current';
   const extra = card.kind === 'xenoExtra';
+  const cutout = isInvaderCutout(card.zombie);
   const hasLevels = card.kind === 'xeno' || extra;
-  const rule = !extra && (!hasLevels || footerOnFront) ? text.footer : undefined;
+  const rule = !extra && footerOnFront ? text.footer : undefined;
   const number = card.id.slice(-3);
   const cyrillic = language === 'ru' || language === 'uk';
   const ruleSize = rule
@@ -891,10 +870,10 @@ function InvaderFace({ card, danger, text, footerOnFront }: { card: InvaderCard;
   return (
     <View style={[styles.face, styles.invaderFace]} {...readerProps(text, announced)}>
       <Image source={INVADER_PARTS.background} style={styles.invaderLayer} resizeMode="stretch" />
-      <View style={styles.invaderBackdrop} />
+      {!cutout && <View style={styles.invaderBackdrop} />}
       <View style={styles.invaderArt}>
         <ZombieFigure subject={card.zombie} anchor="fill" />
-        <View style={styles.invaderArtTint} />
+        {!cutout && <View style={styles.invaderArtTint} />}
       </View>
       <Image source={INVADER_PARTS.frame} style={styles.invaderLayer} resizeMode="stretch" />
       <Image source={INVADER_PARTS.hazardBand} style={styles.invaderHazard} resizeMode="stretch" />
