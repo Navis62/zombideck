@@ -398,84 +398,84 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language.
+Play Console, 500 characters per language. Release name: `1.3.1`.
 
 <en-US>
-New: the Western universe (Zombicide: Undead or Alive). The core box, the Long-Dead Walkers and a deck of named Abominations, with Gears & Guns, Running Wild and the Iron Maiden Eddies.
-• Modern: official art, cards drawn like the printed ones
-• Danny Trejo tracked in “On the board”: the card shows the choice that applies, and the Trejobomination counts as an Abomination
-• SPAM is its own card; card texts corrected
-• Abominations and Necromancers stay on the board until removed
+Fixes and improvements:
+• Invader and Western: long rules are now on the back of the card
+• Invader: artwork restored from the printed cards
+• Fantasy: Eternal Empire is played as an expansion of White Death
+• Fantasy: each box's own Abominations and Necromancers can be switched off in the boss menu
 </en-US>
 
 <fr-FR>
-Nouveau : l'univers Western (Zombicide: Undead or Alive). La boîte de base, les Long-Dead Walkers et un paquet d'Abominations nommées, avec Gears & Guns, Running Wild et les Eddies d'Iron Maiden.
-• Moderne : art officiel, cartes comme les imprimées
-• Danny Trejo suivi dans « Sur le plateau » : la carte indique le choix applicable, et la Trejobomination compte comme une Abomination
-• SPAM a sa propre carte ; textes corrigés
-• Abominations et Nécromanciens restent sur le plateau jusqu'au retrait
+Corrections et améliorations :
+• Invader et Western : les règles longues passent au dos de la carte
+• Invader : illustrations restaurées d'après les cartes imprimées
+• Médiéval-fantastique : Eternal Empire se joue comme extension de White Death
+• Médiéval-fantastique : les Abominations et Nécromanciens de chaque boîte se désactivent dans le menu des boss
 </fr-FR>
 
 <de-DE>
-Neu: das Western-Universum (Zombicide: Undead or Alive). Die Grundbox, die Long-Dead Walkers und ein Stapel benannter Monstren, mit Gears & Guns, Running Wild und den Iron-Maiden-Eddies.
-• Moderne: offizielle Bilder, Karten wie gedruckt
-• Danny Trejo unter „Auf dem Spielplan“: Die Karte zeigt die geltende Wahl, das Trejomonstrum zählt als Monstrum
-• SPAM ist eine eigene Karte; Kartentexte korrigiert
-• Monstren und Nekromanten bleiben auf dem Plan, bis du sie entfernst
+Korrekturen und Verbesserungen:
+• Invader und Western: Lange Regeln stehen jetzt auf der Kartenrückseite
+• Invader: Bilder nach den gedruckten Karten wiederhergestellt
+• Fantasy: Eternal Empire wird als Erweiterung von White Death gespielt
+• Fantasy: Die eigenen Monstren und Nekromanten jeder Box lassen sich im Boss-Menü abschalten
 </de-DE>
 
 <es-ES>
-Novedad: el universo Western (Zombicide: Undead or Alive). La caja básica, los Long-Dead Walkers y un mazo de Abominaciones con nombre, con Gears & Guns, Running Wild y los Eddies de Iron Maiden.
-• Moderno: arte oficial, cartas como las impresas
-• Danny Trejo en «En el tablero»: la carta indica la opción que se aplica y la Trejobominación cuenta como Abominación
-• SPAM tiene su propia carta; textos corregidos
-• Abominaciones y Nigromantes siguen en el tablero hasta retirarlos
+Correcciones y mejoras:
+• Invader y Western: las reglas largas pasan al dorso de la carta
+• Invader: ilustraciones restauradas a partir de las cartas impresas
+• Fantasía: Eternal Empire se juega como expansión de White Death
+• Fantasía: las Abominaciones y Nigromantes propios de cada caja se pueden desactivar en el menú de jefes
 </es-ES>
 
 <it-IT>
-Novità: l'universo Western (Zombicide: Undead or Alive). La scatola base, i Long-Dead Walkers e un mazzo di Abomini con nome, con Gears & Guns, Running Wild e gli Eddie di Iron Maiden.
-• Moderno: illustrazioni ufficiali, carte come quelle stampate
-• Danny Trejo in «Sul tabellone»: la carta indica la scelta valida e il Trejobominio conta come Abominio
-• SPAM ha una carta tutta sua; testi corretti
-• Abomini e Negromanti restano sul tabellone finché non li rimuovi
+Correzioni e miglioramenti:
+• Invader e Western: le regole lunghe passano sul retro della carta
+• Invader: illustrazioni ripristinate dalle carte stampate
+• Fantasy: Eternal Empire si gioca come espansione di White Death
+• Fantasy: gli Abomini e i Negromanti di ogni scatola si possono disattivare nel menu dei boss
 </it-IT>
 
 <pl-PL>
-Nowość: świat Western (Zombicide: Undead or Alive). Podstawowe pudełko, Long-Dead Walkers i talia nazwanych Abominacji, z Gears & Guns, Running Wild i Eddiemi z Iron Maiden.
-• Współczesność: oficjalne ilustracje, karty jak drukowane
-• Danny Trejo w „Na planszy”: karta pokazuje obowiązujący wybór, a Trejominacja liczy się jako Abominacja
-• SPAM ma własną kartę; poprawione teksty
-• Abominacje i Nekromanci zostają na planszy, dopóki ich nie usuniesz
+Poprawki i ulepszenia:
+• Invader i Western: długie zasady są teraz na rewersie karty
+• Invader: ilustracje odtworzone z drukowanych kart
+• Fantasy: Eternal Empire gra się jako dodatek do White Death
+• Fantasy: własne Abominacje i Nekromantów każdego pudełka można wyłączyć w menu bossów
 </pl-PL>
 
 <pt-BR>
-Novidade: o universo Western (Zombicide: Undead or Alive). A caixa básica, os Long-Dead Walkers e um baralho de Abominações nomeadas, com Gears & Guns, Running Wild e os Eddies de Iron Maiden.
-• Moderno: arte oficial, cartas como as impressas
-• Danny Trejo em “No tabuleiro”: a carta mostra a escolha que vale e a Trejobominação conta como Abominação
-• SPAM tem carta própria; textos corrigidos
-• Abominações e Necromantes ficam no tabuleiro até você removê-los
+Correções e melhorias:
+• Invader e Western: as regras longas agora ficam no verso da carta
+• Invader: ilustrações restauradas a partir das cartas impressas
+• Fantasia: Eternal Empire é jogada como expansão de White Death
+• Fantasia: as Abominações e Necromantes de cada caixa podem ser desativados no menu de chefes
 </pt-BR>
 
 <ru-RU>
-Новое: мир Western (Zombicide: Undead or Alive). Базовая коробка, Long-Dead Walkers и колода именных отродий, с Gears & Guns, Running Wild и Эдди из Iron Maiden.
-• Современность: официальные иллюстрации, карты как печатные
-• Дэнни Трехо в «На поле»: карта показывает подходящий выбор, а Трехотродье считается отродьем
-• У SPAM своя карта; тексты исправлены
-• Отродья и некроманты остаются на поле, пока вы их не уберёте
+Исправления и улучшения:
+• Invader и Western: длинные правила теперь на обороте карты
+• Invader: иллюстрации восстановлены по печатным картам
+• Фэнтези: Eternal Empire играется как дополнение к White Death
+• Фэнтези: собственных отродий и некромантов каждой коробки можно отключить в меню боссов
 </ru-RU>
 
 <uk>
-Нове: світ Western (Zombicide: Undead or Alive). Базова коробка, Long-Dead Walkers і колода іменних потвор, з Gears & Guns, Running Wild та Едді з Iron Maiden.
-• Сучасність: офіційні ілюстрації, карти як друковані
-• Danny Trejo в «На полі»: карта показує чинний вибір, а Trejobomination вважається потворою
-• У SPAM своя карта; тексти виправлено
-• Потвори й некроманти залишаються на полі, поки ви їх не приберете
+Виправлення та покращення:
+• Invader і Western: довгі правила тепер на звороті карти
+• Invader: ілюстрації відновлено за друкованими картами
+• Фентезі: «Нескорена Імперія» грається як доповнення до «Білої смерті»
+• Фентезі: власних потвор і некромантів кожної коробки можна вимкнути в меню босів
 </uk>
 
 <cs-CZ>
-Novinka: svět Western (Zombicide: Undead or Alive). Základní krabice, Long-Dead Walkers a balíček pojmenovaných zrůd, s Gears & Guns, Running Wild a Eddie z Iron Maiden.
-• Moderní svět: oficiální ilustrace, karty jako tištěné
-• Danny Trejo v „Na desce“: karta ukazuje platnou volbu a Trejobomination se počítá jako zrůda
-• SPAM má vlastní kartu; opravené texty
-• Zrůdy a nekromanti zůstávají na desce, dokud je neodstraníte
+Opravy a vylepšení:
+• Invader a Western: dlouhá pravidla jsou nyní na rubu karty
+• Invader: ilustrace obnoveny podle tištěných karet
+• Fantasy: Věčné císařství se hraje jako rozšíření Bílé smrti
+• Fantasy: vlastní zrůdy a nekromanty každé krabice lze vypnout v nabídce bossů
 </cs-CZ>
