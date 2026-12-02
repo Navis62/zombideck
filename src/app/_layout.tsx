@@ -8,7 +8,7 @@ import { Button } from '@/components/button';
 import { AppProvider, useApp } from '@/game/store';
 import { deviceLanguage } from '@/i18n/device-language';
 import { translator } from '@/i18n/translations';
-import { COLORS, FANTASY_FONT_FILES, INVADER_FONT_FILES, WESTERN_FONT_FILES } from '@/theme';
+import { COLORS, FANTASY_FONT_FILES, INVADER_FONT_FILES, MARVEL_FONT_FILES, WESTERN_FONT_FILES } from '@/theme';
 
 // Splash stays up until the card fonts load, so no card flashes in a fallback face.
 SplashScreen.preventAutoHideAsync();
@@ -35,7 +35,7 @@ function Navigator() {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({ ...WESTERN_FONT_FILES, ...INVADER_FONT_FILES, ...FANTASY_FONT_FILES });
+  const [fontsLoaded, fontError] = useFonts({ ...WESTERN_FONT_FILES, ...INVADER_FONT_FILES, ...FANTASY_FONT_FILES, ...MARVEL_FONT_FILES });
   // A font that fails to load is not worth a blank app: the cards fall back to the system serif.
   const ready = fontsLoaded || fontError !== null;
   useEffect(() => {

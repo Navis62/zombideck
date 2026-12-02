@@ -33,7 +33,7 @@ export type RushZombie =
 export type ExtraZombie = 'walker' | 'runner' | 'fatty' | 'skinnerWalker' | 'skinnerRunner' | 'skinnerFatty';
 export type DangerLevel = 'blue' | 'yellow' | 'orange' | 'red';
 
-export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western';
+export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero';
 
 export type NamedModernAbomination =
   | 'hobomination'
@@ -401,7 +401,36 @@ export type WesternCard =
   /** All zombies of this type on Red, Orange and Yellow get an Activation; no one on Blue. */
   | (WesternBase & { kind: 'westernExtra'; zombie: WesternActivated });
 
-export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard;
+/** Spawn enemies of Marvel Zombies (S.H.I.E.L.D., Zombie Mode) and of the Resistance boxes (Hero Mode). */
+export type MarvelEnemy =
+  | 'trooper'
+  | 'guard'
+  | 'specialist'
+  | 'marvelWalker'
+  | 'marvelRunner'
+  | 'marvelBrute'
+  | 'hydraSoldier'
+  | 'sentinel';
+/** The Super Heroes (Zombie Mode) or Zombie Heroes (Hero Mode) the players draw from a physical deck. */
+export type MarvelHero = 'superHero' | 'zombieHero';
+export type MarvelAction = 'specialistAirdrop' | 'multipleManMultiplication' | 'overdrive' | 'troopersOpenFire';
+
+type MarvelBase = { id: string; setId: string };
+/** Card ids are `<setId>-<printed number on 3 digits>`; side decks (heroes, bystanders) stay physical. */
+export type MarvelCard =
+  | (MarvelBase & { kind: 'marvelSpawn'; enemy: MarvelEnemy; counts: SpawnCounts; rush?: true })
+  /** No levels: the players draw a hero from the physical Super Hero or Zombie Hero deck. */
+  | (MarvelBase & { kind: 'enemyHero'; hero: MarvelHero })
+  /** All enemies of this type on Red, Orange and Yellow get an Activation; no one on Blue. */
+  | (MarvelBase & { kind: 'marvelExtra'; enemy: MarvelEnemy | MarvelHero })
+  /** A spawn with a rule of its own; `enemy` and `counts` when it spawns by level. */
+  | (MarvelBase & { kind: 'marvelAction'; action: MarvelAction; enemy?: MarvelEnemy; counts?: SpawnCounts })
+  /** Escorted Bystander spawns Guards or Specialists with a Bystander; Hidden Bystander draws another card for the Zone. */
+  | (MarvelBase & { kind: 'bystanderCall'; call: 'escorted' | 'hidden'; enemy?: MarvelEnemy; counts?: SpawnCounts })
+  /** Enemy hero card of Galactus' box: one card per mode. */
+  | (MarvelBase & { kind: 'silverSurfer'; side: 'living' | 'zombie' });
+
+export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard;
 
 const FANTASY_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
   'levels',
@@ -420,6 +449,16 @@ export const isInvaderCard = (card: ZombieCard): card is InvaderCard => INVADER_
 const WESTERN_KINDS: ReadonlySet<ZombieCard['kind']> = new Set(['westernSpawn', 'westernAbomination', 'westernExtra']);
 export const isWesternCard = (card: ZombieCard): card is WesternCard => WESTERN_KINDS.has(card.kind);
 
+const MARVEL_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
+  'marvelSpawn',
+  'enemyHero',
+  'marvelExtra',
+  'marvelAction',
+  'bystanderCall',
+  'silverSurfer',
+]);
+export const isMarvelCard = (card: ZombieCard): card is MarvelCard => MARVEL_KINDS.has(card.kind);
+
 export type CardSet = {
   id: string;
   /** Expansions and promos are switched on in the options; the rest is always in the deck. */
@@ -430,6 +469,8 @@ export type CardSet = {
   requires?: string;
   /** Set taken out of the deck while this one is switched on. */
   replaces?: string;
+  /** A way to play, not an expansion: left out of "select all". */
+  mode?: true;
   /** Zombie expansion that dilutes the Abominations of the deck (see `scaled`). */
   addsZombies?: true;
   /** Upgrade kit Abominations: never switched on by hand, the deck takes the share of zombie expansions in play. */

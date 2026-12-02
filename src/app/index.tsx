@@ -63,6 +63,16 @@ const PLAYABLE: Record<UniverseId, Omit<Extract<Slide, { kind: 'playable' }>, 'k
     detail: 'universe.westernGame',
     art: require('../../assets/western/backgrounds/dusty-town.jpg'),
   },
+  marvelZombie: {
+    name: 'universe.marvelZombie',
+    detail: 'universe.marvelZombieGame',
+    art: require('../../assets/marvel/backgrounds/zombie-mode.jpg'),
+  },
+  marvelHero: {
+    name: 'universe.marvelHero',
+    detail: 'universe.marvelHeroGame',
+    art: require('../../assets/marvel/backgrounds/hero-mode.jpg'),
+  },
 };
 
 const UPCOMING: Record<UpcomingUniverse, TranslationKey> = {};

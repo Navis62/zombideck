@@ -9,7 +9,9 @@ import { MODERN_FOOTER_SIZE, MODERN_FOOTER_TEXT, MODERN_HEADER_SIZE, MODERN_PAPE
 import { modernTextSize } from '@/components/modern-text';
 import { SCROLL_TRACKING } from '@/components/scroll-guard';
 import { COUNT_LABEL_STRIP, WESTERN_PARTS } from '@/components/western-parts';
+import { MarvelFace, marvelRuleOnBack } from '@/components/marvel-face';
 import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernTextCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
+import { marvelModeOf } from '@/data/marvel';
 import { ABOMINATIONS, BOSS_RULE_IDS, type BossRuleId, NAMED_NECROMANCERS, NAMED_ZOMBIES, PLAIN_RULE_NECROMANCERS } from '@/data/fantasy';
 import { type BossName, isBossName, isModernAbomination, isWesternAbomination } from '@/data/threat';
 import { DANGER_LEVELS } from '@/game/engine';
@@ -25,6 +27,7 @@ import {
   type InvaderAbomination,
   type InvaderCard,
   type InvaderXeno,
+  type MarvelCard,
   type NamedModernAbomination,
   type NamedNecromancer,
   type TrejoChoice,
@@ -34,6 +37,7 @@ import {
   type WesternCard,
   isFantasyCard,
   isInvaderCard,
+  isMarvelCard,
   isWesternCard,
   NO_BOSS,
   NO_DECK,
@@ -42,7 +46,7 @@ import {
   type ZombieType,
 } from '@/game/types';
 import type { Translate, TranslationKey } from '@/i18n/translations';
-import { CARD_COLORS, DANGER_COLORS, FANTASY_COLORS, INVADER_COLORS, MODERN_COLORS, PRESSED, WESTERN_COLORS, fantasyFonts, invaderFonts, westernFonts } from '@/theme';
+import { CARD_COLORS, DANGER_COLORS, FANTASY_COLORS, INVADER_COLORS, MARVEL_COLORS, MODERN_COLORS, PRESSED, WESTERN_COLORS, fantasyFonts, invaderFonts, westernFonts } from '@/theme';
 
 // Printed top-down on the cards, red first.
 const PRINTED_LEVELS = [...DANGER_LEVELS].reverse();
@@ -387,6 +391,7 @@ function cardText(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: 
   if (isFantasyCard(card)) return withReveal(fantasyText(card, danger, t), reveal, t, card.kind !== 'necromancer');
   if (isInvaderCard(card)) return invaderText(card, danger, t);
   if (isWesternCard(card)) return westernText(card, danger, t, reveal);
+  if (isMarvelCard(card)) return marvelText(card, danger, t);
   const level = t(`danger.${danger}`);
   switch (card.kind) {
     case 'trejo':
@@ -498,6 +503,7 @@ export function BossFace({ reveal, width, universe, side = 'front', onFlip, zoom
 export function cardHasBack(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: Reveal): boolean {
   const shown = asRevealed(card, reveal);
   const { footer } = cardText(shown, danger, t, reveal);
+  if (isMarvelCard(shown)) return marvelRuleOnBack(shown, footer);
   const printed = isFantasyCard(shown) && revealedName(reveal) && (shown.kind === 'bossCall' || shown.kind === 'necromancer');
   return !!footer && (!isShort(footer) || !!printed);
 }
@@ -562,6 +568,46 @@ function westernText(card: WesternCard, danger: DangerLevel, t: Translate, revea
   }
 }
 
+function marvelText(card: MarvelCard, danger: DangerLevel, t: Translate): CardText {
+  const level = t(`danger.${danger}`);
+  const counted = (counts?: readonly number[]) => (counts ? `${level}: ${counts[DANGER_LEVELS.indexOf(danger)]}` : '');
+  switch (card.kind) {
+    case 'marvelSpawn':
+      return {
+        title: card.rush ? t('card.rushTitle', { zombies: t(`zombie.${card.enemy}.rush`) }) : t(`zombie.${card.enemy}.other`),
+        footer: card.rush ? t('card.rushRule') : card.enemy === 'sentinel' ? t('card.sentinelRule') : undefined,
+        spoken: counted(card.counts),
+      };
+    case 'enemyHero':
+      return { title: t(`card.${card.hero}`), spoken: '' };
+    case 'marvelExtra':
+      return { title: t('card.extra'), footer: t('card.extraRule'), spoken: `${level}: ${danger === 'blue' ? t('card.extraNobody') : t(`zombie.${card.enemy}.all`)}` };
+    case 'marvelAction':
+      return {
+        title: t(`card.${card.action}`),
+        footer: t(`card.${card.action}Rule`),
+        spoken: card.action === 'troopersOpenFire' ? `${t('card.sidearm')}: ${SIDEARM_PROFILE}` : counted(card.counts),
+      };
+    case 'bystanderCall':
+      return {
+        title: t(card.call === 'escorted' ? 'card.escortedBystander' : 'card.hiddenBystander'),
+        footer: t(card.call === 'escorted' ? 'card.escortedBystanderRule' : 'card.hiddenBystanderRule'),
+        spoken: counted(card.counts),
+      };
+    case 'silverSurfer':
+      return { title: t('zombie.silverSurfer.one'), footer: t(card.side === 'living' ? 'card.silverSurferLivingRule' : 'card.silverSurferZombieRule'), spoken: '' };
+  }
+}
+
+// Printed in the Sidearm box of Troopers Open Fire!: Range, dice, Accuracy.
+const SIDEARM_PROFILE = '0-1, 1, 5+';
+
+function MarvelCardFace({ card, danger, text, zoomButton }: { card: MarvelCard; danger: DangerLevel; text: CardText; zoomButton?: boolean }) {
+  const { scale } = useContext(CardStyle);
+  const announced = useContext(CardAnnounced);
+  return <MarvelFace card={card} danger={danger} text={text} scale={scale} reader={readerProps(text, announced)} zoomButton={zoomButton} />;
+}
+
 const extraLine = (zombie: ExtraZombie | InvaderXeno | WesternActivated, at: DangerLevel, t: Translate) =>
   at === 'blue' ? t('card.extraNobody') : t(`zombie.${zombie}.all`);
 
@@ -577,6 +623,7 @@ function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOu
 
   if (isFantasyCard(card)) return <FantasyFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
   if (isInvaderCard(card)) return <InvaderFace card={card} danger={danger} text={text} footerOnFront={footerOnFront} />;
+  if (isMarvelCard(card)) return <MarvelCardFace card={card} danger={danger} text={text} zoomButton={zoomButton} />;
   if (isWesternCard(card)) return <WesternFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
 
   return <ModernCardFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} zoomButton={zoomButton} trejoOutcome={trejoOutcome} />;
@@ -1378,18 +1425,22 @@ function CardHeader(props: { card?: ZombieCard; title: string; color: Colors; ba
 function headerFor(card: ZombieCard): Colors {
   if (isFantasyCard(card)) return FANTASY_HEADER;
   if (isInvaderCard(card)) return card.kind === 'xenoExtra' ? CARD_COLORS.extra : INVADER_COLORS.header;
+  if (isMarvelCard(card)) return card.kind === 'marvelExtra' ? MARVEL_COLORS.extra : MARVEL_COLORS[marvelModeOf(card)].header;
   if (isWesternCard(card)) return WESTERN_COLORS.header;
   if (card.kind === 'extra') return MODERN_COLORS.extra;
   return card.kind === 'rush' || card.kind === 'trejoRush' ? MODERN_COLORS.rush : MODERN_COLORS.spawn;
 }
 
-const universeOf = (card: ZombieCard): UniverseId => (isFantasyCard(card) ? 'fantasy' : isInvaderCard(card) ? 'invader' : isWesternCard(card) ? 'western' : 'modern');
+const universeOf = (card: ZombieCard): UniverseId => (isFantasyCard(card) ? 'fantasy' : isInvaderCard(card) ? 'invader' : isWesternCard(card) ? 'western' : isMarvelCard(card) ? MARVEL_UNIVERSE[marvelModeOf(card)] : 'modern');
+const MARVEL_UNIVERSE = { zombie: 'marvelZombie', hero: 'marvelHero' } as const;
 
 const SIDE_PANEL: Record<UniverseId, { frame: string; box: string; ink: string }> = {
   modern: { frame: CARD_COLORS.back, box: CARD_COLORS.spawn.background, ink: CARD_COLORS.spawn.text },
   fantasy: { frame: CARD_COLORS.fantasyFrame, box: CARD_COLORS.parchmentRow, ink: CARD_COLORS.parchmentInk },
   invader: { frame: INVADER_COLORS.panel, box: INVADER_COLORS.panel, ink: INVADER_COLORS.header.text },
   western: { frame: WESTERN_COLORS.panel, box: WESTERN_COLORS.panel, ink: WESTERN_COLORS.header.text },
+  marvelZombie: { frame: MARVEL_COLORS.zombie.header.background, box: MARVEL_COLORS.ruleBox, ink: MARVEL_COLORS.ruleInk },
+  marvelHero: { frame: MARVEL_COLORS.hero.header.background, box: MARVEL_COLORS.ruleBox, ink: MARVEL_COLORS.ruleInk },
 };
 
 // When a printed Abomination or Necromancer was swapped for a named boss, says why: "Tainted Abomination → Siege Breaker".
@@ -1462,6 +1513,8 @@ const BOSS_LOOK: Record<UniverseId, { header: { background: string; text: string
   fantasy: { header: FANTASY_HEADER, face: CARD_COLORS.parchment },
   invader: { header: INVADER_COLORS.header, face: INVADER_COLORS.face },
   western: { header: WESTERN_COLORS.header, face: WESTERN_COLORS.face },
+  marvelZombie: { header: MARVEL_COLORS.zombie.header, face: MARVEL_COLORS.zombie.face },
+  marvelHero: { header: MARVEL_COLORS.hero.header, face: MARVEL_COLORS.hero.face },
 };
 
 const feedsHorde = (card: FantasyCard, level: FantasyLevel) =>

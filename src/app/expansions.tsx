@@ -14,7 +14,7 @@ export default function ExpansionsScreen() {
   const { universe, expansions, setExpansions, t } = useApp();
   const current = UNIVERSES[universe];
   const { optionalSets } = current;
-  const allEnabled = switchableSets(current).every((set) => expansions.includes(set.id));
+  const allEnabled = switchableSets(current).filter((set) => !set.mode).every((set) => expansions.includes(set.id));
   const coreSets = optionalSets.filter((set) => set.core);
   const otherSets = optionalSets.filter((set) => !set.core);
 

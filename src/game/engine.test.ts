@@ -6,6 +6,7 @@ import { modernTextSize, wrappedLines } from '../components/modern-text.ts';
 import { variantFor } from '../data/card-number.ts';
 import { CARD_SETS, OPTIONAL_SETS } from '../data/decks.ts';
 import { BOSS_RULE_IDS, BOSSES_WITHOUT_RULE, FANTASY_SETS } from '../data/fantasy.ts';
+import { MARVEL_HERO_SETS, MARVEL_ZOMBIE_SETS, marvelModeOf } from '../data/marvel.ts';
 import { WESTERN_SETS } from '../data/western.ts';
 import { en } from '../i18n/en.ts';
 import { entryPosition, slotOf, slotPosition, tableSlots } from './table.ts';
@@ -49,7 +50,7 @@ import {
   powersOf,
   removeFromBoard,
 } from './engine.ts';
-import type { BossKind, BossPiles, BossRule, CardSet, GameState, Piles, Revealed, ZombieCard } from './types.ts';
+import type { BossKind, BossPiles, BossRule, CardSet, GameState, MarvelCard, Piles, Revealed, ZombieCard } from './types.ts';
 import { isInvaderCard, isWesternCard, NO_BOSS, NO_DECK } from './types.ts';
 
 const sets: CardSet[] = [
@@ -3101,4 +3102,198 @@ test('the boxes list their own Abominations and Necromancers in the boss menu, a
   const deck = fantasyDeck(['blackPlague', 'wulfsburg'], { ...DEFAULT_THREAT, off: ['fantasyAbomination', 'necromancer'] });
   assert.deepEqual(deck.bosses?.abomination, ['wolfbomination']);
   assert.deepEqual(deck.bosses?.necromancer, []);
+});
+
+const marvelCards = (setId: string): ZombieCard[] => [
+  { id: `${setId}-001`, setId, kind: 'marvelSpawn', enemy: 'trooper', counts: [1, 2, 3, 4] },
+  { id: `${setId}-002`, setId, kind: 'enemyHero', hero: 'superHero' },
+  { id: `${setId}-003`, setId, kind: 'marvelExtra', enemy: 'guard' },
+  { id: `${setId}-004`, setId, kind: 'bystanderCall', call: 'escorted', enemy: 'guard', counts: [1, 2, 3, 4] },
+  { id: `${setId}-005`, setId, kind: 'marvelAction', action: 'troopersOpenFire' },
+  { id: `${setId}-006`, setId, kind: 'bystanderCall', call: 'hidden' },
+];
+
+test('Team vs Team takes the hero, Extra Activation, bystander and action cards out of a Marvel deck', () => {
+  const cards = marvelCards('marvelZombies');
+  const kept = (setIds: string[]) => tailorDeck('marvelZombie', DEFAULT_THREAT, setIds)(cards, () => 0).cards.map((card) => card.kind);
+  assert.deepEqual(kept(['marvelZombies', 'teamVsTeamZombie']), ['marvelSpawn']);
+  assert.equal(kept(['marvelZombies']).length, 6);
+  assert.deepEqual(tailorDeck('modern', DEFAULT_THREAT, ['teamVsTeamZombie'])(cards, () => 0).cards, cards);
+});
+
+test('a Hidden Bystander draws another card for its zone, an Escorted Bystander does not', () => {
+  const cards = marvelCards('marvelHeroTest');
+  const byId = CARDS_BY_ID as Map<string, ZombieCard>;
+  for (const card of cards) byId.set(card.id, card);
+  try {
+    assert.equal(cardEffect('marvelHeroTest-006'), 'drawAgain');
+    assert.equal(cardEffect('marvelHeroTest-004'), 'spawn');
+    assert.equal(cardEffect('marvelHeroTest-005'), 'spawn');
+  } finally {
+    for (const card of cards) byId.delete(card.id);
+  }
+});
+
+test('Marvel games save and reload under their own universe; an unknown universe is rejected', () => {
+  for (const id of ['marvelZombie', 'marvelHero'] as const) {
+    assert.ok(UNIVERSE_IDS.includes(id));
+    const state = newGame(UNIVERSES[id].sets, UNIVERSES[id].defaultExpansions.slice(), ALL_PARTS, () => 0, 1, id);
+    assert.ok(isValidSave(JSON.parse(JSON.stringify(state)), cardIdsOf));
+    assert.equal(isValidSave({ ...state, universe: 'marvelVillain' }, cardIdsOf), false);
+  }
+  const marvelId = 'marvelZombies-001';
+  const base = newGame(UNIVERSES.marvelZombie.sets, ['marvelZombies'], ALL_PARTS, () => 0, 1, 'marvelZombie');
+  const withCard = { ...base, piles: { ...base.piles, draw: [marvelId] } };
+  assert.ok(isValidSave(withCard, cardIdsOf));
+  const unknown = { ...base, piles: { ...base.piles, draw: ['marvelZombies-999'] } };
+  assert.equal(isValidSave(unknown, cardIdsOf), false, 'a card the universe does not hold');
+});
+
+test('every Marvel card tells its mode from its set, so the same Hydra or Sentinel card is drawn in the right mode', () => {
+  for (const set of MARVEL_ZOMBIE_SETS) for (const card of set.cards) assert.equal(marvelModeOf(card as MarvelCard), 'zombie', card.id);
+  for (const set of MARVEL_HERO_SETS) for (const card of set.cards) assert.equal(marvelModeOf(card as MarvelCard), 'hero', card.id);
+});
+
+test('each Marvel mode keeps its core box on', () => {
+  assert.deepEqual(withCoreBox(UNIVERSES.marvelHero, ['hydraResurrectionHero']), ['hydraResurrectionHero', 'xmenResistance']);
+  assert.deepEqual(withCoreBox(UNIVERSES.marvelZombie, []), ['marvelZombies']);
+});
+
+test('the Marvel boxes hold the printed cards: totals per set and per kind, numbered without gaps', () => {
+  const sets = new Map([...MARVEL_ZOMBIE_SETS, ...MARVEL_HERO_SETS].map((set) => [set.id, set.cards as MarvelCard[]]));
+  // Tabletop Simulator sheets of each box, read card by card: 42 / 42 / 7 / 7 / 1 / 1 / 1 / 1; Team vs Team holds no cards.
+  const sizes: [string, number][] = [
+    ['marvelZombies', 42], ['xmenResistance', 42], ['hydraResurrectionZombie', 7], ['hydraResurrectionHero', 7],
+    ['sentinelStrikeZombie', 1], ['sentinelStrikeHero', 1], ['galactusZombie', 1], ['galactusHero', 1],
+    ['teamVsTeamZombie', 0], ['teamVsTeamHero', 0],
+  ];
+  for (const [id, size] of sizes) assert.equal(sets.get(id)?.length, size, id);
+  const kinds = (id: string) => {
+    const tally: Record<string, number> = {};
+    for (const card of sets.get(id)!) {
+      const key = [card.kind, 'enemy' in card ? card.enemy : '', 'hero' in card ? card.hero : '', 'action' in card ? card.action : '', 'rush' in card ? 'rush' : ''].filter(Boolean).join(' ');
+      tally[key] = (tally[key] ?? 0) + 1;
+    }
+    return tally;
+  };
+  assert.deepEqual(kinds('marvelZombies'), {
+    'marvelSpawn trooper': 7, 'marvelSpawn trooper rush': 5, 'marvelSpawn guard': 3, 'marvelSpawn guard rush': 4, 'marvelSpawn specialist': 7,
+    'enemyHero superHero': 6, 'marvelAction specialist specialistAirdrop': 2, 'marvelAction troopersOpenFire': 2,
+    'marvelExtra trooper': 1, 'marvelExtra guard': 1, 'marvelExtra specialist': 1, 'marvelExtra superHero': 1, 'bystanderCall guard': 2,
+  });
+  assert.deepEqual(kinds('xmenResistance'), {
+    'marvelSpawn marvelWalker': 7, 'marvelSpawn marvelWalker rush': 5, 'marvelSpawn marvelBrute': 3, 'marvelSpawn marvelBrute rush': 4, 'marvelSpawn marvelRunner': 7,
+    'enemyHero zombieHero': 6, 'marvelAction marvelWalker multipleManMultiplication': 2, 'marvelAction marvelBrute overdrive': 2,
+    'marvelExtra marvelWalker': 1, 'marvelExtra marvelBrute': 1, 'marvelExtra marvelRunner': 1, 'marvelExtra zombieHero': 1, 'bystanderCall': 2,
+  });
+  for (const id of ['marvelZombies', 'xmenResistance']) {
+    assert.deepEqual(sets.get(id)!.map((card) => card.id), Array.from({ length: 42 }, (_, i) => `${id}-${String(i + 1).padStart(3, '0')}`));
+  }
+  assert.deepEqual(sets.get('hydraResurrectionZombie'), sets.get('hydraResurrectionHero')!.map((card) => ({ ...card, id: card.id.replace('Hero', 'Zombie'), setId: 'hydraResurrectionZombie' })));
+});
+
+test('Marvel counts follow the printed cards, Blue first, in both modes (X-Men Resistance sheet is shuffled)', () => {
+  const card = (setId: string, number: string) => MARVEL_ZOMBIE_SETS.concat(MARVEL_HERO_SETS).find((set) => set.id === setId)!.cards.find((c) => c.id === `${setId}-${number}`) as MarvelCard;
+  const counts = (setId: string, number: string) => ('counts' in card(setId, number) ? (card(setId, number) as { counts?: number[] }).counts : undefined);
+  assert.deepEqual(counts('marvelZombies', '001'), [2, 3, 8, 9]);
+  assert.deepEqual(counts('marvelZombies', '019'), [6, 8, 10, 12]);
+  assert.deepEqual(counts('marvelZombies', '007'), [1, 1, 4, 5]);
+  assert.deepEqual(counts('marvelZombies', '029'), [3, 4, 5, 6]);
+  assert.deepEqual(counts('marvelZombies', '033'), [1, 2, 3, 4]);
+  assert.deepEqual(counts('marvelZombies', '035'), undefined);
+  assert.deepEqual(counts('xmenResistance', '001'), [2, 3, 8, 9]);
+  assert.deepEqual(counts('xmenResistance', '019'), [6, 8, 10, 12]);
+  assert.deepEqual(counts('xmenResistance', '007'), [1, 1, 4, 5]);
+  assert.deepEqual(counts('xmenResistance', '029'), [3, 4, 5, 6]);
+  assert.deepEqual(counts('xmenResistance', '033'), [1, 1, 2, 2]);
+  assert.deepEqual(counts('xmenResistance', '041'), undefined);
+  assert.deepEqual(counts('hydraResurrectionZombie', '006'), [2, 2, 5, 5]);
+  assert.deepEqual(counts('sentinelStrikeHero', '001'), [1, 2, 3, 3]);
+  assert.equal(card('galactusZombie', '001').kind, 'silverSurfer');
+  assert.deepEqual(card('galactusHero', '001'), { id: 'galactusHero-001', setId: 'galactusHero', kind: 'silverSurfer', side: 'zombie' });
+});
+
+test('Team vs Team leaves 26 of the 42 printed cards in each core spawn deck (Clash rulebook: 16 removed)', () => {
+  const trimmed = (universe: 'marvelZombie' | 'marvelHero', core: string, tvt: string) =>
+    tailorDeck(universe, DEFAULT_THREAT, [core, tvt])(UNIVERSES[universe].sets.find((set) => set.id === core)!.cards.slice(), () => 0).cards;
+  assert.equal(trimmed('marvelZombie', 'marvelZombies', 'teamVsTeamZombie').length, 26);
+  assert.equal(trimmed('marvelHero', 'xmenResistance', 'teamVsTeamHero').length, 26);
+});
+
+test('Team vs Team keeps the Hydra Resurrection Extra Activation: only the core box cards go (Clash rulebook p.5, "Remove from the Zombie Mode deck")', () => {
+  const sets = (universe: 'marvelZombie' | 'marvelHero') => UNIVERSES[universe].sets;
+  const deck = (universe: 'marvelZombie' | 'marvelHero', ids: string[]) =>
+    tailorDeck(universe, DEFAULT_THREAT, ids)(
+      sets(universe).filter((set) => ids.includes(set.id)).flatMap((set) => set.cards.slice()),
+      () => 0,
+    ).cards.map((card) => card.id);
+  const zombie = deck('marvelZombie', ['marvelZombies', 'hydraResurrectionZombie', 'teamVsTeamZombie']);
+  assert.equal(zombie.length, 26 + 7);
+  assert.ok(zombie.includes('hydraResurrectionZombie-007'));
+  assert.ok(!zombie.includes('marvelZombies-037'));
+  const hero = deck('marvelHero', ['xmenResistance', 'hydraResurrectionHero', 'teamVsTeamHero']);
+  assert.equal(hero.length, 26 + 7);
+  assert.ok(hero.includes('hydraResurrectionHero-007'));
+});
+
+test('select all leaves the Team vs Team mode alone, and deselect all still counts it as a choice made', () => {
+  for (const id of ['marvelZombie', 'marvelHero'] as const) {
+    const universe = UNIVERSES[id];
+    const modes = universe.optionalSets.filter((set) => set.mode).map((set) => set.id);
+    assert.equal(modes.length, 1);
+    assert.deepEqual(allExpansions(universe, []).filter((setId) => modes.includes(setId)), []);
+    assert.deepEqual(allExpansions(universe, modes), allExpansions(universe, []).concat(modes));
+  }
+});
+
+const HIDDEN = 'xmenResistance-041';
+const hiddenGame = (draw: string[], discard: string[], zones: number) => {
+  const state = setZones(newGame(MARVEL_HERO_SETS, ['xmenResistance'], ALL_PARTS, () => 0, zones, 'marvelHero'), zones);
+  return { ...state, piles: { ...state.piles, draw, discard } };
+};
+const spawnA = 'xmenResistance-001';
+const spawnB = 'xmenResistance-002';
+
+test('a Hidden Bystander is the real xmenResistance-041 and draws again', () => {
+  assert.equal(cardEffect(HIDDEN), 'drawAgain');
+  assert.equal(cardEffect('xmenResistance-042'), 'drawAgain');
+  assert.equal(cardEffect(spawnA), 'spawn');
+});
+
+test('a Hidden Bystander that is the last card of the draw pile takes its next card from the reshuffled discard', () => {
+  const state = drawCards(hiddenGame([HIDDEN], [spawnA, spawnB], 1), cardEffect, () => 0);
+  assert.equal(state.piles.drawn.length, 2);
+  assert.equal(state.piles.drawn[0], HIDDEN);
+  assert.ok([spawnA, spawnB].includes(state.piles.drawn[1]));
+  assert.equal(state.piles.reshuffled, true);
+  assert.equal(state.piles.draw.length + state.piles.discard.length, 1);
+});
+
+test('a Hidden Bystander with nothing left to draw just stays on the table', () => {
+  const state = drawCards(hiddenGame([HIDDEN], [], 2), cardEffect, () => 0);
+  assert.deepEqual(state.piles.drawn, [HIDDEN]);
+});
+
+test('one zone at a time: a Hidden Bystander shares its zone with the next card, even across a reshuffle', () => {
+  let state = hiddenGame(['xmenResistance-042', spawnA, spawnB], [], 2);
+  state = drawNextCard(state, cardEffect, () => 0);
+  assert.deepEqual(pendingZones(state, cardEffect), [1, 2]);
+  state = drawNextCard(state, cardEffect, () => 0);
+  assert.deepEqual(zonesOf(state.piles.drawn, cardEffect, 2), [1, 1]);
+  assert.deepEqual(pendingZones(state, cardEffect), [2]);
+  state = drawNextCard(state, cardEffect, () => 0);
+  assert.deepEqual(zonesOf(state.piles.drawn, cardEffect, 2), [1, 1, 2]);
+  assert.equal(startsNewStep(state, cardEffect), true);
+
+  const last = drawNextCard(hiddenGame([HIDDEN], [spawnA], 2), cardEffect, () => 0);
+  const next = drawNextCard(last, cardEffect, () => 0);
+  assert.deepEqual(next.piles.drawn, [HIDDEN, spawnA]);
+  assert.equal(next.piles.reshuffled, true);
+});
+
+test('undo takes back a Hidden Bystander and the card it drew in one go', () => {
+  const start = hiddenGame([HIDDEN, spawnA, spawnB], [], 1);
+  const drawn = drawCards(start, cardEffect, () => 0);
+  assert.deepEqual(drawn.piles.drawn, [HIDDEN, spawnA]);
+  assert.deepEqual(undo(drawn).piles, start.piles);
 });

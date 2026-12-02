@@ -131,6 +131,43 @@ export const invaderFonts = (language: Language): InvaderFonts =>
     ? { title: 'Play-Bold', count: 'Play-Bold', text: 'Play-Bold' }
     : { title: 'BarlowCondensed-Bold', count: 'BarlowCondensed-Bold', text: 'BarlowCondensed-Medium' };
 
+export const MARVEL_COLORS = {
+  zombie: { header: { background: '#243645', text: '#f1f5f7' }, face: '#16222b', sky: '#4f6f83' },
+  hero: { header: { background: '#2f4219', text: '#f4f6ea' }, face: '#1d2a10', sky: '#7d8a4a' },
+  extra: { background: '#c9231b', text: '#ffffff' },
+  rush: { background: '#f0a01c', text: '#1b1209' },
+  plateOrange: '#d8532b',
+  plateMaroon: '#8f1c24',
+  plateEdge: '#fbf6e6',
+  plateInk: '#ffffff',
+  ruleBox: '#efe6c9',
+  ruleBoxEdge: '#cdbf97',
+  ruleInk: '#1c1812',
+  band: '#0c0c0e',
+  tabEdge: '#190907',
+  tabInk: '#ffffff',
+  tabShade: 'rgba(12, 12, 14, 0.5)',
+  tabHighlight: '#ffffff',
+  sidearm: '#2c3547',
+  hazardBase: '#0c0c0e',
+  hazardStripe: '#d8532b',
+  hazardAlert: '#f0a01c',
+  levels: { red: '#b3181f', orange: '#d8421e', yellow: '#d9962a', blue: '#4f8077' } satisfies Record<DangerLevel, string>,
+};
+
+// Anton and Bangers are SIL OFL, loaded at runtime; neither has Cyrillic, so Russian and Ukrainian use Play. The rule text borrows the Invader condensed faces.
+export const MARVEL_FONT_FILES = {
+  Anton: require('../assets/marvel/fonts/Anton-Regular.ttf'),
+  Bangers: require('../assets/marvel/fonts/Bangers-Regular.ttf'),
+} as const;
+
+export type MarvelFonts = { title: string; count: string; text: string };
+
+export const marvelFonts = (language: Language, mode: 'zombie' | 'hero'): MarvelFonts =>
+  CYRILLIC.includes(language)
+    ? { title: 'Play-Bold', count: 'Play-Bold', text: 'Play-Bold' }
+    : { title: mode === 'zombie' ? 'Anton' : 'Bangers', count: 'Anton', text: 'BarlowCondensed-Medium' };
+
 export const DANGER_COLORS: Record<DangerLevel, { background: string; text: string }> = {
   blue: { background: '#2f6fb5', text: '#ffffff' },
   yellow: { background: '#e8c53a', text: '#1b1a15' },

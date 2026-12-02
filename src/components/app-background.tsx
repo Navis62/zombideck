@@ -7,7 +7,17 @@ const RUINED_CASTLE = require('../../assets/fantasy/backgrounds/ruined-castle.jp
 const MINING_OUTPOST = require('../../assets/invader/backgrounds/mining-outpost.jpg');
 const DUSTY_TOWN = require('../../assets/western/backgrounds/dusty-town.jpg');
 
-const SCENERY: Record<UniverseId, number> = { modern: RUINED_CITY, fantasy: RUINED_CASTLE, invader: MINING_OUTPOST, western: DUSTY_TOWN };
+const SHIELD_SQUAD = require('../../assets/marvel/backgrounds/zombie-mode.jpg');
+const INFECTED_STREET = require('../../assets/marvel/backgrounds/hero-mode.jpg');
+
+const SCENERY: Record<UniverseId, number> = {
+  modern: RUINED_CITY,
+  fantasy: RUINED_CASTLE,
+  invader: MINING_OUTPOST,
+  western: DUSTY_TOWN,
+  marvelZombie: SHIELD_SQUAD,
+  marvelHero: INFECTED_STREET,
+};
 
 /** Crossfade between sceneries: long enough to read as a dissolve, short enough not to lag behind the swipe. */
 const FADE_MS = 500;

@@ -8,6 +8,8 @@ const CARD_BACKS: Record<UniverseId, number> = {
   fantasy: require('../../assets/fantasy/cards/back-spawn.jpg'),
   invader: require('../../assets/invader/cards/back-invader.jpg'),
   western: require('../../assets/western/cards/back-western.jpg'),
+  marvelZombie: require('../../assets/marvel/zombie-mode/cards/back.jpg'),
+  marvelHero: require('../../assets/marvel/hero-mode/cards/back.jpg'),
 };
 
 /** Card width the badge was drawn for; it scales with the card. */

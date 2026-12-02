@@ -14,6 +14,7 @@ import type { TranslationKey } from '../i18n/fr.ts';
 import { CARD_SETS } from './decks.ts';
 import { ABOMINATIONS, FANTASY_SETS } from './fantasy.ts';
 import { INVADER_SETS } from './invader.ts';
+import { MARVEL_HERO_SETS, MARVEL_ZOMBIE_SETS, MARVEL_ZOMBIES, X_MEN_RESISTANCE, trimTeamVsTeam } from './marvel.ts';
 import { mergeWesternIronMaidenPacks, WESTERN_SETS } from './western.ts';
 import {
   ABOMINATION_BOSSES,
@@ -53,6 +54,8 @@ export type Universe = {
   heroes: readonly ArtSubject[];
   /** Boss decks of the era (see `threat.ts`); `null` where it has none. */
   bosses: BossDecks | null;
+  /** Takes cards out of a new deck according to the sets switched on (Team vs Team). */
+  trim?: (cards: readonly ZombieCard[], setIds: ReadonlySet<string>) => ZombieCard[];
 };
 
 export type BossDecks = {
@@ -69,8 +72,10 @@ export type BossDecks = {
 };
 
 export function tailorDeck(universe: UniverseId, threat: Threat, setIds: readonly string[]): Tailor {
-  const { bosses } = UNIVERSES[universe];
-  return bosses ? (cards) => bosses.tailor(cards, threat, new Set(setIds)) : (cards) => ({ cards });
+  const { bosses, trim } = UNIVERSES[universe];
+  const ids = new Set(setIds);
+  const trimmed = (cards: ZombieCard[]) => (trim ? trim(cards, ids) : cards);
+  return bosses ? (cards) => bosses.tailor(trimmed(cards), threat, ids) : (cards) => ({ cards: trimmed(cards) });
 }
 
 export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
@@ -145,6 +150,30 @@ export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
       manualDraw: true,
     },
   },
+  marvelZombie: {
+    id: 'marvelZombie',
+    sets: MARVEL_ZOMBIE_SETS,
+    optionalSets: MARVEL_ZOMBIE_SETS.filter((set) => set.optional),
+    exclusiveCores: false,
+    defaultExpansions: [MARVEL_ZOMBIES],
+    deckParts: false,
+    tagline: 'menu.taglineMarvelZombie',
+    heroes: ['specialist', 'guard', 'trooper'],
+    bosses: null,
+    trim: trimTeamVsTeam,
+  },
+  marvelHero: {
+    id: 'marvelHero',
+    sets: MARVEL_HERO_SETS,
+    optionalSets: MARVEL_HERO_SETS.filter((set) => set.optional),
+    exclusiveCores: false,
+    defaultExpansions: [X_MEN_RESISTANCE],
+    deckParts: false,
+    tagline: 'menu.taglineMarvelHero',
+    heroes: ['marvelRunner', 'marvelBrute', 'marvelWalker'],
+    bosses: null,
+    trim: trimTeamVsTeam,
+  },
 };
 
 export type UpcomingUniverse = never;
@@ -154,11 +183,14 @@ export const CARDS_BY_ID: ReadonlyMap<string, ZombieCard> = new Map(
   Object.values(UNIVERSES).flatMap((universe) => universe.sets.flatMap((set) => set.cards.map((card) => [card.id, card] as const))),
 );
 
+const idsOf = (universe: Universe): ReadonlySet<string> => new Set(universe.sets.flatMap((set) => set.cards.map((card) => card.id)));
 const CARD_IDS: Readonly<Record<UniverseId, ReadonlySet<string>>> = {
-  modern: new Set(UNIVERSES.modern.sets.flatMap((set) => set.cards.map((card) => card.id))),
-  fantasy: new Set(UNIVERSES.fantasy.sets.flatMap((set) => set.cards.map((card) => card.id))),
-  invader: new Set(UNIVERSES.invader.sets.flatMap((set) => set.cards.map((card) => card.id))),
-  western: new Set(UNIVERSES.western.sets.flatMap((set) => set.cards.map((card) => card.id))),
+  modern: idsOf(UNIVERSES.modern),
+  fantasy: idsOf(UNIVERSES.fantasy),
+  invader: idsOf(UNIVERSES.invader),
+  western: idsOf(UNIVERSES.western),
+  marvelZombie: idsOf(UNIVERSES.marvelZombie),
+  marvelHero: idsOf(UNIVERSES.marvelHero),
 };
 export const cardIdsOf = (universe: UniverseId): ReadonlySet<string> => CARD_IDS[universe];
 export const bossIdsOf = (universe: UniverseId): ReadonlySet<string> => UNIVERSES[universe].bosses?.ids ?? new Set();
@@ -166,9 +198,12 @@ export const bossCopiesOf = (universe: UniverseId): ReadonlyMap<string, number> 
 
 /** What a card does to the Spawn step: SPAM draws again, Double Spawn doubles the next zone, Enter the Horde ends it. */
 export const cardEffect: CardEffect = (cardId) => {
-  switch (CARDS_BY_ID.get(cardId)?.kind) {
+  const card = CARDS_BY_ID.get(cardId);
+  switch (card?.kind) {
     case 'spam':
       return 'drawAgain';
+    case 'bystanderCall':
+      return card.call === 'hidden' ? 'drawAgain' : 'spawn';
     case 'doubleSpawn':
       return 'double';
     case 'enterHorde':
@@ -229,7 +264,7 @@ export function withCoreBox(universe: Universe, storedExpansions: readonly strin
 }
 
 export function allExpansions(universe: Universe, expansions: readonly string[]): string[] {
-  const all = switchableSets(universe).map((set) => set.id);
+  const all = switchableSets(universe).filter((set) => !set.mode).map((set) => set.id);
   return withCoreBox(universe, [...all, ...expansions.filter((id) => !all.includes(id))]);
 }
 

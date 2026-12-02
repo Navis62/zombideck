@@ -4,9 +4,11 @@ import { Image, type ImageSourcePropType, StyleSheet, View } from 'react-native'
 import { FANTASY_PARTS } from '@/components/fantasy-parts';
 import { variantFor } from '@/data/card-number';
 import { FANTASY_COLORS } from '@/theme';
-import type { FantasyNecromancer, FantasyZombie, InvaderAbomination, InvaderXeno, ModernCard, NamedModernAbomination, WesternAbomination, WesternCard, WesternZombie, ZombieType } from '@/game/types';
+import type { FantasyNecromancer, FantasyZombie, InvaderAbomination, InvaderXeno, MarvelEnemy, ModernCard, NamedModernAbomination, WesternAbomination, WesternCard, WesternZombie, ZombieType } from '@/game/types';
 
 // Zombies shown alone (menu, carousel; on cards see `westernCardArt`) and named Abominations (see `westernWindow`).
+/** The three enemies of each Marvel mode, shown alone (menu, carousel); on cards the scan is the picture (`marvel-face.tsx`). */
+export type MarvelSubject = Extract<MarvelEnemy, 'trooper' | 'guard' | 'specialist' | 'marvelWalker' | 'marvelBrute' | 'marvelRunner'>;
 export type WesternSubject = Exclude<WesternZombie, 'longDeadWalker'> | WesternAbomination;
 const MODERN_RUNNER_ART = ['runnerCoat', 'runnerKneePads'] as const;
 const MODERN_WALKER_ART = ['walkerArgyle', 'walkerSign', 'walkerDenim'] as const;
@@ -22,7 +24,7 @@ const MODERN_VARIANTS: Partial<Record<ZombieType, readonly (keyof typeof MODERN_
 const NPC_WALKER_ART = ['npcWalker', 'npcWalkerBishop', 'npcWalkerHeadless'] as const;
 type NpcWalkerArt = typeof NPC_WALKER_ART[number];
 
-export type ArtSubject = (typeof TOXIC_WALKER_ART)[number] | (typeof MODERN_FATTY_ART)[number] | (typeof MODERN_RUNNER_ART)[number] | (typeof MODERN_WALKER_ART)[number] | NpcWalkerArt | ZombieType | InvaderXeno | InvaderAbomination | FantasyZombie | FantasyNecromancer | NamedModernAbomination | WesternSubject | 'trejo' | 'spam' | 'spamAbomination' | 'berserkerWalkerJacket' | 'skinnerWalkerParka';
+export type ArtSubject = (typeof TOXIC_WALKER_ART)[number] | (typeof MODERN_FATTY_ART)[number] | (typeof MODERN_RUNNER_ART)[number] | (typeof MODERN_WALKER_ART)[number] | NpcWalkerArt | ZombieType | InvaderXeno | InvaderAbomination | FantasyZombie | FantasyNecromancer | NamedModernAbomination | WesternSubject | MarvelSubject | 'trejo' | 'spam' | 'spamAbomination' | 'berserkerWalkerJacket' | 'skinnerWalkerParka';
 
 type OfficialArt = {
   source: ImageSourcePropType;
@@ -364,7 +366,16 @@ const WESTERN_HEROES: Record<Exclude<WesternSubject, WesternAbomination>, ImageS
   westernBrute: require('../../assets/western/zombies/brute-hero.jpg'),
 };
 
-const ART: Partial<Record<Exclude<ArtSubject, WesternAbomination>, ImageSourcePropType>> = { ...MODERN_ART, ...FANTASY_ART, ...INVADER_ART, ...WESTERN_HEROES };
+const MARVEL_HEROES: Record<MarvelSubject, ImageSourcePropType> = {
+  trooper: require('../../assets/marvel/zombie-mode/trooper-portrait.jpg'),
+  guard: require('../../assets/marvel/zombie-mode/guard-portrait.jpg'),
+  specialist: require('../../assets/marvel/zombie-mode/specialist-portrait.jpg'),
+  marvelWalker: require('../../assets/marvel/hero-mode/walker-portrait.jpg'),
+  marvelBrute: require('../../assets/marvel/hero-mode/brute-portrait.jpg'),
+  marvelRunner: require('../../assets/marvel/hero-mode/runner-portrait.jpg'),
+};
+
+const ART: Partial<Record<Exclude<ArtSubject, WesternAbomination>, ImageSourcePropType>> = { ...MODERN_ART, ...FANTASY_ART, ...INVADER_ART, ...WESTERN_HEROES, ...MARVEL_HEROES };
 
 // Scans of the printed cards (Tabletop Simulator mod) cut to 63:88, with title, number, footer and rule rubbed out. Cards with the same art share a file.
 const WESTERN_CARD_ART = {
@@ -607,7 +618,7 @@ export function ZombieFigure({
       </View>
     );
   }
-  if ((isWesternBoss(subject) || subject in WESTERN_HEROES) && anchor !== 'full') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
+  if ((isWesternBoss(subject) || subject in WESTERN_HEROES || subject in MARVEL_HEROES) && anchor !== 'full') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
   // Invader pictures are framed renders, not cut-outs.
   if (subject in INVADER_OFFICIAL && anchor !== 'full' && anchor !== 'fill') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
   if (anchor === 'fill') {

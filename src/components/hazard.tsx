@@ -1,12 +1,20 @@
 import { memo, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { CARD_COLORS, INVADER_COLORS, WESTERN_COLORS } from '@/theme';
+import { CARD_COLORS, INVADER_COLORS, MARVEL_COLORS, WESTERN_COLORS } from '@/theme';
 import type { UniverseId } from '@/game/types';
 
 export const Hazard = memo(function Hazard({ universe, stripes }: { universe: UniverseId; stripes: number }) {
   return BORDERS[universe](stripes);
 });
+
+const comicBorder = (stripes: number) => (
+  <View style={styles.comic} pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    {Array.from({ length: stripes }, (_, index) => (
+      <View key={index} style={[styles.stripe, { backgroundColor: index % ALERT_EVERY === ALERT_EVERY - 1 ? MARVEL_COLORS.hazardAlert : MARVEL_COLORS.hazardStripe }]} />
+    ))}
+  </View>
+);
 
 const BORDERS: Record<UniverseId, (stripes: number) => ReactElement> = {
   fantasy: () => (
@@ -30,6 +38,8 @@ const BORDERS: Record<UniverseId, (stripes: number) => ReactElement> = {
       ))}
     </View>
   ),
+  marvelZombie: comicBorder,
+  marvelHero: comicBorder,
   modern: (stripes) => (
     <View style={styles.hazard}>
       {Array.from({ length: stripes }, (_, index) => <View key={index} style={styles.stripe} />)}
@@ -41,6 +51,7 @@ const ALERT_EVERY = 4;
 
 const styles = StyleSheet.create({
   western: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: WESTERN_COLORS.hazardBase },
+  comic: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: MARVEL_COLORS.hazardBase },
   scifi: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: INVADER_COLORS.hazardBase },
   medieval: {
     height: 18,
