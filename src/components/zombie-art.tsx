@@ -7,7 +7,7 @@ import { FANTASY_COLORS } from '@/theme';
 import type { FantasyNecromancer, FantasyZombie, InvaderAbomination, InvaderXeno, MarvelEnemy, ModernCard, NamedModernAbomination, WesternAbomination, WesternCard, WesternZombie, ZombieType } from '@/game/types';
 
 // Zombies shown alone (menu, carousel; on cards see `westernCardArt`) and named Abominations (see `westernWindow`).
-/** The three enemies of each Marvel mode, shown alone (menu, carousel); on cards the scan is the picture (`marvel-face.tsx`). */
+/** The three enemies of each Marvel mode, shown alone (menu, carousel); cards draw their own cut-outs (`marvel-face.tsx`). */
 export type MarvelSubject = Extract<MarvelEnemy, 'trooper' | 'guard' | 'specialist' | 'marvelWalker' | 'marvelBrute' | 'marvelRunner'>;
 export type WesternSubject = Exclude<WesternZombie, 'longDeadWalker'> | WesternAbomination;
 const MODERN_RUNNER_ART = ['runnerCoat', 'runnerKneePads'] as const;
@@ -366,16 +366,21 @@ const WESTERN_HEROES: Record<Exclude<WesternSubject, WesternAbomination>, ImageS
   westernBrute: require('../../assets/western/zombies/brute-hero.jpg'),
 };
 
-const MARVEL_HEROES: Record<MarvelSubject, ImageSourcePropType> = {
-  trooper: require('../../assets/marvel/zombie-mode/trooper-portrait.jpg'),
-  guard: require('../../assets/marvel/zombie-mode/guard-portrait.jpg'),
-  specialist: require('../../assets/marvel/zombie-mode/specialist-portrait.jpg'),
-  marvelWalker: require('../../assets/marvel/hero-mode/walker-portrait.jpg'),
-  marvelBrute: require('../../assets/marvel/hero-mode/brute-portrait.jpg'),
-  marvelRunner: require('../../assets/marvel/hero-mode/runner-portrait.jpg'),
+const MARVEL_ZOMBIE_BACKDROP = require('../../assets/marvel/zombie-mode/cards/background-spawn.jpg');
+const MARVEL_HERO_BACKDROP = require('../../assets/marvel/hero-mode/cards/background-spawn.jpg');
+
+// The cut-outs of the cards, standing on their mode's card background; `center` is the body's centre across the picture (shield, weapon and run lean aside).
+const MARVEL_PORTRAIT = { height: 0.9, width: 1.8, bottom: 0.03 };
+const MARVEL_HEROES: Record<MarvelSubject, { source: ImageSourcePropType; backdrop: ImageSourcePropType; aspect: number; center: number }> = {
+  trooper: { source: require('../../assets/marvel/zombie-mode/trooper-clean.png'), backdrop: MARVEL_ZOMBIE_BACKDROP, aspect: 956 / 1340, center: 0.56 },
+  guard: { source: require('../../assets/marvel/zombie-mode/guard-clean.png'), backdrop: MARVEL_ZOMBIE_BACKDROP, aspect: 1089 / 1340, center: 0.43 },
+  specialist: { source: require('../../assets/marvel/zombie-mode/specialist-clean.png'), backdrop: MARVEL_ZOMBIE_BACKDROP, aspect: 1362 / 1340, center: 0.56 },
+  marvelWalker: { source: require('../../assets/marvel/hero-mode/walker-clean.png'), backdrop: MARVEL_HERO_BACKDROP, aspect: 1053 / 1493, center: 0.52 },
+  marvelBrute: { source: require('../../assets/marvel/hero-mode/brute-clean.png'), backdrop: MARVEL_HERO_BACKDROP, aspect: 1254 / 1254, center: 0.5 },
+  marvelRunner: { source: require('../../assets/marvel/hero-mode/runner-clean.png'), backdrop: MARVEL_HERO_BACKDROP, aspect: 1284 / 1225, center: 0.26 },
 };
 
-const ART: Partial<Record<Exclude<ArtSubject, WesternAbomination>, ImageSourcePropType>> = { ...MODERN_ART, ...FANTASY_ART, ...INVADER_ART, ...WESTERN_HEROES, ...MARVEL_HEROES };
+const ART: Partial<Record<Exclude<ArtSubject, WesternAbomination>, ImageSourcePropType>> = { ...MODERN_ART, ...FANTASY_ART, ...INVADER_ART, ...WESTERN_HEROES };
 
 // Scans of the printed cards (Tabletop Simulator mod) cut to 63:88, with title, number, footer and rule rubbed out. Cards with the same art share a file.
 const WESTERN_CARD_ART = {
@@ -588,6 +593,7 @@ export function ZombieFigure({
   frame?: CardFrame;
 }) {
   const [width, setWidth] = useState(0);
+  const [size, setSize] = useState({ width: 0, height: 0 });
   const official = officialOf(subject);
   const drawnZoom = plain ? 1 : DRAWN_ZOOM;
   // A drawing has a border to crop, so it cannot be `whole`.
@@ -618,7 +624,23 @@ export function ZombieFigure({
       </View>
     );
   }
-  if ((isWesternBoss(subject) || subject in WESTERN_HEROES || subject in MARVEL_HEROES) && anchor !== 'full') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
+  if (subject in MARVEL_HEROES) {
+    const marvel = MARVEL_HEROES[subject as MarvelSubject];
+    // As tall as the tile allows, feet near its bottom, the body in the middle; a wide figure may run off the sides.
+    const height = Math.min(MARVEL_PORTRAIT.height * size.height, (MARVEL_PORTRAIT.width * size.width) / marvel.aspect);
+    return (
+      <View style={StyleSheet.absoluteFill} onLayout={(event) => setSize(event.nativeEvent.layout)}>
+        <Image source={marvel.backdrop} style={styles.fullFigure} resizeMode="cover" />
+        {size.width > 0 && (
+          <Image
+            source={marvel.source}
+            style={{ position: 'absolute', bottom: MARVEL_PORTRAIT.bottom * size.height, left: size.width / 2 - marvel.center * height * marvel.aspect, width: height * marvel.aspect, height }}
+          />
+        )}
+      </View>
+    );
+  }
+  if ((isWesternBoss(subject) || subject in WESTERN_HEROES) && anchor !== 'full') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
   // Invader pictures are framed renders, not cut-outs.
   if (subject in INVADER_OFFICIAL && anchor !== 'full' && anchor !== 'fill') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
   if (anchor === 'fill') {
