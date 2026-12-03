@@ -51,6 +51,11 @@ const PLATE_GAP = 0.008;
 
 const figure = (source: ImageSourcePropType, width: number, height: number, reach?: number, shift?: number): Figure => ({ source, aspect: width / height, reach, shift });
 
+/** Characters printed the same way in both modes. */
+const COMMON_FIGURES = {
+  hydra: figure(require('../../assets/marvel/common/hydra-soldier-clean.png'), 642, 782),
+  sentinel: figure(require('../../assets/marvel/common/sentinel-clean.png'), 820, 830),
+};
 const ZOMBIE_FIGURES = {
   trooper: figure(require('../../assets/marvel/zombie-mode/trooper-clean.png'), 956, 1340),
   guard: figure(require('../../assets/marvel/zombie-mode/guard-clean.png'), 1089, 1340),
@@ -58,9 +63,8 @@ const ZOMBIE_FIGURES = {
   superHero: figure(require('../../assets/marvel/zombie-mode/super-hero-silhouette.png'), 700, 1000),
   airdrop: figure(require('../../assets/marvel/zombie-mode/specialist-airdrop-clean.png'), 1427, 1340),
   openFire: figure(require('../../assets/marvel/zombie-mode/troopers-open-fire-clean.png'), 1141, 1340),
-  escorted: figure(require('../../assets/marvel/zombie-mode/bystander-silhouette.png'), 700, 1000),
-  sentinel: figure(require('../../assets/marvel/zombie-mode/sentinel-clean.png'), 1015, 1340),
-  surfer: figure(require('../../assets/marvel/zombie-mode/silver-surfer-clean.png'), 1112, 1340),
+  escorted: figure(require('../../assets/marvel/zombie-mode/bystander-silhouette.png'), 225, 531),
+  surfer: figure(require('../../assets/marvel/zombie-mode/silver-surfer-clean.png'), 535, 451),
 };
 const HERO_FIGURES = {
   walker: figure(require('../../assets/marvel/hero-mode/walker-clean.png'), 1053, 1493),
@@ -68,10 +72,8 @@ const HERO_FIGURES = {
   runner: figure(require('../../assets/marvel/hero-mode/runner-clean.png'), 1284, 1225),
   zombieHero: figure(require('../../assets/marvel/hero-mode/zombie-hero-silhouette.png'), 700, 1000),
   multiplication: figure(require('../../assets/marvel/hero-mode/multiple-man-multiplication-clean.png'), 888, 1340),
-  hidden: figure(require('../../assets/marvel/hero-mode/hidden-bystander-silhouette.png'), 700, 1000),
-  hydra: figure(require('../../assets/marvel/hero-mode/hydra-soldier-clean.png'), 872, 1340),
-  sentinel: figure(require('../../assets/marvel/hero-mode/sentinel-clean.png'), 1015, 1340),
-  surfer: figure(require('../../assets/marvel/hero-mode/silver-surfer-clean.png'), 1217, 1340),
+  hidden: figure(require('../../assets/marvel/hero-mode/hidden-bystander-silhouette.png'), 225, 531),
+  surfer: figure(require('../../assets/marvel/hero-mode/silver-surfer-clean.png'), 673, 633),
 };
 
 const BACKDROPS: Record<MarvelMode, Record<Backdrop, ImageSourcePropType>> = {
@@ -113,7 +115,7 @@ const RULED: Required<Template> = {
   rule: { left: 0.04, top: 0.73, width: 0.74, height: 0.245 },
 };
 const BUST: Required<Template> = {
-  picture: { left: 0.06, top: 0.04, width: 0.7, height: 0.4 },
+  picture: STANDING.picture,
   plate: { left: 0.04, top: 0.45, width: 0.65, height: 0.12 },
   rule: { left: 0.04, top: 0.58, width: 0.74, height: 0.395 },
 };
@@ -129,9 +131,8 @@ const ZOMBIE_LAYOUTS = {
   airdrop: ruled(ZOMBIE_FIGURES.airdrop, { rows: TABS }),
   openFire: ruled(ZOMBIE_FIGURES.openFire, { sidearm: { left: 0.3, top: 0.04, width: 0.7, height: 0.1 } }),
   escorted: ruled(ZOMBIE_FIGURES.escorted, { backdrop: 'spawn', rows: TABS }),
-  // Hero Mode's Hydra cut-out stands for both modes (the player's choice).
-  hydra: spawn(HERO_FIGURES.hydra),
-  sentinel: ruled(ZOMBIE_FIGURES.sentinel, { backdrop: 'spawn', rows: TABS }),
+  hydra: spawn(COMMON_FIGURES.hydra),
+  sentinel: ruled(COMMON_FIGURES.sentinel, { backdrop: 'spawn', rows: TABS }),
   surfer: ruled(ZOMBIE_FIGURES.surfer, { backdrop: 'spawn', noNumber: true }),
 } satisfies Record<string, Layout>;
 
@@ -144,8 +145,8 @@ const HERO_LAYOUTS = {
   // The Overdrive card prints the Brute.
   overdrive: ruled(HERO_FIGURES.brute, { rows: BARS }),
   hidden: { ...BUST, figure: HERO_FIGURES.hidden, backdrop: 'special' },
-  hydra: spawn(HERO_FIGURES.hydra),
-  sentinel: ruled(HERO_FIGURES.sentinel, { backdrop: 'spawn', rows: TABS }),
+  hydra: spawn(COMMON_FIGURES.hydra),
+  sentinel: ruled(COMMON_FIGURES.sentinel, { backdrop: 'spawn', rows: TABS }),
   surfer: ruled(HERO_FIGURES.surfer, { backdrop: 'spawn', noNumber: true }),
 } satisfies Record<string, Layout>;
 
@@ -324,6 +325,17 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
   })();
   const plateBox: Box = ruleBox ? { ...frame.plate, top: ruleBox.top - PLATE_GAP - frame.plate.height } : frame.rule ? { ...frame.plate, top: STANDING.plate.top } : frame.plate;
 
+  const picture = standOn(frame.picture, layout.figure);
+  if (card.kind === 'bystanderCall') {
+    // The scan ends at the title plate, whose position varies with the translated rule.
+    const bottom = plateBox.top + 0.02;
+    const height = Math.min(picture.height, bottom - 0.025);
+    picture.width *= height / picture.height;
+    picture.height = height;
+    picture.top = bottom - height;
+    picture.left = (card.call === 'escorted' ? 0.36 : 0.37) - picture.width / 2;
+  }
+
   const plateText = (() => {
     const pad = Math.max(clearOfZoom(plateBox), inset.left);
     const width = plateBox.width * DESIGN_WIDTH - 2 * BOX_PADDING - pad - inset.right;
@@ -335,7 +347,7 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
   return (
     <View style={[styles.face, { backgroundColor: palette.sky, borderRadius: 12 * scale }]} {...reader}>
       <Image source={BACKDROPS[mode][frame.backdrop]} style={styles.fill} resizeMode="stretch" />
-      <Image source={layout.figure.source} style={place(standOn(frame.picture, layout.figure))} resizeMode="stretch" />
+      <Image source={layout.figure.source} style={place(picture)} resizeMode="stretch" />
       {number !== '' && (
         <View style={place(NUMBER_BOX)}>
           <Image source={NUMBER_TAG} style={styles.fill} resizeMode="stretch" />

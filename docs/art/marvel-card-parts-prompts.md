@@ -89,13 +89,13 @@ burst and the halftone entirely. PNG with alpha, the character about 1300 px tal
 | `zombie-specialist.png` | `assets/marvel/zombie-mode/specialist-clean.png` (with the electric baton and its sparks) |
 | `zombie-specialist-airdrop.png` | `assets/marvel/zombie-mode/specialist-airdrop-clean.png` |
 | `zombie-troopers-open-fire.png` | `assets/marvel/zombie-mode/troopers-open-fire-clean.png` |
-| `zombie-hydra-soldier.png` | `assets/marvel/zombie-mode/hydra-soldier-clean.png` |
-| `zombie-sentinel.png` | `assets/marvel/zombie-mode/sentinel-clean.png` |
+| `zombie-hydra-soldier.png` | `assets/marvel/common/hydra-soldier-clean.png` |
+| `zombie-sentinel.png` | `assets/marvel/common/sentinel-clean.png` |
 | `zombie-silver-surfer.png` | `assets/marvel/zombie-mode/silver-surfer-clean.png` (with his board) |
 | `hero-multiple-man-multiplication.png` | `assets/marvel/hero-mode/multiple-man-multiplication-clean.png` (both figures) |
 | `hero-overdrive.png` | `assets/marvel/hero-mode/overdrive-clean.png` |
-| `hero-hydra-soldier.png` | `assets/marvel/hero-mode/hydra-soldier-clean.png` |
-| `hero-sentinel.png` | `assets/marvel/hero-mode/sentinel-clean.png` |
+| `hero-hydra-soldier.png` | `assets/marvel/common/hydra-soldier-clean.png` |
+| `hero-sentinel.png` | `assets/marvel/common/sentinel-clean.png` |
 | `hero-silver-surfer.png` | `assets/marvel/hero-mode/silver-surfer-clean.png` (with his board) |
 
 ## 5. Game backgrounds, `assets/marvel/backgrounds/`
