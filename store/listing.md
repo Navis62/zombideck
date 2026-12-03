@@ -4,7 +4,7 @@ Text for the Google Play and App Store listings, one section per language. Limit
 
 Language codes are the Play Console ones (Ukrainian is `uk`, not `uk-UA`).
 
-Images: `feature-graphic.png` (Play Store banner, 1024×500) and `screenshots/` (1920×1080, in display order: `1-universes.png` the universes carousel, `2-modern-four-zones.png` a Modern game on four zones (official art), `3-modern-abomination.png` a Modern game with a named Abomination, `4-western.png` a Western game, `5-fantasy.png` a Fantasy game, `6-invader.png` an Invader game, `7-zoom.png` the card zoom, `8-expansions.png` the expansions menu).
+Images: `feature-graphic.png` (Play Store banner, 1024×500) and `screenshots/` (1920×1080, in display order: `1-universes.png` the universes carousel, `2-modern-four-zones.png` a Modern game on four zones (official art), `3-modern-abomination.png` a Modern game with a named Abomination, `4-western.png` a Western game, `5-fantasy.png` a Fantasy game, `6-invader.png` an Invader game, `7-marvel.png` a Marvel Zombies game in Zombie Mode, Team vs Team, `8-expansions.png` the expansions menu).
 
 ---
 
@@ -12,7 +12,7 @@ Images: `feature-graphic.png` (Play Store banner, 1024×500) and `screenshots/` 
 
 **Title:** Zombie Deck
 
-**Short description:** Unofficial spawn deck: Zombicide 2nd Ed., Black Plague, White Death and more
+**Short description:** Unofficial spawn deck: Zombicide 2nd Ed., Marvel Zombies, Black Plague and more
 
 **Full description:**
 
@@ -27,7 +27,6 @@ Zombie Deck replaces the zombie spawn deck of Zombicide 2nd Edition on your phon
 • Choose the Danger Level in one tap; show only the current level or all four
 • Shuffle the draw pile or reshuffle everything, and undo a draw
 • Your game is saved automatically: close the app and pick up where you left off; each universe keeps its own game
-• The screen stays on during the game
 • Works offline, no ads, no account, no data collected
 
 Expansions and promos (switch them on in the Expansions & promos menu):
@@ -39,9 +38,9 @@ The sci-fi universe. Invader: the Invader and Dark Side core boxes, alone or tog
 
 The Western universe. Zombicide: Undead or Alive: the core box with Walkers, Runners, Brutes, Abomination and Extra Activation cards, the Long-Dead Walkers, and a deck of named Abominations with their rules, dealt one at a time. Western expansions: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, Promos and Iron Maiden.
 
-The Marvel universes. Zombicide: Marvel Zombies, Zombie Mode (Marvel Zombies core box) and Hero Mode (X-Men Resistance core box), both with Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) and Clash of the Sinister Six: Team vs Team.
+The Marvel universes. Zombicide: Marvel Zombies, Zombie Mode (Marvel Zombies core box) and Hero Mode (X-Men Resistance core box), with cards drawn like the printed ones, Hydra Resurrection, Sentinel Strike, Galactus the Devourer and Clash of the Sinister Six. In Team vs Team, one button switches between the two teams’ decks.
 
-Available in English, French, German, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Ukrainian and Czech, with the official zombie names of each edition.
+Available in 10 languages, with the official zombie names of each edition.
 
 You need your own copy of the game to play: the app only replaces the spawn deck.
 
@@ -53,7 +52,7 @@ Fan-made and unofficial. Zombicide is a trademark of CMON Global Limited; this a
 
 **Titre :** Zombie Deck
 
-**Description courte :** Pioche zombie non officielle : Zombicide 2e éd., Black Plague, White Death…
+**Description courte :** Pioche zombie non officielle : Zombicide 2e éd., Marvel Zombies, Black Plague…
 
 **Description complète :**
 
@@ -62,12 +61,11 @@ Zombie Deck remplace la pioche zombie de Zombicide 2e édition sur votre télép
 • Toutes les cartes d'apparition de la boîte de base, avec le nombre de zombies de votre niveau de danger
 • Les cartes Ruée, Activation supplémentaire et Abomination, comme les vraies
 • Paquet d'Abominations en Moderne : Abominations nommées avec leur règle, piochées quand une carte Zombie en fait apparaître une, et cartes spéciales (SPAM, Gozer, Batman-qui-rit)
-• Art officiel sur les cartes Moderne ; Danny Trejo suivi dans « Sur le plateau », le choix applicable est mis en avant
+• Art officiel sur les cartes Moderne ; Danny Trejo suivi dans « Sur le plateau »
 • Bouton « Piocher une Abomination », en Moderne, en Western et en Médiéval-fantastique (quand des boss nommés sont choisis)
-• Choisissez le niveau de danger d'un geste ; affichez seulement le niveau en cours ou les quatre
+• Niveau de danger en un geste ; affichez le niveau en cours ou les quatre
 • Mélangez la pioche ou remélangez tout, et annulez une pioche
 • La partie est sauvegardée automatiquement : fermez l'appli et reprenez où vous en étiez ; chaque univers garde sa propre partie
-• L'écran reste allumé pendant la partie
 • Fonctionne hors ligne, sans publicité, sans compte, sans collecte de données
 
 Extensions et promos :
@@ -79,7 +77,7 @@ L'univers science-fiction. Invader : les boîtes de base Invader et Dark Side, s
 
 L'univers western. Zombicide: Undead or Alive : la boîte de base avec ses cartes Rôdeurs, Forcenés, Brutes, Abomination et Activation supplémentaire, les Long-Dead Walkers, et un paquet d'Abominations nommées avec leur règle, distribuées une par une. Extensions Western : Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, les promos et Iron Maiden.
 
-Les univers Marvel. Zombicide: Marvel Zombies, Mode Zombie (boîte Marvel Zombies) et Mode Héros (boîte X-Men Resistance), avec Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) et Clash of the Sinister Six : Équipe contre équipe.
+Les univers Marvel. Zombicide: Marvel Zombies, Mode Zombie (boîte Marvel Zombies) et Mode Héros (boîte X-Men Resistance), avec des cartes dessinées comme les imprimées, Hydra : Résurrection, Sentinel Strike, Galactus the Devourer et La bataille des Sinister Six. En Équipe contre équipe, un bouton passe de la pioche d’une équipe à l’autre.
 
 Disponible en 10 langues, avec les noms officiels des zombies de chaque édition.
 
@@ -93,7 +91,7 @@ Application de fan, non officielle. Zombicide est une marque de CMON Global Limi
 
 **Titel:** Zombie Deck
 
-**Kurzbeschreibung:** Inoffizieller Zombie-Stapel: Zombicide 2. Ed., Black Plague, White Death…
+**Kurzbeschreibung:** Inoffizieller Zombie-Stapel: Zombicide 2. Ed., Marvel Zombies, Black Plague…
 
 **Vollständige Beschreibung:**
 
@@ -105,10 +103,9 @@ Zombie Deck ersetzt den Zombie-Stapel von Zombicide Zweite Edition auf deinem Ha
 • Offizielle Bilder auf den Moderne-Karten
 • Danny Trejo unter „Auf dem Spielplan“ verfolgt; die Karte hebt die geltende Wahl hervor
 • Button „Monstrum ziehen“, in Moderne, Western und Fantasy (bei benannten Bossen)
-• Gefahrenstufe mit einem Tippen wählen; nur die aktuelle Stufe oder alle vier anzeigen
+• Gefahrenstufe mit einem Tippen; nur die aktuelle Stufe oder alle vier anzeigen
 • Nachziehstapel mischen oder alles neu mischen, und einen Zug rückgängig machen
 • Die Partie wird automatisch gespeichert: App schließen und später weiterspielen; jedes Universum behält seine eigene Partie
-• Der Bildschirm bleibt während der Partie an
 • Funktioniert offline, ohne Werbung, ohne Konto, ohne Datensammlung
 
 Erweiterungen und Promos (im Menü Erweiterungen & Promos einschalten):
@@ -120,7 +117,7 @@ Das Science-Fiction-Universum. Invader: die Grundboxen Invader und Dark Side, ei
 
 Das Western-Universum. Zombicide: Undead or Alive: die Grundbox mit Karten für Schlurfer, Läufer, Brutes, Monstren und Zusätzliche Aktivierung, die Long-Dead Walkers und ein Stapel benannter Monstren mit ihren Regeln, einzeln gezogen. Western-Erweiterungen: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, Promos und Iron Maiden.
 
-Die Marvel-Universen. Zombicide: Marvel Zombies, Zombie-Modus (Grundbox Marvel Zombies) und Helden-Modus (Grundbox X-Men Resistance), beide mit Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) und Clash of the Sinister Six: Team gegen Team.
+Die Marvel-Universen. Zombicide: Marvel Zombies, Zombie-Modus (Grundbox Marvel Zombies) und Helden-Modus (Grundbox X-Men Resistance), mit Karten wie die gedruckten, Hydra Resurrection, Sentinel Strike, Galactus the Devourer und Clash of the Sinister Six. Im Modus Team gegen Team wechselt ein Knopf zwischen den Stapeln der beiden Teams.
 
 Verfügbar in 10 Sprachen, mit den offiziellen Zombienamen jeder Ausgabe.
 
@@ -134,7 +131,7 @@ Fan-Projekt, inoffiziell. Zombicide ist eine Marke von CMON Global Limited; dies
 
 **Título:** Zombie Deck
 
-**Descripción breve:** Mazo de zombis no oficial: Zombicide 2ª Ed., Black Plague, White Death…
+**Descripción breve:** Mazo de zombis no oficial: Zombicide 2ª Ed., Marvel Zombies, Black Plague…
 
 **Descripción completa:**
 
@@ -143,13 +140,12 @@ Zombie Deck sustituye el mazo de zombis de Zombicide Segunda Edición en tu móv
 • Todas las cartas de aparición de la caja básica, con el número de zombis de tu nivel de peligro
 • Cartas de Avance impetuoso, Activación adicional y Abominación, como las de verdad
 • Mazo de Abominaciones en Moderno: Abominaciones con nombre y su regla, que se roban cuando una carta de Zombi hace aparecer una, y cartas especiales (SPAM, Gozer, El Batman que Ríe)
-• Arte oficial en las cartas Moderno, como las impresas
+• Arte oficial en las cartas Moderno
 • Danny Trejo en «En el tablero»: la carta resalta la opción que se aplica
 • Botón «Robar una Abominación», en Moderno, en Western y en Fantasía (con jefes con nombre)
-• Elige el nivel de peligro con un toque; muestra solo el nivel actual o los cuatro
+• Nivel de peligro en un toque; muestra solo el nivel actual o los cuatro
 • Baraja el mazo o vuelve a barajarlo todo, y deshaz un robo
 • La partida se guarda sola: cierra la app y continúa donde lo dejaste; cada universo conserva su propia partida
-• La pantalla se mantiene encendida durante la partida
 • Funciona sin conexión, sin anuncios, sin cuenta y sin recoger datos
 
 Expansiones y promos (actívalas en el menú Expansiones y promos):
@@ -161,7 +157,7 @@ El universo de ciencia ficción. Invader: las cajas básicas Invader y Dark Side
 
 El universo Western. Zombicide: Undead or Alive: la caja básica con cartas de Caminantes, Corredores, Brutos, Abominación y Activación adicional, los Long-Dead Walkers y un mazo de Abominaciones con nombre y su regla, que se roban de una en una. Expansiones Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, los promos e Iron Maiden.
 
-Los universos Marvel. Zombicide: Marvel Zombies, Modo Zombi (caja básica Marvel Zombies) y Modo Héroe (caja básica X-Men Resistance), ambos con Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) y Clash of the Sinister Six: Equipo contra equipo.
+Los universos Marvel. Zombicide: Marvel Zombies, Modo Zombi (caja básica Marvel Zombies) y Modo Héroe (caja básica X-Men Resistance), con cartas como las impresas, Hydra Resurrection, Sentinel Strike, Galactus the Devourer y Clash of the Sinister Six. En Equipo contra equipo, un botón pasa del mazo de un equipo al del otro.
 
 Disponible en 10 idiomas, con los nombres oficiales de los zombis de cada edición.
 
@@ -175,7 +171,7 @@ Creada por fans, no oficial. Zombicide es una marca de CMON Global Limited; esta
 
 **Titolo:** Zombie Deck
 
-**Descrizione breve:** Mazzo Zombie non ufficiale: Zombicide 2a Ed., Black Plague, White Death…
+**Descrizione breve:** Mazzo Zombie non ufficiale: Zombicide 2a Ed., Marvel Zombies, Black Plague…
 
 **Descrizione completa:**
 
@@ -184,13 +180,12 @@ Zombie Deck sostituisce il mazzo Zombie di Zombicide 2a Edizione sul tuo telefon
 • Tutte le carte Zombie della scatola base, con il numero di zombie del tuo Livello di Pericolo
 • Carte Assalto, Attivazione Extra e Abominio, come quelle vere
 • Mazzo Abomini in Moderno: Abomini con nome e la loro regola, pescati quando una carta Zombie ne genera uno, più carte speciali (SPAM, Gozer, Batman Che Ride)
-• Illustrazioni ufficiali sulle carte Moderno, come quelle stampate
+• Illustrazioni ufficiali sulle carte Moderno
 • Danny Trejo seguito: la carta evidenzia la scelta che vale; Deambulante Trejo e Trejobominio restano in «Sul tabellone»
 • Pulsante «Pesca un Abominio», in Moderno, in Western e in Fantasy (con boss con nome)
 • Scegli il Livello di Pericolo con un tocco; mostra solo il livello attuale o tutti e quattro
 • Mescola il mazzo o rimescola tutto, e annulla una pescata
 • La partita si salva da sola: chiudi l'app e riprendi da dove eri rimasto; ogni universo conserva la sua partita
-• Lo schermo resta acceso durante la partita
 • Funziona offline, senza pubblicità, senza account, senza raccolta di dati
 
 Espansioni e promo (da attivare nel menu Espansioni e promo):
@@ -202,7 +197,7 @@ L'universo fantascientifico. Invader: le scatole base Invader e Dark Side, da so
 
 L'universo Western. Zombicide: Undead or Alive: la scatola base con carte Deambulanti, Corridori, Bruti, Abominio e Attivazione Extra, i Long-Dead Walkers e un mazzo di Abomini con nome e la loro regola, pescati uno alla volta. Espansioni Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, le promo e Iron Maiden.
 
-Gli universi Marvel. Zombicide: Marvel Zombies, Modalità Zombie (scatola base Marvel Zombies) e Modalità Eroi (scatola base X-Men Resistance), entrambe con Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) e Clash of the Sinister Six: Squadra contro squadra.
+Gli universi Marvel. Zombicide: Marvel Zombies, Modalità Zombie (scatola base Marvel Zombies) e Modalità Eroi (scatola base X-Men Resistance), con carte come quelle stampate, Hydra Resurrection, Sentinel Strike, Galactus the Devourer e Clash of the Sinister Six. In Squadra contro squadra, un pulsante passa dal mazzo di una squadra all’altro.
 
 Disponibile in 10 lingue, con i nomi ufficiali degli zombie di ogni edizione.
 
@@ -216,7 +211,7 @@ Creata da fan, non ufficiale. Zombicide è un marchio di CMON Global Limited; qu
 
 **Tytuł:** Zombie Deck
 
-**Krótki opis:** Nieoficjalna talia Zombie: Zombicide 2. ed., Czarna Plaga, White Death…
+**Krótki opis:** Nieoficjalna talia Zombie: Zombicide 2. ed., Marvel Zombies, Czarna Plaga…
 
 **Pełny opis:**
 
@@ -231,7 +226,6 @@ Zombie Deck zastępuje talię Zombie z Zombicide 2. edycja na twoim telefonie lu
 • Wybierz poziom zagrożenia jednym dotknięciem; pokaż tylko bieżący poziom lub wszystkie cztery
 • Potasuj talię lub przetasuj wszystko i cofnij dobranie karty
 • Gra zapisuje się automatycznie: zamknij aplikację i wróć do rozgrywki później; każdy świat ma własną zapisaną grę
-• Ekran nie gaśnie podczas gry
 • Działa offline, bez reklam, bez konta, bez zbierania danych
 
 Dodatki i promo (do włączenia w menu Dodatki i promo):
@@ -243,9 +237,9 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Świat Western. Zombicide: Undead or Alive: podstawowe pudełko z kartami Szwendaczy, Biegaczy, Osiłków, Abominacji i Dodatkowej Aktywacji, Long-Dead Walkers oraz talia nazwanych Abominacji z ich zasadami, dobieranych pojedynczo. Dodatki Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, Promo i Iron Maiden.
 
-Światy Marvel. Zombicide: Marvel Zombies, Tryb Zombie (pudełko Marvel Zombies) i Tryb Bohaterów (pudełko X-Men Resistance), oba z dodatkami Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) i Clash of the Sinister Six: Drużyna kontra drużyna.
+Światy Marvel. Zombicide: Marvel Zombies, Tryb Zombie (pudełko Marvel Zombies) i Tryb Bohaterów (pudełko Rewolucja X-Men), z kartami jak drukowane, Hydra Resurrection, Sentinel Strike, Galactus the Devourer i Clash of the Sinister Six. W trybie Drużyna kontra drużyna jeden przycisk przełącza między taliami obu drużyn.
 
-Dostępna po polsku, angielsku, francusku, niemiecku, hiszpańsku, włosku, w portugalskim brazylijskim, rosyjskim, ukraińskim i czeskim.
+Dostępna w 10 językach, z oficjalnymi nazwami zombie z każdego wydania.
 
 Potrzebujesz własnego egzemplarza gry: aplikacja zastępuje tylko talię Zombie.
 
@@ -257,7 +251,7 @@ Projekt fanowski, nieoficjalny. Zombicide jest znakiem towarowym CMON Global Lim
 
 **Título:** Zombie Deck
 
-**Descrição curta:** Baralho de zumbis não oficial: Zombicide 2ª Ed., Black Plague, White Death…
+**Descrição curta:** Baralho de zumbis não oficial: Zombicide 2ª Ed., Marvel Zombies, Black Plague…
 
 **Descrição completa:**
 
@@ -266,13 +260,12 @@ Zombie Deck substitui o baralho de zumbis de Zombicide 2ª Edição no seu celul
 • Todas as cartas de entrada da caixa básica, com o número de zumbis do seu Nível de Perigo
 • Cartas de Investida, Ativação Extra e Abominação, iguais às de verdade
 • Baralho de Abominações no Moderno: Abominações nomeadas com suas regras, compradas quando uma carta de Zumbi gera uma, e cartas especiais (SPAM, Gozer, Batman-Who-Laughs)
-• Arte oficial nas cartas do Moderno, como as impressas
+• Arte oficial nas cartas do Moderno
 • Danny Trejo acompanhado: a carta destaca a escolha que vale; Lerdo Trejo e Trejobominação ficam em “No tabuleiro”
 • Botão “Comprar uma Abominação”, no Moderno, no Western e na Fantasia (com chefes nomeados)
 • Escolha o Nível de Perigo com um toque; mostre só o nível atual ou os quatro
 • Embaralhe o baralho ou embaralhe tudo de novo, e desfaça uma compra
 • A partida é salva automaticamente: feche o app e continue de onde parou; cada universo guarda a sua própria partida
-• A tela fica ligada durante a partida
 • Funciona offline, sem anúncios, sem conta e sem coleta de dados
 
 Expansões e promos (ative no menu Expansões e promos):
@@ -284,7 +277,7 @@ O universo de ficção científica. Invader: as caixas básicas Invader e Dark S
 
 O universo Western. Zombicide: Undead or Alive: a caixa básica com cartas de Lerdos, Corredores, Brutos, Abominação e Ativação Extra, os Long-Dead Walkers e um baralho de Abominações nomeadas com suas regras, compradas uma de cada vez. Expansões Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, os promos e Iron Maiden.
 
-Os universos Marvel. Zombicide: Marvel Zombies, Modo Zumbi (caixa básica Marvel Zombies) e Modo Herói (caixa básica X-Men Resistance), ambos com Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) e Clash of the Sinister Six: Equipe contra equipe.
+Os universos Marvel. Zombicide: Marvel Zombies, Modo Zumbi (caixa básica Marvel Zombies) e Modo Herói (caixa básica X-Men Resistance), com cartas como as impressas, Hydra Resurrection, Sentinel Strike, Galactus the Devourer e Clash of the Sinister Six. Em Equipe contra equipe, um botão passa do baralho de uma equipe para o da outra.
 
 Disponível em 10 idiomas, com os nomes oficiais dos zumbis de cada edição.
 
@@ -298,7 +291,7 @@ Feito por fãs, não oficial. Zombicide é uma marca da CMON Global Limited; est
 
 **Название:** Zombie Deck
 
-**Краткое описание:** Неофициальная колода зомби: «Зомбицид» 2-я ред., фэнтези, White Death…
+**Краткое описание:** Неофициальная колода зомби: «Зомбицид» 2-я ред., Marvel Zombies, фэнтези…
 
 **Полное описание:**
 
@@ -313,7 +306,6 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 • Выбирайте уровень опасности одним касанием; показывайте только текущий уровень или все четыре
 • Перемешайте колоду или перемешайте всё, отмените взятие карты
 • Партия сохраняется автоматически: закройте приложение и продолжите позже; в каждом мире своя партия
-• Экран не гаснет во время партии
 • Работает офлайн, без рекламы, без аккаунта и без сбора данных
 
 Дополнения и промо (включаются в меню «Дополнения и промо»):
@@ -325,9 +317,9 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 
 Мир Western. Zombicide: Undead or Alive: базовая коробка с картами ходоков, бегунов, громил, отродий и дополнительного хода, Long-Dead Walkers и колода именных отродий с их правилами, берутся по одному. Дополнения Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, промо и Iron Maiden.
 
-Миры Marvel. Zombicide: Marvel Zombies, Режим зомби (коробка Marvel Zombies) и Режим героев (коробка X-Men Resistance), оба с дополнениями Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) и Clash of the Sinister Six: команда против команды.
+Миры Marvel. Zombicide: Marvel Zombies, режим зомби (коробка Marvel Zombies) и режим героев (коробка X-Men Resistance), с картами как печатные, Hydra Resurrection, Sentinel Strike, Galactus the Devourer и Clash of the Sinister Six. В режиме «команда против команды» одна кнопка переключает колоды двух команд.
 
-Доступно на русском, английском, французском, немецком, испанском, итальянском, польском и бразильском португальском, украинском и чешском, с официальными названиями зомби каждого издания.
+Доступно на 10 языках, с официальными названиями зомби каждого издания.
 
 Для игры нужен свой экземпляр игры: приложение заменяет только колоду зомби.
 
@@ -339,7 +331,7 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 
 **Назва:** Zombie Deck
 
-**Короткий опис:** Неофіційна колода зомбі: «Зомбіцид» 2-га ред., Біла смерть, фентезі…
+**Короткий опис:** Неофіційна колода зомбі: «Зомбіцид» 2-га ред., Marvel Zombies, фентезі…
 
 **Повний опис:**
 
@@ -365,9 +357,9 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Світ Western. Zombicide: Undead or Alive: базова коробка з картами блукачів, бігунів, виродків, потвор і додаткової активації, Long-Dead Walkers та колода іменних потвор з їхніми правилами, беруться по одній. Доповнення Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, промо та Iron Maiden.
 
-Світи Marvel. Zombicide: Marvel Zombies, Режим зомбі (коробка Marvel Zombies) і Режим героїв (коробка X-Men Resistance), обидва з доповненнями Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) і Clash of the Sinister Six: команда проти команди.
+Світи Marvel. Zombicide: Marvel Zombies, режим зомбі (коробка Marvel Zombies) і режим героїв (коробка X-Men Resistance), з картами як друковані, Hydra Resurrection, Sentinel Strike, Galactus the Devourer і Clash of the Sinister Six. У режимі «команда проти команди» одна кнопка перемикає колоди двох команд.
 
-Доступно українською, англійською, французькою, німецькою, іспанською, італійською, польською, бразильською португальською, російською та чеською, з офіційними назвами зомбі кожного видання.
+Доступно 10 мовами, з офіційними назвами зомбі кожного видання.
 
 Для гри потрібен власний примірник гри: застосунок замінює лише колоду появи зомбі.
 
@@ -379,7 +371,7 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 **Název:** Zombie Deck
 
-**Krátký popis:** Neoficiální balíček zombií: Zombicide 2. edice, Černý mor, Bílá smrt…
+**Krátký popis:** Neoficiální balíček zombií: Zombicide 2. edice, Marvel Zombies, Černý mor…
 
 **Dlouhý popis:**
 
@@ -394,7 +386,6 @@ Zombie Deck nahrazuje balíček karet zombií ze hry Zombicide 2. edice ve vaše
 • Úroveň nebezpečí vyberete jedním klepnutím; zobrazte jen aktuální úroveň, nebo všechny čtyři
 • Zamíchejte balíček nebo vše znovu zamíchejte a vraťte vytažení karty zpět
 • Hra se ukládá automaticky: zavřete aplikaci a pokračujte později; každý svět si drží vlastní hru
-• Obrazovka zůstává během hry zapnutá
 • Funguje offline, bez reklam, bez účtu a bez sběru dat
 
 Rozšíření a promo (zapínají se v nabídce Rozšíření a promo):
@@ -406,9 +397,9 @@ Sci-fi svět. Invader: základní krabice Invader a Dark Side, samostatně či s
 
 Western svět. Zombicide: Undead or Alive: základní krabice s kartami chodců, běžců, ranařů, zrůd a Extra aktivace, Long-Dead Walkers a balíček pojmenovaných zrůd s pravidly, tažených jednotlivě. Rozšíření Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, promo a Iron Maiden.
 
-Světy Marvel. Zombicide: Marvel Zombies, Zombie režim (krabice Marvel Zombies) a Hrdinský režim (krabice X-Men Resistance), oba s rozšířeními Hydra Resurrection, Sentinel Strike, Galactus (Silver Surfer) a Clash of the Sinister Six: Tým proti týmu.
+Světy Marvel. Zombicide: Marvel Zombies, Zombie režim (krabice Marvel Zombies) a Hrdinský režim (krabice X-Men Resistance), s kartami jako tištěné, Hydra Resurrection, Sentinel Strike, Galactus the Devourer a Clash of the Sinister Six. V režimu Tým proti týmu jedno tlačítko přepíná balíčky obou týmů.
 
-Dostupné v češtině, angličtině, francouzštině, němčině, španělštině, italštině, polštině, brazilské portugalštině, ruštině a ukrajinštině, s oficiálními názvy zombií z každého vydání.
+Dostupné v 10 jazycích, s oficiálními názvy zombií z každého vydání.
 
 K hraní potřebujete vlastní kopii hry: aplikace nahrazuje pouze balíček zombií.
 
@@ -418,84 +409,84 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language. Release name: `1.3.1`.
+Play Console, 500 characters per language. Release name: `1.4.0`.
 
 <en-US>
-Fixes and improvements:
-• Invader and Western: long rules are now on the back of the card
-• Invader: artwork restored from the printed cards
-• Fantasy: Eternal Empire is played as an expansion of White Death
-• Fantasy: each box's own Abominations and Necromancers can be switched off in the boss menu
+New: the Marvel universes!
+• Zombicide: Marvel Zombies, Zombie Mode and Hero Mode (X-Men Resistance), with cards drawn like the printed ones
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer and Clash of the Sinister Six
+• Team vs Team: each team keeps its own deck, one button switches between them
+• Card terms checked against the official rulebooks
 </en-US>
 
 <fr-FR>
-Corrections et améliorations :
-• Invader et Western : les règles longues passent au dos de la carte
-• Invader : illustrations restaurées d'après les cartes imprimées
-• Médiéval-fantastique : Eternal Empire se joue comme extension de White Death
-• Médiéval-fantastique : les Abominations et Nécromanciens de chaque boîte se désactivent dans le menu des boss
+Nouveau : les univers Marvel !
+• Zombicide: Marvel Zombies, Mode Zombie et Mode Héros (X-Men Resistance), avec des cartes dessinées comme les cartes imprimées
+• Hydra : Résurrection, Sentinel Strike, Galactus the Devourer et La bataille des Sinister Six
+• Équipe contre équipe : chaque équipe garde sa pioche, un bouton passe de l’une à l’autre
+• Termes des cartes vérifiés d’après les règles officielles
 </fr-FR>
 
 <de-DE>
-Korrekturen und Verbesserungen:
-• Invader und Western: Lange Regeln stehen jetzt auf der Kartenrückseite
-• Invader: Bilder nach den gedruckten Karten wiederhergestellt
-• Fantasy: Eternal Empire wird als Erweiterung von White Death gespielt
-• Fantasy: Die eigenen Monstren und Nekromanten jeder Box lassen sich im Boss-Menü abschalten
+Neu: die Marvel-Universen!
+• Zombicide: Marvel Zombies, Zombie-Modus und Helden-Modus (X-Men Resistance), mit Karten wie die gedruckten
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer und Clash of the Sinister Six
+• Team gegen Team: Jedes Team behält seinen Stapel, ein Knopf wechselt zwischen beiden
+• Kartenbegriffe nach den offiziellen Regeln geprüft
 </de-DE>
 
 <es-ES>
-Correcciones y mejoras:
-• Invader y Western: las reglas largas pasan al dorso de la carta
-• Invader: ilustraciones restauradas a partir de las cartas impresas
-• Fantasía: Eternal Empire se juega como expansión de White Death
-• Fantasía: las Abominaciones y Nigromantes propios de cada caja se pueden desactivar en el menú de jefes
+Novedad: ¡los universos Marvel!
+• Zombicide: Marvel Zombies, Modo Zombi y Modo Héroe (X-Men Resistance), con cartas dibujadas como las impresas
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer y Clash of the Sinister Six
+• Equipo contra equipo: cada equipo conserva su mazo, un botón pasa de uno a otro
+• Términos de las cartas revisados con los reglamentos oficiales
 </es-ES>
 
 <it-IT>
-Correzioni e miglioramenti:
-• Invader e Western: le regole lunghe passano sul retro della carta
-• Invader: illustrazioni ripristinate dalle carte stampate
-• Fantasy: Eternal Empire si gioca come espansione di White Death
-• Fantasy: gli Abomini e i Negromanti di ogni scatola si possono disattivare nel menu dei boss
+Novità: gli universi Marvel!
+• Zombicide: Marvel Zombies, Modalità Zombie e Modalità Eroi (X-Men Resistance), con carte disegnate come quelle stampate
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer e Clash of the Sinister Six
+• Squadra contro squadra: ogni squadra tiene il suo mazzo, un pulsante passa dall’una all’altra
+• Termini delle carte verificati sui regolamenti ufficiali
 </it-IT>
 
 <pl-PL>
-Poprawki i ulepszenia:
-• Invader i Western: długie zasady są teraz na rewersie karty
-• Invader: ilustracje odtworzone z drukowanych kart
-• Fantasy: Eternal Empire gra się jako dodatek do White Death
-• Fantasy: własne Abominacje i Nekromantów każdego pudełka można wyłączyć w menu bossów
+Nowość: światy Marvel!
+• Zombicide: Marvel Zombies, Tryb Zombie i Tryb Bohaterów (Rewolucja X-Men), z kartami jak drukowane
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer i Clash of the Sinister Six
+• Drużyna kontra drużyna: każda drużyna ma własną talię, jeden przycisk przełącza między nimi
+• Nazwy na kartach sprawdzone z oficjalnymi instrukcjami
 </pl-PL>
 
 <pt-BR>
-Correções e melhorias:
-• Invader e Western: as regras longas agora ficam no verso da carta
-• Invader: ilustrações restauradas a partir das cartas impressas
-• Fantasia: Eternal Empire é jogada como expansão de White Death
-• Fantasia: as Abominações e Necromantes de cada caixa podem ser desativados no menu de chefes
+Novidade: os universos Marvel!
+• Zombicide: Marvel Zombies, Modo Zumbi e Modo Herói (X-Men Resistance), com cartas desenhadas como as impressas
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer e Clash of the Sinister Six
+• Equipe contra equipe: cada equipe mantém seu baralho, um botão passa de um para o outro
+• Termos das cartas conferidos com os manuais oficiais
 </pt-BR>
 
 <ru-RU>
-Исправления и улучшения:
-• Invader и Western: длинные правила теперь на обороте карты
-• Invader: иллюстрации восстановлены по печатным картам
-• Фэнтези: Eternal Empire играется как дополнение к White Death
-• Фэнтези: собственных отродий и некромантов каждой коробки можно отключить в меню боссов
+Новое: миры Marvel!
+• Zombicide: Marvel Zombies, режим зомби и режим героев (X-Men Resistance), с картами как печатные
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer и Clash of the Sinister Six
+• Команда против команды: у каждой команды своя колода, одна кнопка переключает между ними
+• Названия на картах сверены с официальными правилами
 </ru-RU>
 
 <uk>
-Виправлення та покращення:
-• Invader і Western: довгі правила тепер на звороті карти
-• Invader: ілюстрації відновлено за друкованими картами
-• Фентезі: «Нескорена Імперія» грається як доповнення до «Білої смерті»
-• Фентезі: власних потвор і некромантів кожної коробки можна вимкнути в меню босів
+Нове: світи Marvel!
+• Zombicide: Marvel Zombies, режим зомбі та режим героїв (X-Men Resistance), з картами як друковані
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer і Clash of the Sinister Six
+• Команда проти команди: кожна команда має свою колоду, одна кнопка перемикає між ними
+• Назви на картах звірено з офіційними правилами
 </uk>
 
 <cs-CZ>
-Opravy a vylepšení:
-• Invader a Western: dlouhá pravidla jsou nyní na rubu karty
-• Invader: ilustrace obnoveny podle tištěných karet
-• Fantasy: Věčné císařství se hraje jako rozšíření Bílé smrti
-• Fantasy: vlastní zrůdy a nekromanty každé krabice lze vypnout v nabídce bossů
+Novinka: světy Marvel!
+• Zombicide: Marvel Zombies, Zombie režim a Hrdinský režim (X-Men Resistance), s kartami jako ty tištěné
+• Hydra Resurrection, Sentinel Strike, Galactus the Devourer a Clash of the Sinister Six
+• Tým proti týmu: každý tým má vlastní balíček, jedno tlačítko přepíná mezi nimi
+• Názvy na kartách ověřeny podle oficiálních pravidel
 </cs-CZ>
