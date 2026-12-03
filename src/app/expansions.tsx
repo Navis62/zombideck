@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
 import { type Boss, BOSS_RULES, presentSetIds } from '@/data/threat';
-import { allExpansions, noExpansions, switchableSets, UNIVERSES, withCoreBox } from '@/data/universes';
+import { allExpansions, noExpansions, switchableSets, UNIVERSES, withCoreBox, withExclusiveMode } from '@/data/universes';
 import { activeSetIds } from '@/game/engine';
 import type { BossRule, CardSet } from '@/game/types';
 import { useApp } from '@/game/store';
@@ -35,7 +35,7 @@ export default function ExpansionsScreen() {
                   // From the current list: two switches flipped before a render both count.
                   onValueChange={(on) =>
                     setExpansions((list) =>
-                      withCoreBox(current, [...list.filter((id) => id !== set.id), ...(on ? [set.id] : [])], set.id),
+                      withExclusiveMode(current, withCoreBox(current, [...list.filter((id) => id !== set.id), ...(on ? [set.id] : [])], set.id), on ? set.id : undefined),
                     )
                   }
                   accessibilityLabel={label}

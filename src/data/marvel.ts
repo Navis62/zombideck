@@ -22,11 +22,21 @@ const REMOVED_IN_TEAM_VS_TEAM: ReadonlySet<ZombieCard['kind']> = new Set([
 
 const CORE_BOXES: ReadonlySet<string> = new Set([MARVEL_ZOMBIES, X_MEN_RESISTANCE]);
 
-/** Clash of the Sinister Six, Team vs Team (rulebook p.5): "Remove from the Zombie Mode deck / Hero Mode deck" the 6 hero, 4 Extra Activation, 2 bystander and 4 action cards of the core box only. */
+/**
+ * Clash of the Sinister Six, Team vs Team (rulebook p.5): each team draws from its core box Spawn deck ("Use the Hero Mode
+ * Zombie Hordes Spawn deck for the Zombie Team and the Zombie Mode S.H.I.E.L.D. Agents Spawn deck for the Living Team"),
+ * without the 6 hero, 4 Extra Activation, 2 bystander and 4 action cards; no expansion card joins it.
+ */
 export const trimTeamVsTeam = (cards: readonly ZombieCard[], setIds: ReadonlySet<string>): ZombieCard[] =>
   [...TEAM_VS_TEAM_SETS].some((id) => setIds.has(id))
-    ? cards.filter((card) => !(CORE_BOXES.has(card.setId) && REMOVED_IN_TEAM_VS_TEAM.has(card.kind)))
+    ? cards.filter((card) => CORE_BOXES.has(card.setId) && !REMOVED_IN_TEAM_VS_TEAM.has(card.kind))
     : [...cards];
+
+/** The two sides of Team vs Team: the Living Team plays the Zombie Mode deck, the Zombie Team the Hero Mode deck, each in its own universe's game. */
+export const TEAM_VS_TEAM_SIDES = {
+  marvelZombie: { set: TEAM_VS_TEAM_ZOMBIE, core: MARVEL_ZOMBIES, team: 'living', other: 'marvelHero' },
+  marvelHero: { set: TEAM_VS_TEAM_HERO, core: X_MEN_RESISTANCE, team: 'zombie', other: 'marvelZombie' },
+} as const;
 
 type CardDraft = MarvelCard extends infer C ? (C extends MarvelCard ? Omit<C, 'id' | 'setId'> : never) : never;
 type Role = 'line' | 'heavy' | 'fast';

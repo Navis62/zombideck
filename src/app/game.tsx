@@ -24,8 +24,12 @@ import { DiscardSheet } from '@/components/discard-sheet';
 import { FlipCard, PERSPECTIVE } from '@/components/flip-card';
 import { scrolledRecently } from '@/components/scroll-guard';
 import { ZoomButton } from '@/components/zoom-button';
-import { bossTrigger, CARDS_BY_ID, cardEffect, isTrejoCard, UNIVERSES } from '@/data/universes';
+import { TEAM_VS_TEAM_SIDES } from '@/data/marvel';
+import { DEFAULT_THREAT } from '@/data/threat';
+import { bossTrigger, CARDS_BY_ID, cardEffect, isTrejoCard, tailorDeck, UNIVERSES } from '@/data/universes';
 import {
+  activeSetIds,
+  ALL_PARTS,
   chooseGained,
   DANGER_LEVELS,
   drawAbomination,
@@ -33,6 +37,7 @@ import {
   drawNextCard,
   liveBosses,
   MAX_ZONES,
+  newGame,
   newGroups,
   noPowers,
   pendingChoice,
@@ -87,7 +92,7 @@ const BOARD_NAME_SIZE = 17;
 const KIND_BAR_WIDTH = 6;
 
 export default function GameScreen() {
-  const { game, setGame, haptics, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard } = useApp();
+  const { game, games, setGame, setGameOf, setUniverse, haptics, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard } = useApp();
   const drawnKey = game?.piles.drawn.join('|') ?? '';
   useKeepAwake();
 
@@ -335,6 +340,23 @@ export default function GameScreen() {
     shuffleWith((state) => reshuffleAll(state, Math.random, bossPowers));
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/menu'));
+  // Team vs Team: each team draws from its own universe's game. The other team's game opens in place, started with its
+  // core box deck and as many zones when it has none; a game of the other mode played the usual way is not replaced
+  // by a single tap, its menu opens instead.
+  const side = game.universe === 'marvelZombie' || game.universe === 'marvelHero' ? TEAM_VS_TEAM_SIDES[game.universe] : undefined;
+  const teamVsTeam = !!side && game.setIds.includes(side.set);
+  const otherSide = side && TEAM_VS_TEAM_SIDES[side.other];
+  const switchTeam = () => {
+    if (!side || !otherSide) return;
+    const other = games[side.other];
+    if (!other) {
+      const { sets } = UNIVERSES[side.other];
+      const setIds = activeSetIds(sets, [otherSide.core, otherSide.set]);
+      setGameOf(side.other, newGame(sets, setIds, ALL_PARTS, Math.random, game.zones, side.other, tailorDeck(side.other, DEFAULT_THREAT, setIds)));
+    }
+    setUniverse(side.other);
+    if (other && !other.setIds.includes(otherSide.set)) router.replace('/menu');
+  };
 
   const shown = sequence ? 1 : Math.max(1, slots.length);
   const label = zones > 1 || slots.length > 1 ? (sequence ? SEQUENCE_HEADER : ZONE_LABEL) : 0;
@@ -573,6 +595,14 @@ export default function GameScreen() {
 
         <ScrollView style={styles.controls} contentContainerStyle={styles.controlsContent}>
           <Button compact label={`‹ ${t('game.back')}`} onPress={leave} />
+          {teamVsTeam && otherSide && (
+            <Button
+              compact
+              label={`⇄ ${t(otherSide.team === 'living' ? 'game.livingTeam' : 'game.zombieTeam')}`}
+              onPress={switchTeam}
+              accessibilityHint={t('game.switchTeamHint')}
+            />
+          )}
           <Text style={styles.heading}>{t('danger.title')}</Text>
           <View style={styles.levels}>
             {DANGER_LEVELS.map((level) => (

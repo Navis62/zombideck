@@ -9,7 +9,7 @@ import { MODERN_FOOTER_SIZE, MODERN_FOOTER_TEXT, MODERN_HEADER_SIZE, MODERN_PAPE
 import { modernTextSize } from '@/components/modern-text';
 import { SCROLL_TRACKING } from '@/components/scroll-guard';
 import { COUNT_LABEL_STRIP, WESTERN_PARTS } from '@/components/western-parts';
-import { MarvelFace, marvelRuleOnBack } from '@/components/marvel-face';
+import { MarvelFace, marvelHasRuleBox, MarvelSidearmReminder, SIDEARM } from '@/components/marvel-face';
 import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernTextCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
 import { marvelModeOf } from '@/data/marvel';
 import { ABOMINATIONS, BOSS_RULE_IDS, type BossRuleId, NAMED_NECROMANCERS, NAMED_ZOMBIES, PLAIN_RULE_NECROMANCERS } from '@/data/fantasy';
@@ -503,7 +503,8 @@ export function BossFace({ reveal, width, universe, side = 'front', onFlip, zoom
 export function cardHasBack(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: Reveal): boolean {
   const shown = asRevealed(card, reveal);
   const { footer } = cardText(shown, danger, t, reveal);
-  if (isMarvelCard(shown)) return marvelRuleOnBack(shown, footer);
+  // A Marvel card without a rule box keeps its rule off the card, as printed.
+  if (isMarvelCard(shown)) return marvelHasRuleBox(shown) && !!footer && !isShort(footer);
   const printed = isFantasyCard(shown) && revealedName(reveal) && (shown.kind === 'bossCall' || shown.kind === 'necromancer');
   return !!footer && (!isShort(footer) || !!printed);
 }
@@ -574,19 +575,19 @@ function marvelText(card: MarvelCard, danger: DangerLevel, t: Translate): CardTe
   switch (card.kind) {
     case 'marvelSpawn':
       return {
-        title: card.rush ? t('card.rushTitle', { zombies: t(`zombie.${card.enemy}.rush`) }) : t(`zombie.${card.enemy}.other`),
+        title: card.rush ? t('card.marvelRushTitle', { zombies: t(`zombie.${card.enemy}.rush`) }) : t(`zombie.${card.enemy}.other`),
         footer: card.rush ? t('card.rushRule') : card.enemy === 'sentinel' ? t('card.sentinelRule') : undefined,
         spoken: counted(card.counts),
       };
     case 'enemyHero':
       return { title: t(`card.${card.hero}`), spoken: '' };
     case 'marvelExtra':
-      return { title: t('card.extra'), footer: t('card.extraRule'), spoken: `${level}: ${danger === 'blue' ? t('card.extraNobody') : t(`zombie.${card.enemy}.all`)}` };
+      return { title: t('card.marvelExtra'), footer: t('card.marvelExtraRule'), spoken: `${level}: ${danger === 'blue' ? t('card.extraNobody') : t(`zombie.${card.enemy}.all`)}` };
     case 'marvelAction':
       return {
         title: t(`card.${card.action}`),
         footer: t(`card.${card.action}Rule`),
-        spoken: card.action === 'troopersOpenFire' ? `${t('card.sidearm')}: ${SIDEARM_PROFILE}` : counted(card.counts),
+        spoken: card.action === 'troopersOpenFire' ? `${t('card.sidearm')}: ${SIDEARM.range}, ${SIDEARM.dice}, ${SIDEARM.accuracy}` : counted(card.counts),
       };
     case 'bystanderCall':
       return {
@@ -599,13 +600,10 @@ function marvelText(card: MarvelCard, danger: DangerLevel, t: Translate): CardTe
   }
 }
 
-// Printed in the Sidearm box of Troopers Open Fire!: Range, dice, Accuracy.
-const SIDEARM_PROFILE = '0-1, 1, 5+';
-
-function MarvelCardFace({ card, danger, text, zoomButton }: { card: MarvelCard; danger: DangerLevel; text: CardText; zoomButton?: boolean }) {
+function MarvelCardFace({ card, danger, text, footerOnFront, zoomButton }: { card: MarvelCard; danger: DangerLevel; text: CardText; footerOnFront: boolean; zoomButton?: boolean }) {
   const { scale } = useContext(CardStyle);
   const announced = useContext(CardAnnounced);
-  return <MarvelFace card={card} danger={danger} text={text} scale={scale} reader={readerProps(text, announced)} zoomButton={zoomButton} />;
+  return <MarvelFace card={card} danger={danger} text={text} scale={scale} reader={readerProps(text, announced)} ruleOnBack={!footerOnFront} zoomButton={zoomButton} />;
 }
 
 const extraLine = (zombie: ExtraZombie | InvaderXeno | WesternActivated, at: DangerLevel, t: Translate) =>
@@ -623,7 +621,7 @@ function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOu
 
   if (isFantasyCard(card)) return <FantasyFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
   if (isInvaderCard(card)) return <InvaderFace card={card} danger={danger} text={text} footerOnFront={footerOnFront} />;
-  if (isMarvelCard(card)) return <MarvelCardFace card={card} danger={danger} text={text} zoomButton={zoomButton} />;
+  if (isMarvelCard(card)) return <MarvelCardFace card={card} danger={danger} text={text} footerOnFront={footerOnFront} zoomButton={zoomButton} />;
   if (isWesternCard(card)) return <WesternFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
 
   return <ModernCardFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} zoomButton={zoomButton} trejoOutcome={trejoOutcome} />;
@@ -1477,9 +1475,11 @@ function RuleSide(props: {
   onFlip?: () => void;
   zoomButton?: boolean;
 }) {
-  const { styles } = useContext(CardStyle);
+  const { styles, scale } = useContext(CardStyle);
   const { title, footer } = props.text;
   const panel = SIDE_PANEL[props.universe];
+  // The Troopers' Sidearm stays in sight under the rule that calls for it.
+  const sidearm = props.card?.kind === 'marvelAction' && props.card.action === 'troopersOpenFire';
   const face = BOSS_LOOK[props.universe].face;
   // The back is only for sighted taps: the card's button reads the rule, so the header and the text are no stop.
   const announced = useContext(CardAnnounced);
@@ -1499,6 +1499,7 @@ function RuleSide(props: {
               {line}
             </Text>
           ))}
+          {sidearm && <MarvelSidearmReminder scale={scale} />}
           </Pressable>
         </ScrollView>
       </View>

@@ -265,7 +265,19 @@ export function withCoreBox(universe: Universe, storedExpansions: readonly strin
 
 export function allExpansions(universe: Universe, expansions: readonly string[]): string[] {
   const all = switchableSets(universe).filter((set) => !set.mode).map((set) => set.id);
-  return withCoreBox(universe, [...all, ...expansions.filter((id) => !all.includes(id))]);
+  return withExclusiveMode(universe, withCoreBox(universe, [...all, ...expansions.filter((id) => !all.includes(id))]));
+}
+
+/**
+ * A way to play (Team vs Team) uses the core boxes alone: switching it on switches the other expansions off, and
+ * switching an expansion on switches it off. Without a set just switched on, the expansions win.
+ */
+export function withExclusiveMode(universe: Universe, expansions: readonly string[], switchedOn?: string): string[] {
+  const modes = universe.optionalSets.filter((set) => set.mode).map((set) => set.id);
+  const others = universe.optionalSets.filter((set) => !set.mode && !set.core).map((set) => set.id);
+  if (!expansions.some((id) => modes.includes(id)) || !expansions.some((id) => others.includes(id))) return [...expansions];
+  const dropped = switchedOn !== undefined && modes.includes(switchedOn) ? others : modes;
+  return expansions.filter((id) => !dropped.includes(id));
 }
 
 export function noExpansions(universe: Universe, expansions: readonly string[]): string[] {

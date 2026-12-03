@@ -57,6 +57,8 @@ type AppContextValue = {
   /** The game of every universe, for the carousel. */
   games: ByUniverse<GameState | null>;
   setGame: (update: (game: GameState | null) => GameState | null) => void;
+  /** Starts or replaces the game of another universe (the other team of Team vs Team). */
+  setGameOf: (universe: UniverseId, game: GameState) => void;
   /** Danny Trejo on the board in the current game (`none` without a game). */
   trejoStage: TrejoStage;
   /** What a Trejo card on display resolved to: 1 Activate, 2 Transform, 3 Spawn; undefined for any other card. */
@@ -188,6 +190,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [universe],
   );
 
+  const setGameOf = useCallback((id: UniverseId, next: GameState) => setGames((all) => ({ ...all, [id]: next })), []);
+
   const trejoStage: TrejoStage = game?.piles.trejo.stage ?? 'none';
   const trejoChoice = useCallback((cardId: string) => game?.piles.trejo.resolved[cardId], [game]);
   const trejoOnBoard = useCallback(
@@ -262,6 +266,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       game,
       games,
       setGame,
+      setGameOf,
       trejoStage,
       trejoChoice,
       trejoOnBoard,
@@ -288,6 +293,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       game,
       games,
       setGame,
+      setGameOf,
       trejoStage,
       trejoChoice,
       trejoOnBoard,

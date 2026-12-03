@@ -11,7 +11,7 @@ import { WESTERN_SETS } from '../data/western.ts';
 import { en } from '../i18n/en.ts';
 import { entryPosition, slotOf, slotPosition, tableSlots } from './table.ts';
 import { type Boss, DEFAULT_THREAT, FANTASY_BOSS_IDS, MODERN_ABOMINATIONS, MODERN_BOSS_IDS, parseThreat, WESTERN_ABOMINATIONS, WESTERN_BOSS_IDS, WESTERN_BOSS_RULES, presentSetIds, tailorFantasyDeck, tailorModernDeck, tailorWesternDeck, type Threat } from '../data/threat.ts';
-import { allExpansions, tailorDeck, bossCopiesOf, bossIdsOf, bossTrigger as fantasyBossTrigger, CARDS_BY_ID, cardEffect, cardIdsOf, isTrejoCard, noExpansions, switchableSets, UNIVERSES, withCoreBox } from '../data/universes.ts';
+import { allExpansions, tailorDeck, bossCopiesOf, bossIdsOf, bossTrigger as fantasyBossTrigger, CARDS_BY_ID, cardEffect, cardIdsOf, isTrejoCard, noExpansions, switchableSets, UNIVERSES, withCoreBox, withExclusiveMode } from '../data/universes.ts';
 import {
   activeSetIds,
   ALL_PARTS,
@@ -404,6 +404,18 @@ test('every expansion has a name in every language', async () => {
       assert.ok((texts as Record<string, string>)[`set.${set.id}`], `${language}: set.${set.id}`);
     }
   }
+});
+
+test('French elides "de" before a filled-in word that starts with a vowel', async () => {
+  const { translator } = await import('../i18n/translations.ts');
+  const fr = translator('fr');
+  assert.equal(fr('card.rushTitle', { zombies: fr('zombie.trooper.rush') }), 'Ruée d’Opérateurs');
+  assert.equal(fr('card.rushTitle', { zombies: fr('zombie.guard.rush') }), 'Ruée de Gardes');
+  // "Héros" starts with an aspirated h: no elision.
+  assert.equal(fr('card.rushTitle', { zombies: 'Héros' }), 'Ruée de Héros');
+  // "Yeti" starts with a consonant sound.
+  assert.equal(fr('card.rushTitle', { zombies: 'Yetis' }), 'Ruée de Yetis');
+  assert.equal(translator('en')('card.rushTitle', { zombies: 'Operators' }), 'Operators Rush!');
 });
 
 test('every set splits into easier and harder cards, Extra Activations apart', () => {
@@ -3220,7 +3232,7 @@ test('Team vs Team leaves 26 of the 42 printed cards in each core spawn deck (Cl
   assert.equal(trimmed('marvelHero', 'xmenResistance', 'teamVsTeamHero').length, 26);
 });
 
-test('Team vs Team keeps the Hydra Resurrection Extra Activation: only the core box cards go (Clash rulebook p.5, "Remove from the Zombie Mode deck")', () => {
+test('Team vs Team plays the trimmed core box deck alone, whatever expansion is on (Clash rulebook p.5, "Spawn Decks: Use the Hero Mode Zombie Hordes Spawn deck…")', () => {
   const sets = (universe: 'marvelZombie' | 'marvelHero') => UNIVERSES[universe].sets;
   const deck = (universe: 'marvelZombie' | 'marvelHero', ids: string[]) =>
     tailorDeck(universe, DEFAULT_THREAT, ids)(
@@ -3228,22 +3240,30 @@ test('Team vs Team keeps the Hydra Resurrection Extra Activation: only the core 
       () => 0,
     ).cards.map((card) => card.id);
   const zombie = deck('marvelZombie', ['marvelZombies', 'hydraResurrectionZombie', 'teamVsTeamZombie']);
-  assert.equal(zombie.length, 26 + 7);
-  assert.ok(zombie.includes('hydraResurrectionZombie-007'));
+  assert.equal(zombie.length, 26);
+  assert.ok(zombie.every((id) => id.startsWith('marvelZombies-')));
   assert.ok(!zombie.includes('marvelZombies-037'));
   const hero = deck('marvelHero', ['xmenResistance', 'hydraResurrectionHero', 'teamVsTeamHero']);
-  assert.equal(hero.length, 26 + 7);
-  assert.ok(hero.includes('hydraResurrectionHero-007'));
+  assert.equal(hero.length, 26);
+  assert.ok(hero.every((id) => id.startsWith('xmenResistance-')));
 });
 
-test('select all leaves the Team vs Team mode alone, and deselect all still counts it as a choice made', () => {
+test('select all switches the Team vs Team mode off, and deselect all still counts it as a choice made', () => {
   for (const id of ['marvelZombie', 'marvelHero'] as const) {
     const universe = UNIVERSES[id];
     const modes = universe.optionalSets.filter((set) => set.mode).map((set) => set.id);
     assert.equal(modes.length, 1);
     assert.deepEqual(allExpansions(universe, []).filter((setId) => modes.includes(setId)), []);
-    assert.deepEqual(allExpansions(universe, modes), allExpansions(universe, []).concat(modes));
+    assert.deepEqual(allExpansions(universe, modes), allExpansions(universe, []));
   }
+});
+
+test('Team vs Team and the other expansions switch each other off: the mode plays the core box alone', () => {
+  const universe = UNIVERSES.marvelZombie;
+  assert.deepEqual(withExclusiveMode(universe, ['marvelZombies', 'hydraResurrectionZombie', 'teamVsTeamZombie'], 'teamVsTeamZombie'), ['marvelZombies', 'teamVsTeamZombie']);
+  assert.deepEqual(withExclusiveMode(universe, ['marvelZombies', 'teamVsTeamZombie', 'hydraResurrectionZombie'], 'hydraResurrectionZombie'), ['marvelZombies', 'hydraResurrectionZombie']);
+  assert.deepEqual(withExclusiveMode(universe, ['marvelZombies', 'teamVsTeamZombie']), ['marvelZombies', 'teamVsTeamZombie']);
+  assert.deepEqual(withExclusiveMode(UNIVERSES.modern, ['fortHendrix', 'toxicCityMall']), ['fortHendrix', 'toxicCityMall']);
 });
 
 const HIDDEN = 'xmenResistance-041';

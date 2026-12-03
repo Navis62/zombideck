@@ -109,3 +109,26 @@ recognisable characters.
 |---|---|
 | `zombie-mode.jpg` | Zombie Mode (the players are the zombies, the enemies are an armed agency): a big American city street at night under military quarantine: concrete barricades and steel crowd barriers, searchlight beams crossing the sky, a parked armoured troop carrier, an abandoned police car, broken shop windows, wet asphalt reflecting the lights. Cold grey-blue palette with a few warm orange lights. |
 | `hero-mode.jpg` | Hero Mode (the players are the last living heroes, the enemies are zombies): the same kind of city by day after the fall: a wrecked street with burnt cars, a toppled bus, torn posters, smoke columns between skyscrapers, a sickly green haze, distant shambling silhouettes very small and blurred on the horizon. Desaturated greens and rust reds. |
+
+## 6. Weapon profile, `assets/marvel/cards/`
+
+The "Troopers Open Fire!" card prints the Troopers' Sidearm under a dark blue plate: a pale panel with the weapon's
+**type**, **Range**, **Dice** and **Accuracy**, each value after its icon (`0-1`, `1`, `5+`). The app draws the plate
+(the tinted `extra-bar.png`) and writes the name and the three values; it needs the blank panel and the four icons.
+The user attaches two crops of printed cards as reference: the Sidearm of "Troopers Open Fire!" and, larger and more
+detailed, the "Missile Barrage" weapon of a Super Hero. Copy their look; do not copy their text.
+
+| File | Size | Subject |
+|---|---|---|
+| `weapon-profile.png` | 600x110 PNG | The blank profile panel: a flat pale beige paper panel (#E9E1C8) with a fine grain and a faint halftone, a thin dark navy ink frame (#2C3547) about 4 px, square corners, no divider, no icon, no text. It sits right under the plate, so its top edge is straight; its left end may be cut straight too. |
+| `icon-weapon-ranged.png` | 128x128 PNG | The weapon type icon of a ranged weapon, as printed on the left of the panel: a soft mid-grey disc with a lighter centre, and on it the white ranged-attack mark (three sharp claw-like streaks fanning out from the lower left towards the upper right, like a shot leaving a barrel), slightly worn print look. Transparent outside the disc. |
+| `icon-range.png` | 128x128 PNG | The Range icon: a short straight arrow pointing to the lower left at 45° (the head at the lower left, as printed), a solid triangular head and a small perpendicular bar at its tail, in flat dark ink. Transparent background. |
+| `icon-dice.png` | 128x128 PNG | The Dice icon: one six-sided die seen slightly from above (top face and one side face visible), rounded edges, dark ink outline and pips, the faces filled with a light grey. Transparent background. |
+| `icon-accuracy.png` | 128x128 PNG | The Accuracy icon: a crosshair, a thin circle with four short ticks crossing it at top, bottom, left and right and a small dot in the middle, in flat dark ink. Transparent background. |
+
+- The dark ink of `icon-range.png` and `icon-accuracy.png` is near-black (#1C1812) and flat, with no grey shade, so
+  the app can tint them; `icon-dice.png` and `icon-weapon-ranged.png` keep their two tones.
+- The four icons share the same line weight and fill the canvas with an even margin of about 8 px, so they line up at
+  the same size next to the values.
+- Same rules as above: no letters, numbers or logos; under 60 KB per icon and 150 KB for the panel. Write only these
+  five files and report them.

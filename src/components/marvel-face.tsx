@@ -6,7 +6,7 @@ import { DANGER_LEVELS } from '@/game/engine';
 import { useApp } from '@/game/store';
 import type { DangerLevel, MarvelAction, MarvelCard, MarvelEnemy } from '@/game/types';
 import type { Translate } from '@/i18n/translations';
-import { CARD_COLORS, MARVEL_COLORS, marvelFonts } from '@/theme';
+import { CARD_COLORS, MARVEL_COLORS, type MarvelFonts, marvelFonts } from '@/theme';
 
 /**
  * A card is drawn from blank parts like the printed one: its background, the character cut out of the official art, then the
@@ -32,8 +32,21 @@ const CARD_HEIGHT = DESIGN_WIDTH * CARD_RATIO;
 const PRINTED_LEVELS = [...DANGER_LEVELS].reverse();
 
 const SINGLE_ROW_SCALE = 1.75;
+/** Bar text: largest size as a share of the bar height, and a line tall enough for the accent of a capital ("RÔDEUR", not cut to look like a diaeresis). */
+const BAR_TEXT_MAX = 0.5;
+const BAR_LINE = 1.35;
 const CURRENT_ROW = { grow: 0.012, left: 0.035 };
 const BOX_PADDING = 5;
+/** The Sidearm profile panel under its plate (share of the card height), set in from the plate's slanted left end (share of the card width). */
+const SIDEARM_PROFILE_HEIGHT = 0.12;
+/** The Sidearm plate: its width (share of the card width) and height (share of the card height). */
+const SIDEARM_WIDTH = 0.7;
+const SIDEARM_PLATE_HEIGHT = 0.1;
+const SIDEARM_PROFILE_INDENT = 0.05;
+/** Sizes in the Sidearm profile, in design px: the weapon type icon fills its height on the left, each stat icon sits above its value. */
+const SIDEARM_ICON = 17;
+const SIDEARM_TYPE_ICON = 32;
+const SIDEARM_VALUE_SIZE = 17;
 /** The enlarge button (zoom-button.tsx: 30 px + 6 px inset, plus a margin) covers the bottom-left corner in screen px. */
 const ZOOM_CLEARANCE = 40;
 const NUMBER_BOX: Box = { left: 0.83, top: 0.935, width: 0.15, height: 0.048 };
@@ -45,6 +58,8 @@ const PLATE_INSET = { zombie: { left: 0.06, right: 0.07 }, hero: { left: 0.07, r
 const TITLE_EM = { zombie: 0.47, hero: 0.44, cyrillic: 0.68 };
 const RULE_EM = { latin: 0.42, cyrillic: 0.58 };
 const TITLE_FIT = { max: 22, min: 9, line: 1.02, lines: 2 };
+/** Smallest title size (design px) kept on one line before the title breaks onto two. */
+const TITLE_ONE_LINE_MIN = 13;
 const RULE_FIT = { max: 15, min: 8, line: 1.12 };
 /** Space between the title plate and the rule box under it, as a share of the card height. */
 const PLATE_GAP = 0.008;
@@ -61,19 +76,19 @@ const ZOMBIE_FIGURES = {
   guard: figure(require('../../assets/marvel/zombie-mode/guard-clean.png'), 1089, 1340),
   specialist: figure(require('../../assets/marvel/zombie-mode/specialist-clean.png'), 1362, 1340, 1.2, -0.09),
   superHero: figure(require('../../assets/marvel/zombie-mode/super-hero-silhouette.png'), 700, 1000),
-  airdrop: figure(require('../../assets/marvel/zombie-mode/specialist-airdrop-clean.png'), 1427, 1340),
+  airdrop: figure(require('../../assets/marvel/zombie-mode/specialist-airdrop-clean.png'), 1427, 1340, 1.15, 0.12),
   openFire: figure(require('../../assets/marvel/zombie-mode/troopers-open-fire-clean.png'), 1141, 1340),
   escorted: figure(require('../../assets/marvel/zombie-mode/bystander-silhouette.png'), 225, 531),
-  surfer: figure(require('../../assets/marvel/zombie-mode/silver-surfer-clean.png'), 535, 451),
+  surfer: figure(require('../../assets/marvel/zombie-mode/silver-surfer-clean.png'), 535, 451, 1.4, 0.14),
 };
 const HERO_FIGURES = {
   walker: figure(require('../../assets/marvel/hero-mode/walker-clean.png'), 1053, 1493),
   brute: figure(require('../../assets/marvel/hero-mode/brute-clean.png'), 1254, 1254),
-  runner: figure(require('../../assets/marvel/hero-mode/runner-clean.png'), 1284, 1225),
+  runner: figure(require('../../assets/marvel/hero-mode/runner-clean.png'), 1284, 1225, 1, 0.08),
   zombieHero: figure(require('../../assets/marvel/hero-mode/zombie-hero-silhouette.png'), 700, 1000),
   multiplication: figure(require('../../assets/marvel/hero-mode/multiple-man-multiplication-clean.png'), 888, 1340),
   hidden: figure(require('../../assets/marvel/hero-mode/hidden-bystander-silhouette.png'), 225, 531),
-  surfer: figure(require('../../assets/marvel/hero-mode/silver-surfer-clean.png'), 673, 633),
+  surfer: figure(require('../../assets/marvel/hero-mode/silver-surfer-clean.png'), 673, 633, 1.4, 0.14),
 };
 
 const BACKDROPS: Record<MarvelMode, Record<Backdrop, ImageSourcePropType>> = {
@@ -99,6 +114,14 @@ const PARTS = {
   hero: { fill: require('../../assets/marvel/cards/title-plate-hero-fill.png'), edge: require('../../assets/marvel/cards/title-plate-hero.png') },
 };
 const RULE_BOX = require('../../assets/marvel/cards/rule-box.png');
+/** The weapon profile printed under the Sidearm plate: its panel, the ranged weapon type, Range, Dice and Accuracy. */
+const WEAPON = {
+  panel: require('../../assets/marvel/cards/weapon-profile.png'),
+  ranged: require('../../assets/marvel/cards/icon-weapon-ranged.png'),
+  range: require('../../assets/marvel/cards/icon-range.png'),
+  dice: require('../../assets/marvel/cards/icon-dice.png'),
+  accuracy: require('../../assets/marvel/cards/icon-accuracy.png'),
+};
 const NUMBER_TAG = require('../../assets/marvel/cards/number-tag.png');
 
 const TABS: RowSpec = { kind: 'tab', left: 0.705, top: 0.035, pitch: 0.15, height: 0.148 };
@@ -129,7 +152,7 @@ const ZOMBIE_LAYOUTS = {
   specialist: spawn(ZOMBIE_FIGURES.specialist),
   superHero: { ...spawn(ZOMBIE_FIGURES.superHero), backdrop: 'hero' },
   airdrop: ruled(ZOMBIE_FIGURES.airdrop, { rows: TABS }),
-  openFire: ruled(ZOMBIE_FIGURES.openFire, { sidearm: { left: 0.3, top: 0.04, width: 0.7, height: 0.1 } }),
+  openFire: ruled(ZOMBIE_FIGURES.openFire, { sidearm: { left: 0.3, top: 0.04, width: SIDEARM_WIDTH, height: SIDEARM_PLATE_HEIGHT } }),
   escorted: ruled(ZOMBIE_FIGURES.escorted, { backdrop: 'spawn', rows: TABS }),
   hydra: spawn(COMMON_FIGURES.hydra),
   sentinel: ruled(COMMON_FIGURES.sentinel, { backdrop: 'spawn', rows: TABS }),
@@ -272,20 +295,20 @@ function fitFont(text: string, box: { width: number; height: number }, limits: {
 
 const ruleSpace = (rule: Box) => ({ width: rule.width * DESIGN_WIDTH - 2 * BOX_PADDING, height: rule.height * CARD_HEIGHT - 2 * BOX_PADDING });
 
-/** True when the rule is too long for the box printed on the scan: it goes on the back, whatever the language (the widest letters stand for all). */
-export function marvelRuleOnBack(card: MarvelCard, footer: string | undefined): boolean {
-  const rule = footer ? frameOf(card, layoutOf(card, marvelModeOf(card))).rule : undefined;
-  return !!rule && !fitFont(footer as string, ruleSpace(rule), RULE_FIT, RULE_EM.cyrillic).fits;
-}
+/** Whether the card prints a rule box: only then can its rule go on the back. */
+export const marvelHasRuleBox = (card: MarvelCard): boolean => !!frameOf(card, layoutOf(card, marvelModeOf(card))).rule;
 
 const place = (box: Box) => ({ position: 'absolute' as const, left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` });
 
-export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
+export function MarvelFace({ card, danger, text, scale, reader, ruleOnBack, zoomButton }: {
   card: MarvelCard;
   danger: DangerLevel;
   text: { title: string; footer?: string };
   scale: number;
   reader: object;
+  /** The rule is longer than two lines: it goes on the back, like in every universe (`cardHasBack`). */
+  ruleOnBack: boolean;
+  /** The enlarge button sits in the bottom-left corner: the title plate moves right of it. */
   zoomButton?: boolean;
 }) {
   const { t, language, cardDisplay } = useApp();
@@ -298,24 +321,15 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
   const palette = MARVEL_COLORS[mode];
   const number = !layout.noNumber && /\d{3}$/.test(card.id) ? `#${card.id.slice(-3)}` : '';
   const footer = text.footer;
-  const overflowing = marvelRuleOnBack(card, footer);
+  const overflowing = ruleOnBack;
   const inset = { left: PLATE_INSET[mode].left * frame.plate.width * DESIGN_WIDTH, right: PLATE_INSET[mode].right * frame.plate.width * DESIGN_WIDTH };
 
-  // A box at the bottom-left leaves room for the enlarge button.
-  const clearOfZoom = (box: Box) => {
-    const bottomGap = (1 - box.top - box.height) * CARD_HEIGHT * scale;
-    return zoomButton && bottomGap < ZOOM_CLEARANCE ? Math.max(0, ZOOM_CLEARANCE - box.left * DESIGN_WIDTH * scale) / scale : 0;
-  };
-
+  // The text stays where the enlarged card has it: the enlarge button sits over the plate's left end.
   const ruleText = (() => {
     if (!frame.rule || !footer || overflowing) return undefined;
-    const space = ruleSpace(frame.rule);
     const em = cyrillic ? RULE_EM.cyrillic : RULE_EM.latin;
-    // The rule fits the whole box (marvelRuleOnBack); clearing the enlarge button is dropped when it would make it overflow.
-    const pad = clearOfZoom(frame.rule);
-    const cleared = fitFont(footer, { width: space.width - pad, height: space.height }, RULE_FIT, em);
-    const { size, lines } = cleared.fits ? cleared : fitFont(footer, space, RULE_FIT, em);
-    return { pad: cleared.fits ? pad : 0, size, lines };
+    const { size, lines } = fitFont(footer, ruleSpace(frame.rule), RULE_FIT, em);
+    return { size, lines };
   })();
 
   // The rule box shrinks to its text from the bottom of the card, the plate sits on it; without a rule on the front, the plate goes down.
@@ -323,7 +337,11 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
     const height = Math.min(frame.rule.height, (ruleText.lines * ruleText.size * RULE_FIT.line + 2 * BOX_PADDING) / CARD_HEIGHT);
     return { ...frame.rule, top: frame.rule.top + frame.rule.height - height, height };
   })();
-  const plateBox: Box = ruleBox ? { ...frame.plate, top: ruleBox.top - PLATE_GAP - frame.plate.height } : frame.rule ? { ...frame.plate, top: STANDING.plate.top } : frame.plate;
+  const stacked: Box = ruleBox ? { ...frame.plate, top: ruleBox.top - PLATE_GAP - frame.plate.height } : frame.rule ? { ...frame.plate, top: STANDING.plate.top } : frame.plate;
+  const shifted: Box = zoomButton ? { ...stacked, left: Math.max(stacked.left, ZOOM_CLEARANCE / (DESIGN_WIDTH * scale)) } : stacked;
+  // Pushed right, the plate reaches over the card number: it goes up to clear it.
+  const overNumber = number !== '' && shifted.left + shifted.width > NUMBER_BOX.left && shifted.top + shifted.height > NUMBER_BOX.top - PLATE_GAP;
+  const plateBox: Box = overNumber ? { ...shifted, top: NUMBER_BOX.top - PLATE_GAP - shifted.height } : shifted;
 
   const picture = standOn(frame.picture, layout.figure);
   if (card.kind === 'bystanderCall') {
@@ -335,12 +353,17 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
     picture.top = bottom - height;
     picture.left = (card.call === 'escorted' ? 0.36 : 0.37) - picture.width / 2;
   }
+  // The Sidearm plate and its profile below it stand where a lone count tab would.
+  const sidearmBox = layout.sidearm && centredOn({ ...layout.sidearm, height: layout.sidearm.height + SIDEARM_PROFILE_HEIGHT }, loneTabCentre(ruleBox?.top));
 
   const plateText = (() => {
-    const pad = Math.max(clearOfZoom(plateBox), inset.left);
+    const pad = inset.left;
     const width = plateBox.width * DESIGN_WIDTH - 2 * BOX_PADDING - pad - inset.right;
     const em = cyrillic ? TITLE_EM.cyrillic : TITLE_EM[mode];
-    const { size } = fitFont(text.title.toUpperCase(), { width, height: plateBox.height * CARD_HEIGHT - 2 * BOX_PADDING }, TITLE_FIT, em);
+    const box = { width, height: plateBox.height * CARD_HEIGHT - 2 * BOX_PADDING };
+    // One line as long as it stays large enough, like the printed plates; only a longer title takes two.
+    const single = fitFont(text.title.toUpperCase(), box, { ...TITLE_FIT, lines: 1 }, em);
+    const { size } = single.fits && single.size >= TITLE_ONE_LINE_MIN ? single : fitFont(text.title.toUpperCase(), box, TITLE_FIT, em);
     return { pad, size };
   })();
 
@@ -357,13 +380,7 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
         </View>
       )}
       {frame.rows && labels && <Rows spec={frame.rows} labels={labels} danger={danger} single={cardDisplay === 'current'} floor={ruleBox?.top} scale={scale} font={fonts.count} />}
-      {layout.sidearm && (
-        <Part part={PARTS.bar} color={MARVEL_COLORS.sidearm} box={layout.sidearm}>
-          <Text style={[styles.sidearmText, { fontFamily: fonts.count, fontSize: 19 * scale }]} numberOfLines={1}>
-            {t('card.sidearm').toUpperCase()}
-          </Text>
-        </Part>
-      )}
+      {sidearmBox && <SidearmWeapon box={sidearmBox} plateShare={SIDEARM_PLATE_HEIGHT / (SIDEARM_PLATE_HEIGHT + SIDEARM_PROFILE_HEIGHT)} scale={scale} fonts={fonts} label={t('card.sidearm')} />}
       <Part
         part={PARTS[mode]}
         color={frame.background}
@@ -380,7 +397,7 @@ export function MarvelFace({ card, danger, text, scale, reader, zoomButton }: {
       {ruleBox && ruleText && (
         <View style={place(ruleBox)}>
           <Image source={RULE_BOX} style={styles.fill} resizeMode="stretch" />
-          <View style={[styles.content, { padding: BOX_PADDING * scale, paddingLeft: (BOX_PADDING + ruleText.pad) * scale }]}>
+          <View style={[styles.content, { padding: BOX_PADDING * scale, }]}>
             <Text style={[styles.ruleText, { fontFamily: fonts.text, fontSize: ruleText.size * scale, lineHeight: ruleText.size * RULE_FIT.line * scale }]}>{footer}</Text>
           </View>
         </View>
@@ -406,11 +423,74 @@ function Part(props: { part: { fill: ImageSourcePropType; edge: ImageSourcePropT
   );
 }
 
+/** The Sidearm Attack the Troopers perform, as printed under its plate: Range, Dice, Accuracy. */
+export const SIDEARM = { range: '0-1', dice: '1', accuracy: '5+' } as const;
+
+/** The Sidearm plate with its profile below, set in from the plate's slanted left end, filling `box`. */
+function SidearmWeapon({ box, plateShare, scale, fonts, label }: { box: Box; plateShare: number; scale: number; fonts: MarvelFonts; label: string }) {
+  const indent = SIDEARM_PROFILE_INDENT / SIDEARM_WIDTH;
+  return (
+    <View pointerEvents="none" style={place(box)}>
+      <SidearmProfile box={{ left: indent, top: plateShare, width: 1 - indent, height: 1 - plateShare }} scale={scale} font={fonts.count} />
+      <Part part={PARTS.bar} color={MARVEL_COLORS.sidearm} box={{ left: 0, top: 0, width: 1, height: plateShare }}>
+        <Text style={[styles.sidearmText, { fontFamily: fonts.count, fontSize: 19 * scale }]} numberOfLines={1}>
+          {label.toUpperCase()}
+        </Text>
+      </Part>
+    </View>
+  );
+}
+
+/** The Troopers' Sidearm as on the front, for the back of "Troopers Open Fire!" under its rule. */
+export function MarvelSidearmReminder({ scale }: { scale: number }) {
+  const { t, language } = useApp();
+  const height = (SIDEARM_PLATE_HEIGHT + SIDEARM_PROFILE_HEIGHT) * CARD_HEIGHT * scale;
+  return (
+    <View style={{ width: SIDEARM_WIDTH * DESIGN_WIDTH * scale, height, alignSelf: 'center', marginTop: 8 * scale }}>
+      <SidearmWeapon box={{ left: 0, top: 0, width: 1, height: 1 }} plateShare={SIDEARM_PLATE_HEIGHT / (SIDEARM_PLATE_HEIGHT + SIDEARM_PROFILE_HEIGHT)} scale={scale} fonts={marvelFonts(language, 'zombie')} label={t('card.sidearm')} />
+    </View>
+  );
+}
+
+/** Range, Dice and Accuracy in a light panel, each value after its printed icon. */
+function SidearmProfile({ box, scale, font }: { box: Box; scale: number; font: string }) {
+  const icon = { width: SIDEARM_ICON * scale, height: SIDEARM_ICON * scale };
+  // As printed: each value under its icon, a rule between the values.
+  const stat = (source: ImageSourcePropType, value: string, first?: boolean) => (
+    <View style={[styles.sidearmStat, !first && { borderLeftWidth: 1.5 * scale }]}>
+      <Image source={source} style={icon} />
+      <Text style={[styles.sidearmValue, { fontFamily: font, fontSize: SIDEARM_VALUE_SIZE * scale, lineHeight: SIDEARM_VALUE_SIZE * 1.1 * scale }]}>{value}</Text>
+    </View>
+  );
+  return (
+    <View pointerEvents="none" style={place(box)}>
+      <Image source={WEAPON.panel} style={styles.fill} resizeMode="stretch" />
+      <View style={[styles.sidearmProfile, { paddingHorizontal: 4 * scale }]}>
+        <Image source={WEAPON.ranged} style={{ width: SIDEARM_TYPE_ICON * scale, height: SIDEARM_TYPE_ICON * scale, marginRight: 2 * scale }} />
+        {stat(WEAPON.range, SIDEARM.range, true)}
+        {stat(WEAPON.dice, SIDEARM.dice)}
+        {stat(WEAPON.accuracy, SIDEARM.accuracy)}
+      </View>
+    </View>
+  );
+}
+
+/** The count tab shown alone: as far from the bottom as the column's centre is from the top, raised by half its height, above any rule box (`floor`). */
+function loneTab(floor = 1): Box {
+  const height = TABS.height * SINGLE_ROW_SCALE;
+  const centred = (TABS.top + (TABS.top + 3 * TABS.pitch + TABS.height)) / 2 - height / 2;
+  const top = Math.min(1 - centred - 1.5 * height, floor - PLATE_GAP - height);
+  return { left: TABS.left, top, width: 1 - TABS.left, height };
+}
+const loneTabCentre = (floor?: number) => {
+  const tab = loneTab(floor);
+  return tab.top + tab.height / 2;
+};
+const centredOn = (box: Box, centre: number): Box => ({ ...box, top: centre - box.height / 2 });
+
 function Rows(props: { spec: RowSpec; labels: RowLabel[]; danger: DangerLevel; single: boolean; floor?: number; scale: number; font: string }) {
   const { spec, labels, scale } = props;
   const widthOf = (left: number) => 1 - left;
-  const top = spec.top;
-  const bottom = spec.top + 3 * spec.pitch + spec.height;
   const labelOf = (level: DangerLevel) => labels[DANGER_LEVELS.indexOf(level)];
   const size = (box: Box, label: RowLabel[]) => {
     const heightDu = box.height * CARD_HEIGHT;
@@ -420,13 +500,13 @@ function Rows(props: { spec: RowSpec; labels: RowLabel[]; danger: DangerLevel; s
       return Math.min(heightDu * 0.62, (widthDu * 0.8) / (0.35 + 0.5 * digits));
     }
     const longest = label.reduce((a, l) => ((l.text?.length ?? 0) > a.length ? (l.text as string) : a), '');
-    return fitFont(longest.toUpperCase(), { width: widthDu, height: heightDu }, { max: heightDu * 0.55, min: 7, line: 1, lines: 1 }, 0.5).size;
+    return fitFont(longest.toUpperCase(), { width: widthDu, height: heightDu }, { max: heightDu * BAR_TEXT_MAX, min: 7, line: 1, lines: 1 }, 0.5).size;
   };
   const row = (level: DangerLevel, box: Box, fontSize: number, veiled?: boolean) => {
     const label = labelOf(level);
     return (
       <Part key={level} part={PARTS[spec.kind]} color={MARVEL_COLORS.levels[level]} box={box} veil={veiled ? MARVEL_COLORS.tabShade : undefined}>
-        <Text style={[styles.rowText, { fontFamily: props.font, fontSize: fontSize * scale, lineHeight: fontSize * 1.1 * scale }]} numberOfLines={1}>
+        <Text style={[styles.rowText, { fontFamily: props.font, fontSize: fontSize * scale, lineHeight: fontSize * (label.x !== undefined ? 1.1 : BAR_LINE) * scale }]} numberOfLines={1}>
           {label.x !== undefined ? (
             <>
               <Text style={{ fontSize: fontSize * 0.7 * scale }}>x</Text>
@@ -441,12 +521,13 @@ function Rows(props: { spec: RowSpec; labels: RowLabel[]; danger: DangerLevel; s
   };
 
   if (props.single) {
-    const height = spec.height * SINGLE_ROW_SCALE;
-    const centred = (top + bottom) / 2 - height / 2;
-    // A lone count tab sits as far from the bottom as the column's centre is from the top, raised by half its height, above any rule box.
-    const lowered = Math.min(1 - centred - 1.5 * height, (props.floor ?? 1) - PLATE_GAP - height);
-    const box: Box = { left: spec.left, top: spec.kind === 'tab' ? lowered : centred, width: widthOf(spec.left), height };
-    return row(props.danger, box, size(box, [labelOf(props.danger)]) * 1.1);
+    // A lone bar stands level with where a lone count tab would.
+    const lone: Box = { left: spec.left, top: 0, width: widthOf(spec.left), height: spec.height * SINGLE_ROW_SCALE };
+    const box = spec.kind === 'tab' ? loneTab(props.floor) : centredOn(lone, loneTabCentre(props.floor));
+    const own = size(box, [labelOf(props.danger)]);
+    // A bar meets the card's longest line halfway, so a short "No one" does not outgrow "All Hydra Soldiers" too much.
+    const fontSize = spec.kind === 'bar' ? (own + size(box, labels)) / 2 : own;
+    return row(props.danger, box, fontSize * 1.1);
   }
 
   const boxes = PRINTED_LEVELS.map((_, index): Box => ({ left: spec.left, top: spec.top + index * spec.pitch, width: widthOf(spec.left), height: spec.height }));
@@ -471,6 +552,9 @@ const styles = StyleSheet.create({
   plateText: { width: '100%', fontWeight: 'normal', textAlign: 'center', includeFontPadding: false },
   ruleText: { color: MARVEL_COLORS.ruleInk, textAlign: 'center', fontWeight: 'normal', includeFontPadding: false },
   sidearmText: { color: MARVEL_COLORS.plateInk, fontWeight: 'normal', includeFontPadding: false },
+  sidearmProfile: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center' },
+  sidearmStat: { flex: 1, alignItems: 'center', justifyContent: 'center', borderColor: MARVEL_COLORS.ruleInk },
+  sidearmValue: { color: MARVEL_COLORS.ruleInk, fontWeight: 'normal', includeFontPadding: false },
   info: { position: 'absolute', alignItems: 'center', justifyContent: 'center', backgroundColor: CARD_COLORS.ink, borderColor: MARVEL_COLORS.tabInk },
   infoText: { color: MARVEL_COLORS.tabInk, fontWeight: '900', fontStyle: 'italic' },
 });

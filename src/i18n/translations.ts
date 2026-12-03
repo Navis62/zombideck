@@ -30,14 +30,18 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 
 export type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
 
+/** A French word starting with a vowel sound takes "d’" instead of "de" ("Ruée d’Opérateurs"); h and y are left alone ("Héros" is aspirated, "Yeti" starts with a consonant sound). */
+const FRENCH_ELISION = /^[aeiouàâæéèêëîïôœùûü]/i;
+
 /** Translates the interface and what is printed on the cards alike. */
 export const translator =
   (language: Language): Translate =>
   (key, params = {}) =>
-    Object.entries(params).reduce(
-      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-      TRANSLATIONS[language][key] as string,
-    );
+    Object.entries(params).reduce((text, [name, value]) => {
+      const filled = String(value);
+      const elided = language === 'fr' && FRENCH_ELISION.test(filled) ? text.replaceAll(`de {${name}}`, `d’{${name}}`) : text;
+      return elided.replaceAll(`{${name}}`, filled);
+    }, TRANSLATIONS[language][key] as string);
 
 export const isLanguage = (value: string | null | undefined): value is Language =>
   // Own keys only: `in` would also accept inherited names such as "toString".
