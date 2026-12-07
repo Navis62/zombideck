@@ -31,6 +31,8 @@ const HEADER = {
   alone: { left: 0.1, top: 0.04, width: 0.72, height: 0.17 },
 };
 const NUMBER = { right: 0.035, top: 0.018, size: 13 };
+/** The "i" telling the rule is on the back, in the corner facing the number. */
+const INFO = { left: 0.035, top: 0.025, size: 20 };
 /** Android slants the italic number without widening its box and clips inside the padding: a trailing no-break space makes room for the last glyph. */
 const SLANT_SPACE = ' ';
 /** About the width of that space as a share of the font size: the number stays where it was. */
@@ -236,13 +238,13 @@ export function classicRule(card: ClassicCard, t: Translate): string | undefined
 
 const place = (box: Box) => ({ position: 'absolute' as const, left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` });
 
-export function ClassicFace({ card, danger, title, scale, reader }: { card: ClassicCard; danger: DangerLevel; title: string; scale: number; reader: object }) {
+export function ClassicFace({ card, danger, title, scale, reader, ruleOnBack }: { card: ClassicCard; danger: DangerLevel; title: string; scale: number; reader: object; ruleOnBack: boolean }) {
   const { t, language, cardDisplay } = useApp();
   const fonts = classicFonts(language);
   const em = fonts.title === 'Play-Bold' ? LETTER_EM.cyrillic : LETTER_EM.latin;
   const boss = bossOf(card);
   if (boss && card.kind === 'classicSpawn') {
-    return <ClassicBossFace card={card} boss={boss} danger={danger} title={title} scale={scale} reader={reader} fonts={fonts} em={em} current={cardDisplay === 'current'} />;
+    return <ClassicBossFace card={card} boss={boss} danger={danger} title={title} scale={scale} reader={reader} fonts={fonts} em={em} current={cardDisplay === 'current'} ruleOnBack={ruleOnBack} />;
   }
   const rows = rowsOf(card, t);
   const symbols = card.kind === 'classicSpawn' ? HEADER_SYMBOLS[card.header] : [];
@@ -292,7 +294,7 @@ export function ClassicFace({ card, danger, title, scale, reader }: { card: Clas
   );
 }
 
-function ClassicBossFace({ card, boss, danger, title, scale, reader, fonts, em, current }: {
+function ClassicBossFace({ card, boss, danger, title, scale, reader, fonts, em, current, ruleOnBack }: {
   card: Extract<ClassicCard, { kind: 'classicSpawn' }>;
   boss: ClassicBoss;
   danger: DangerLevel;
@@ -302,6 +304,7 @@ function ClassicBossFace({ card, boss, danger, title, scale, reader, fonts, em, 
   fonts: { title: string; text: string };
   em: number;
   current: boolean;
+  ruleOnBack: boolean;
 }) {
   const headerText = title.toUpperCase();
   const headerSize = fitFont(headerText, { width: HEADER.alone.width * DESIGN_WIDTH * 0.8, height: HEADER.alone.height * CARD_HEIGHT }, HEADER_FIT, em).size;
@@ -327,6 +330,11 @@ function ClassicBossFace({ card, boss, danger, title, scale, reader, fonts, em, 
         <Text style={[styles.header, { fontFamily: fonts.title, fontSize: headerSize * scale, lineHeight: headerSize * HEADER_FIT.line * scale }]}>{headerText}</Text>
       </View>
       <Text style={[styles.number, { right: `${NUMBER.right * 100}%`, top: `${NUMBER.top * 100}%`, fontFamily: fonts.title, fontSize: NUMBER.size * scale, marginRight: -NUMBER.size * NUMBER_SLANT_ROOM * scale }]}>#{Number(card.id.slice(-3))}{SLANT_SPACE}</Text>
+      {ruleOnBack && (
+        <View style={[styles.info, { left: `${INFO.left * 100}%`, top: `${INFO.top * 100}%`, width: INFO.size * scale, height: INFO.size * scale, borderRadius: (INFO.size / 2) * scale, borderWidth: 1.5 * scale }]} pointerEvents="none">
+          <Text style={[styles.infoText, { fontSize: 12 * scale, lineHeight: 14 * scale }]}>i</Text>
+        </View>
+      )}
       {current
         ? tab(danger, { left: tabs.left, top: columnCentre - BOSS_LAYOUT.lone.height / 2, width: tabs.right - tabs.left, height: BOSS_LAYOUT.lone.height }, false)
         : PRINTED_LEVELS.map((level, index) => tab(level, tabBox(index), index !== at))}
@@ -390,5 +398,7 @@ const styles = StyleSheet.create({
   count: { color: CLASSIC_COLORS.count, fontWeight: 'normal', includeFontPadding: false, textShadowColor: 'rgba(0, 0, 0, 0.35)', textShadowRadius: 2 },
   figure: { position: 'absolute' },
   tab: { alignItems: 'center' },
+  info: { position: 'absolute', alignItems: 'center', justifyContent: 'center', backgroundColor: CARD_COLORS.ink, borderColor: '#ffffff' },
+  infoText: { color: '#ffffff', fontWeight: '900', fontStyle: 'italic' },
   group: { position: 'absolute', left: '3%', right: '3%', top: '6%', bottom: 0, width: '94%', height: '94%' },
 });

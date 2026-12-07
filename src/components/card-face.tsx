@@ -618,10 +618,10 @@ function MarvelCardFace({ card, danger, text, footerOnFront, zoomButton }: { car
   return <MarvelFace card={card} danger={danger} text={text} scale={scale} reader={readerProps(text, announced)} ruleOnBack={!footerOnFront} zoomButton={zoomButton} />;
 }
 
-function ClassicCardFace({ card, danger, text }: { card: ClassicCard; danger: DangerLevel; text: CardText }) {
+function ClassicCardFace({ card, danger, text, ruleOnBack }: { card: ClassicCard; danger: DangerLevel; text: CardText; ruleOnBack: boolean }) {
   const { scale } = useContext(CardStyle);
   const announced = useContext(CardAnnounced);
-  return <ClassicFace card={card} danger={danger} title={text.title} scale={scale} reader={readerProps(text, announced)} />;
+  return <ClassicFace card={card} danger={danger} title={text.title} scale={scale} reader={readerProps(text, announced)} ruleOnBack={ruleOnBack} />;
 }
 
 const extraLine = (zombie: ExtraZombie | InvaderXeno | WesternActivated, at: DangerLevel, t: Translate) =>
@@ -641,7 +641,7 @@ function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOu
   if (isInvaderCard(card)) return <InvaderFace card={card} danger={danger} text={text} footerOnFront={footerOnFront} />;
   if (isMarvelCard(card)) return <MarvelCardFace card={card} danger={danger} text={text} footerOnFront={footerOnFront} zoomButton={zoomButton} />;
   if (isWesternCard(card)) return <WesternFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
-  if (isClassicCard(card)) return <ClassicCardFace card={card} danger={danger} text={text} />;
+  if (isClassicCard(card)) return <ClassicCardFace card={card} danger={danger} text={text} ruleOnBack={!footerOnFront} />;
 
   return <ModernCardFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} zoomButton={zoomButton} trejoOutcome={trejoOutcome} />;
 }
