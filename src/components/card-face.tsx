@@ -10,7 +10,7 @@ import { modernTextSize } from '@/components/modern-text';
 import { SCROLL_TRACKING } from '@/components/scroll-guard';
 import { COUNT_LABEL_STRIP, WESTERN_PARTS } from '@/components/western-parts';
 import { MarvelFace, marvelHasRuleBox, MarvelSidearmReminder, SIDEARM } from '@/components/marvel-face';
-import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernTextCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
+import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
 import { marvelModeOf } from '@/data/marvel';
 import { ABOMINATIONS, BOSS_RULE_IDS, type BossRuleId, NAMED_NECROMANCERS, NAMED_ZOMBIES, PLAIN_RULE_NECROMANCERS } from '@/data/fantasy';
 import { type BossName, isBossName, isModernAbomination, isWesternAbomination } from '@/data/threat';
@@ -64,15 +64,13 @@ const WESTERN_PAPER_END = 0.875;
 type WesternLayout = {
   plank: { part: 'header' | 'footer'; top: number; bottom: number };
   title: { top: number; height: number; left: number; width: number };
-  centered?: boolean;
   /** Two-line title in the red ink of the Extra Activation cards. */
   extra?: boolean;
 };
 // Header planks end at 18.5 % (spawn) and 21.5 % (extra, two lines); the title sits between the plank's red stroke (14 %) and its double rule (75 %).
-const WESTERN_LAYOUTS: Record<'spawn' | 'extra' | 'text', WesternLayout> = {
+const WESTERN_LAYOUTS: Record<'spawn' | 'extra', WesternLayout> = {
   spawn: { plank: { part: 'header', top: 0, bottom: 0.185 }, title: { top: 0.042, height: 0.096, left: 0.05, width: 0.9 } },
   extra: { plank: { part: 'header', top: 0, bottom: 0.215 }, title: { top: 0.045, height: 0.115, left: 0.05, width: 0.9 }, extra: true },
-  text: { plank: { part: 'footer', top: 0.5, bottom: 1 }, title: { top: 0.545, height: 0.07, left: 0.07, width: 0.86 }, centered: true },
 };
 // Measured in the browser ("DEADHORN" 0.77 in Rye, 0.69 in Zilla Slab, "ДОПОЛНИТЕЛЬНЫЙ" 0.74 in PT Serif), plus 5 % for native renderers.
 const WESTERN_CAPS_EM: Record<string, number> = { Rye: 0.81, 'ZillaSlab-Bold': 0.73, 'PTSerif-Bold': 0.78 };
@@ -86,6 +84,8 @@ const WESTERN_RULE_TEXT = { top: 0.665, height: 0.32, left: 0.07, width: 0.86 };
 const WESTERN_EXTRA_FOOTER = { top: 0.89, height: 0.075 };
 const WESTERN_EXTRA_PLANK = { top: 0.865, height: 0.135 };
 const WESTERN_LABEL_ONE_LINE_CHARS = 10;
+// The core box Abomination card shows the same creature as the Bowler Hat card, whose picture is framed for the window.
+const GENERIC_WESTERN_ABOMINATION: WesternAbomination = 'bowlerHat';
 
 const westernGlow = (s: number) => ({ textShadowColor: WESTERN_COLORS.inkGlow, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 3 * s });
 
@@ -333,6 +333,10 @@ const callsAbominationDeck = (card: ZombieCard): card is Extract<ModernCard, { k
 const revealedAbomination = (card: ZombieCard, reveal?: Reveal): NamedModernAbomination | WesternAbomination | undefined =>
   callsAbominationDeck(card) && reveal?.kind === 'abomination' && isBoss(reveal) && isModernAbomination(reveal.boss) ? reveal.boss : undefined;
 
+// One at a time, a card that finds a Western Abomination already in play gives it an Extra Activation: the card shows that one.
+const activatedWesternBoss = (reveal?: Reveal): WesternAbomination | undefined =>
+  reveal?.kind === 'abomination' && reveal.activates !== undefined && isWesternAbomination(reveal.activates) ? reveal.activates : undefined;
+
 const revealedName = (reveal?: Reveal): BossName | undefined => (reveal && isBoss(reveal) && isBossName(reveal.boss) ? reveal.boss : undefined);
 
 function noBossText(reveal: Reveal, t: Translate): string {
@@ -443,7 +447,11 @@ function WesternBoss({ reveal, text, footerOnFront }: { reveal: Reveal; text: Ca
   if (named && isWesternAbomination(named)) {
     return <WesternWindowCard text={text} rule={t(`card.${named}Rule`)} title={text.title} subtitle={t('card.westernAbomination')} boss={named} footerOnFront={footerOnFront} />;
   }
-  return <WesternPrinted art={westernTextCardArt} layout="text" text={{ ...text, title: t('card.westernAbomination') }} footerOnFront={footerOnFront} />;
+  const activated = activatedWesternBoss(reveal);
+  if (activated) {
+    return <WesternWindowCard text={text} rule={text.footer ?? ''} title={t(`zombie.${activated}.one`)} subtitle={t('card.westernAbomination')} boss={activated} footerOnFront={footerOnFront} />;
+  }
+  return <WesternWindowCard text={text} rule={text.footer ?? ''} title={t('card.westernAbomination')} boss={GENERIC_WESTERN_ABOMINATION} footerOnFront={footerOnFront} />;
 }
 
 export function bossLabel(reveal: Reveal, t: Translate): string {
@@ -983,13 +991,19 @@ function WesternFace({ card, danger, text, reveal, footerOnFront }: { card: West
   if (boss) {
     return <WesternWindowCard text={text} rule={t(`card.${boss}Rule`)} title={t(`zombie.${boss}.one`)} subtitle={text.title} boss={boss} footerOnFront={footerOnFront} />;
   }
-  const layout = card.kind === 'westernSpawn' ? 'spawn' : card.kind === 'westernExtra' ? 'extra' : 'text';
+  const activated = callsAbominationDeck(card) ? activatedWesternBoss(reveal) : undefined;
+  if (activated) {
+    return <WesternWindowCard text={text} rule={text.footer ?? ''} title={t(`zombie.${activated}.one`)} subtitle={text.title} boss={activated} footerOnFront={footerOnFront} />;
+  }
+  if (card.kind === 'westernAbomination') {
+    return <WesternWindowCard card={card} text={text} rule={text.footer ?? ''} title={text.title} boss={GENERIC_WESTERN_ABOMINATION} footerOnFront={footerOnFront} />;
+  }
+  const layout = card.kind === 'westernSpawn' ? 'spawn' : 'extra';
   const left = layout === 'extra' ? WESTERN_LABEL_LEFT.extra : WESTERN_LABEL_LEFT.spawn;
   const levels = current ? [danger] : PRINTED_LEVELS;
   return (
     <WesternPrinted card={card} art={westernCardArt(card)} layout={layout} text={text} footerOnFront={footerOnFront}>
-      {layout !== 'text' &&
-        levels.map((shown, index) => (
+      {levels.map((shown, index) => (
           <WesternLabel
             key={shown}
             row={current ? 1.5 : index}
@@ -1034,14 +1048,13 @@ function WesternPrinted(props: {
       <Image source={props.art} style={[FILL, artOffset]} resizeMode="cover" />
       <Plank part={layout.plank.part} style={at({ top: layout.plank.top, height: layout.plank.bottom - layout.plank.top })} />
       {props.layout === 'extra' && <Plank part="footer" style={at(WESTERN_EXTRA_PLANK)} />}
-      <View style={[at(layout.title), styles.westernTitleSlot, layout.centered && styles.westernCenteredBox]}>
+      <View style={[at(layout.title), styles.westernTitleSlot]}>
         <NameLabel
           style={[
             layout.extra ? styles.westernExtraTitle : styles.westernPrintedTitle,
             // A title of several words too long for one line ("Long-Dead Walkers") goes on two in the same room.
             props.layout === 'spawn' && /\s/.test(title) && !westernOneLine(title, fonts.title, layout.title.width) && styles.westernPrintedTitleTwoLines,
             { color: ink, fontFamily: fonts.title },
-            layout.centered && styles.westernCenteredText,
           ]}
           minimumFontScale={0.4}
           charEm={WESTERN_CAPS_EM[fonts.title]}
@@ -1228,7 +1241,8 @@ function WesternWindowCard(props: {
   text: CardText;
   rule: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
+  card?: WesternCard;
   boss: WesternAbomination;
   footerOnFront: boolean;
 }) {
@@ -1236,10 +1250,10 @@ function WesternWindowCard(props: {
   const announced = useContext(CardAnnounced);
   const fonts = westernFonts(useApp().language);
   const { footer } = props.text;
-  const { ratio, ...picture } = westernWindow(props.boss);
+  const { ratio, fullCenter, ...picture } = westernWindow(props.boss);
   return (
     <View style={[styles.face, { backgroundColor: WESTERN_COLORS.face }]} {...readerProps(props.text, announced)}>
-      <CardHeader title={props.title} subtitle={props.subtitle} color={WESTERN_COLORS.header} badge={!!footer && !props.footerOnFront} western />
+      <CardHeader card={props.card} title={props.title} subtitle={props.subtitle} color={WESTERN_COLORS.header} badge={!!footer && !props.footerOnFront} western />
       {props.footerOnFront ? (
         <>
           <FramedPicture {...picture} ratio={ratio} style={styles.westernWindow} />
@@ -1249,7 +1263,7 @@ function WesternWindowCard(props: {
         </>
       ) : (
         // The rule is on the back (the "i" in the header says so): no empty panel, the picture runs to the bottom.
-        <FramedPicture {...picture} style={styles.westernPictureOnly} />
+        <FramedPicture {...picture} center={fullCenter ?? picture.center} style={styles.westernPictureOnly} />
       )}
     </View>
   );
@@ -2106,8 +2120,6 @@ function makeStyles(s: number) {
     westernPictureOnly: { flex: 1, width: '100%', overflow: 'hidden' },
     westernPanel: { flex: 1, justifyContent: 'center', paddingHorizontal: 10 * s, paddingVertical: 6 * s, borderBottomWidth: 0 },
     westernTitleSlot: { position: 'absolute', justifyContent: 'flex-end' },
-    westernCenteredBox: { alignItems: 'center' },
-    westernCenteredText: { textAlign: 'center' },
     westernPrintedTitle: { fontSize: WESTERN_TITLE_SIZE * s, lineHeight: (WESTERN_TITLE_SIZE + 1) * s, fontWeight: 'normal', textTransform: 'uppercase', ...westernGlow(s) },
     westernPrintedTitleTwoLines: { fontSize: 15 * s, lineHeight: 15 * s },
     westernExtraTitle: { fontSize: 18 * s, lineHeight: 17 * s, fontWeight: 'normal', textTransform: 'uppercase', ...westernGlow(s) },

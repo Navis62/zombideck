@@ -97,9 +97,9 @@ const MODERN_OFFICIAL = {
   eddieUndead: { source: require('../../assets/western/abominations/undead-eddie.png'), ratio: 1.4, cutout: true, focus: 0.56 },
   eddieBassist: { source: require('../../assets/invader/abominations/bassist-eddie-abomination-official.png'), ratio: 1.2, cutout: true, focus: 0.46 },
   eddieReaper: { source: require('../../assets/fantasy/necromancers/reaper-eddie-official.png'), ratio: 0.743, cutout: true, focus: 0.6 },
-  eddiePharaoh: { source: require('../../assets/fantasy/abominations/pharaoh-eddie-official.png'), ratio: 1.603, cutout: true, whole: true, bust: true },
+  eddiePharaoh: { source: require('../../assets/fantasy/abominations/pharaoh-eddie-official.png'), ratio: 1.603, cutout: true, whole: true, bust: true, cardWidth: 1.3, cardLeft: -0.15 },
   eddieWicker: { source: require('../../assets/fantasy/abominations/wicker-man-eddie-official.png'), ratio: 0.616, cutout: true, bust: true },
-  eddieFear: { source: require('../../assets/fantasy/abominations/fear-eddie-official.png'), ratio: 1.249, cutout: true, whole: true, bust: true },
+  eddieFear: { source: require('../../assets/fantasy/abominations/fear-eddie-official.png'), ratio: 1.249, cutout: true, whole: true, bust: true, cardWidth: 1.4, cardLeft: -0.25 },
   eddieTrooper: { source: require('../../assets/western/abominations/trooper-eddie.png'), ratio: 1.5, cutout: true, whole: true },
   walker: { source: require('../../assets/modern/zombies/walker-2e-2-official.png'), ratio: 0.666, cutout: true },
   fatty: { source: require('../../assets/modern/zombies/fatty-2e-1-official.png'), ratio: 0.856, cutout: true },
@@ -393,15 +393,12 @@ const WESTERN_CARD_ART = {
   extraWalker: require('../../assets/western/zombies/extra-walker-card.jpg'),
   extraBrute: require('../../assets/western/zombies/extra-brute-card.jpg'),
   extraRunner: require('../../assets/western/zombies/extra-runner-card.jpg'),
-  abomination: require('../../assets/western/zombies/abomination-text-card.jpg'),
 } satisfies Record<string, ImageSourcePropType>;
 
 // The printed deck alternates two pictures in pairs of cards (#001-#002 man, #003-#004 woman, ...); the cycle restarts every 16th card.
-export const westernCardArt = (card: WesternCard): ImageSourcePropType => {
+export const westernCardArt = (card: Exclude<WesternCard, { kind: 'westernAbomination' }>): ImageSourcePropType => {
   const first = Math.floor((Number(card.id.slice(-3)) - 1) / 2) % 2 === 0;
   switch (card.kind) {
-    case 'westernAbomination':
-      return WESTERN_CARD_ART.abomination;
     case 'westernExtra':
       return { westernWalker: WESTERN_CARD_ART.extraWalker, westernBrute: WESTERN_CARD_ART.extraBrute, westernRunner: WESTERN_CARD_ART.extraRunner }[card.zombie];
     case 'westernSpawn':
@@ -421,9 +418,10 @@ export const westernCardArt = (card: WesternCard): ImageSourcePropType => {
 export const westernWhiteBruteArt = WESTERN_CARD_ART.bruteWhite;
 export const WESTERN_BACKDROP = require('../../assets/western/backgrounds/dusty-town-backdrop.jpg');
 
-// `ratio` is the window's width over height, between 1.25 and 1.75 (the printed window follows the rule's length); `center` is the vertical point brought to the middle.
-const WESTERN_WINDOWS: Record<WesternAbomination, { source: ImageSourcePropType; ratio: number; center: number; cutout?: true; cutoutAspectRatio?: number; cutoutZoom?: number }> = {
-  bowlerHat: { source: require('../../assets/western/abominations/bowler-hat-card.jpg'), ratio: 1.25, center: 0.38 },
+// `ratio` is the window's width over height, between 1.25 and 1.75 (the printed window follows the rule's length); `center` is the vertical point brought to the middle,
+// `fullCenter` the one used when the rule is on the back and the picture runs to the bottom of the card.
+const WESTERN_WINDOWS: Record<WesternAbomination, { source: ImageSourcePropType; ratio: number; center: number; fullCenter?: number; cutout?: true; cutoutAspectRatio?: number; cutoutZoom?: number }> = {
+  bowlerHat: { source: require('../../assets/western/abominations/bowler-hat-card.jpg'), ratio: 1.25, center: 0.38, fullCenter: 0.57 },
   nightmareHorse: { source: require('../../assets/western/abominations/nightmare-horse-card.jpg'), ratio: 1.25, center: 0.4 },
   abominape: { source: require('../../assets/western/abominations/abominape-card.jpg'), ratio: 1.463, center: 0.45 },
   crocosaur: { source: require('../../assets/western/abominations/crocosaur-card.jpg'), ratio: 1.456, center: 0.5 },
@@ -453,7 +451,6 @@ const WESTERN_WINDOWS: Record<WesternAbomination, { source: ImageSourcePropType;
   westernFearEddie: { source: require('../../assets/western/abominations/fear-eddie.png'), ratio: 1.25, center: 0.5, cutout: true, cutoutAspectRatio: 840 / 672 },
   westernWickerEddie: { source: require('../../assets/western/abominations/wicker-eddie.png'), ratio: 1.4, center: 0.5, cutout: true },
 };
-export const westernTextCardArt = WESTERN_CARD_ART.abomination;
 export const westernWindow = (boss: WesternAbomination) => WESTERN_WINDOWS[boss];
 const isWesternBoss = (subject: ArtSubject): subject is WesternAbomination => subject in WESTERN_WINDOWS;
 
@@ -476,6 +473,8 @@ const WIDE_RATIO = 1;
 const CUTOUT_WIDE_ZOOM = 1.08;
 const DRAWN_ZOOM = 1.12;
 const INVADER_XENO_ZOOM = 1.12;
+/** Xenos drawn low in their render (the Flinger crawls at the bottom): enlarged from this height instead of the top. */
+const INVADER_LOW_XENOS: Partial<Record<ArtSubject, string>> = { flinger: 'center 85%' };
 /** Share of the window width a drawn illustration overflows on each side, to hide its torn border. */
 const FILL_BLEED = 0.06;
 const CARD_RATIO = 88 / 63;
@@ -500,6 +499,8 @@ const CARD_DRAWING = { oversize: 1.14, border: 0.035, top: 0.19 };
 export type CardFrame = { reserve?: number; larger?: boolean };
 /** Share of the illustration above the head (border and halo) left out. */
 const UPPER_OFFSET = 0.1;
+/** Tallest a cut-out gets in a band wider than tall, as a share of the band's height: the feet may be cut, not the body. */
+const UPPER_BAND_MAX = 1.6;
 /** Illustrations whose head is close to the top edge: the default offset would cut it. */
 const HIGH_HEADS: readonly ArtSubject[] = [
   'abominalpha', 'abominarat', 'toMeKuPa', 'blackheart', 'ostokar', 'evilTroy', 'queenMedea', 'grin', 'erikSummoner',
@@ -561,7 +562,9 @@ function Cutout({ art, anchor, silhouette, zoomed, frame }: { art: OfficialArt; 
     const byWidth = box.width / art.ratio;
     const zoom = zoomed && anchor === 'center' && !art.whole ? (art.zoom ?? (art.ratio > WIDE_RATIO ? CUTOUT_WIDE_ZOOM : CUTOUT_ZOOM)) : 1;
     const fit = anchor === 'center' && art.whole ? 'whole' : anchor;
-    const height = (fit === 'center' ? Math.max(byWidth, box.height) : fit === 'whole' ? Math.min(byWidth, box.height) : byWidth) * zoom;
+    // In a band wider than tall, a figure taken by the width would show only its top: it keeps most of its height instead.
+    const upper = fit === 'upper' && box.width > box.height ?Math.min(byWidth, box.height * UPPER_BAND_MAX) : byWidth;
+    const height = (fit === 'center' ? Math.max(byWidth, box.height) : fit === 'whole' ? Math.min(byWidth, box.height) : upper) * zoom;
     const width = height * art.ratio;
     // Slides a too-wide cut-out so `focus` sits in the middle without a gap on either side.
     const left = fit === 'center' && width > box.width ? Math.min(0, Math.max(box.width - width, box.width / 2 - (art.focus ?? 0.5) * width)) : (box.width - width) / 2;
@@ -648,7 +651,7 @@ export function ZombieFigure({
     if (official) {
       // An Abomination's rule is on the back, so its render covers the whole window; a Xeno's is enlarged from the top.
       if (subject in INVADER_ABOMINATION_ART) return <Image source={official} style={styles.fullFigure} resizeMode="cover" />;
-      return <Image source={official} style={[styles.fullFigure, { transform: [{ scale: INVADER_XENO_ZOOM }], transformOrigin: 'center top' }]} resizeMode="cover" />;
+      return <Image source={official} style={[styles.fullFigure, { transform: [{ scale: INVADER_XENO_ZOOM }], transformOrigin: INVADER_LOW_XENOS[subject] ?? 'center top' }]} resizeMode="cover" />;
     }
     return (
       <View style={StyleSheet.absoluteFill} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
