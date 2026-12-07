@@ -70,6 +70,7 @@ export default function ExpansionsScreen() {
         {coreSets.length > 0 && otherSets.length > 0 && <Text style={styles.heading}>{t('expansions.title')}</Text>}
         {boxes(otherSets, false)}
         {!!current.bosses && current.bosses.abominations.length > 0 && <ThreatOptions />}
+        {!!current.deckAbominations && <DeckAbominations bosses={current.deckAbominations} />}
       </ScrollView>
     </SafeAreaView>
   );
@@ -110,36 +111,6 @@ function ThreatOptions() {
   const necromancerListed = (decks?.necromancers.length ?? 0) > 0;
   const rules = decks?.rules ?? BOSS_RULES;
 
-  const toggle = (zombie: string, on: boolean) =>
-    setThreat((current) => ({
-      ...current,
-      off: on ? current.off.filter((id) => id !== zombie) : [...current.off.filter((id) => id !== zombie), zombie],
-    }));
-
-  const switches = (bosses: readonly Boss[]) =>
-    pairs(bosses).map((pair) => (
-      <View key={pair[0].zombie} style={styles.line}>
-        {pair.map((boss) => {
-          const label = t(`zombie.${boss.zombie}.other`);
-          return (
-            <View key={boss.zombie} style={styles.cell}>
-              <View style={styles.row}>
-                <View style={styles.rowLabel}>
-                  <Text style={styles.rowText}>{label}</Text>
-                </View>
-                <Switch
-                  value={!threat.off.includes(boss.zombie)}
-                  onValueChange={(on) => toggle(boss.zombie, on)}
-                  accessibilityLabel={label}
-                />
-              </View>
-            </View>
-          );
-        })}
-        {pair.length === 1 && <View style={styles.cell} />}
-      </View>
-    ));
-
   return (
     <>
       <Text style={styles.heading}>{t('threat.rules')}</Text>
@@ -155,10 +126,70 @@ function ThreatOptions() {
         />
       )}
       <Text style={styles.muted}>{t(RULE_LABELS[threat.bossRule].detail)}</Text>
-      {abominations.length > 0 && <Text style={styles.heading}>{t('threat.abominations')}</Text>}
-      {switches(abominations)}
-      {necromancers.length > 0 && <Text style={styles.heading}>{t('threat.necromancers')}</Text>}
-      {switches(necromancers)}
+      <BossSwitches title={t('threat.abominations')} bosses={abominations} />
+      <BossSwitches title={t('threat.necromancers')} bosses={necromancers} />
+    </>
+  );
+}
+
+// Abominations printed on the spawn cards (Invader): switching one off leaves its cards out of the next deck.
+function DeckAbominations(props: { bosses: readonly Boss<string>[] }) {
+  const { universe, expansions, t } = useApp();
+  const setIds = new Set(activeSetIds(UNIVERSES[universe].sets, expansions));
+  const bosses = props.bosses.filter((boss) => setIds.has(boss.setId));
+  return <BossSwitches title={t('threat.abominations')} detail={t('threat.deckAbominationsDetail')} bosses={bosses} />;
+}
+
+/**
+ * A heading with a button that switches the whole list on or off, then one switch per boss, two per line;
+ * a boss switched off goes in the `off` list of the universe's choices.
+ */
+function BossSwitches(props: { title: string; detail?: string; bosses: readonly Boss<string>[] }) {
+  const { threat, setThreat, t } = useApp();
+  if (props.bosses.length === 0) return null;
+  const listed = props.bosses.map((boss) => boss.zombie);
+  const allOn = listed.every((zombie) => !threat.off.includes(zombie));
+  const toggle = (zombies: readonly string[], on: boolean) =>
+    setThreat((current) => {
+      const others = current.off.filter((id) => !zombies.includes(id));
+      return { ...current, off: on ? others : [...others, ...zombies] };
+    });
+  const toggleAllLabel = t(allOn ? 'expansions.deselectAll' : 'expansions.selectAll');
+
+  const switches = pairs(props.bosses).map((pair) => (
+    <View key={pair[0].zombie} style={styles.line}>
+      {pair.map((boss) => {
+        const label = t(`zombie.${boss.zombie}.other` as TranslationKey);
+        return (
+          <View key={boss.zombie} style={styles.cell}>
+            <View style={styles.row}>
+              <View style={styles.rowLabel}>
+                <Text style={styles.rowText}>{label}</Text>
+              </View>
+              <Switch value={!threat.off.includes(boss.zombie)} onValueChange={(on) => toggle([boss.zombie], on)} accessibilityLabel={label} />
+            </View>
+          </View>
+        );
+      })}
+      {pair.length === 1 && <View style={styles.cell} />}
+    </View>
+  ));
+
+  return (
+    <>
+      <View style={styles.sectionHeader}>
+        <Text style={[styles.heading, styles.sectionTitle]}>{props.title}</Text>
+        <Pressable
+          style={({ pressed }) => [styles.toggleAll, styles.toggleAllSmall, pressed && PRESSED]}
+          onPress={() => toggle(listed, !allOn)}
+          accessibilityRole="button"
+          accessibilityLabel={`${props.title}. ${toggleAllLabel}`}
+        >
+          <Text style={[styles.toggleAllText, styles.toggleAllSmallText]}>{toggleAllLabel}</Text>
+        </Pressable>
+      </View>
+      {props.detail && <Text style={styles.muted}>{props.detail}</Text>}
+      {switches}
     </>
   );
 }
@@ -207,4 +238,8 @@ const styles = StyleSheet.create({
   choiceActive: { borderColor: COLORS.text },
   toggleAll: { alignItems: 'center', backgroundColor: COLORS.accent, borderRadius: 8, paddingVertical: 10, paddingHorizontal: 16 },
   toggleAllText: { color: '#ffffff', fontSize: 16, fontWeight: '800', textTransform: 'uppercase' },
+  sectionHeader: { flexDirection: 'row', alignItems: 'flex-end', gap: 16 },
+  sectionTitle: { flex: 1 },
+  toggleAllSmall: { paddingVertical: 6, marginTop: 8 },
+  toggleAllSmallText: { fontSize: 14 },
 });

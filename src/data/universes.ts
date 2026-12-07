@@ -54,6 +54,8 @@ export type Universe = {
   heroes: readonly ArtSubject[];
   /** Boss decks of the era (see `threat.ts`); `null` where it has none. */
   bosses: BossDecks | null;
+  /** Abominations printed on spawn cards of the deck (Invader): each one switched off takes its cards out of a new deck. */
+  deckAbominations?: readonly Boss<string>[];
   /** Takes cards out of a new deck according to the sets switched on (Team vs Team). */
   trim?: (cards: readonly ZombieCard[], setIds: ReadonlySet<string>) => ZombieCard[];
 };
@@ -74,8 +76,22 @@ export type BossDecks = {
 export function tailorDeck(universe: UniverseId, threat: Threat, setIds: readonly string[]): Tailor {
   const { bosses, trim } = UNIVERSES[universe];
   const ids = new Set(setIds);
-  const trimmed = (cards: ZombieCard[]) => (trim ? trim(cards, ids) : cards);
+  const off = new Set(threat.off);
+  const kept = (cards: ZombieCard[]) => cards.filter((card) => card.kind !== 'xenoAbomination' || !off.has(card.zombie));
+  const trimmed = (cards: ZombieCard[]) => kept(trim ? trim(cards, ids) : cards);
   return bosses ? (cards) => bosses.tailor(trimmed(cards), threat, ids) : (cards) => ({ cards: trimmed(cards) });
+}
+
+/** The Abominations printed on the spawn cards of `sets`, once each, in print order. */
+function printedAbominations(sets: readonly CardSet[]): Boss<string>[] {
+  const seen = new Set<string>();
+  return sets.flatMap((set) =>
+    set.cards.flatMap((card) => {
+      if (card.kind !== 'xenoAbomination' || seen.has(card.zombie)) return [];
+      seen.add(card.zombie);
+      return [{ zombie: card.zombie, setId: set.id }];
+    }),
+  );
 }
 
 export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
@@ -129,6 +145,7 @@ export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
     tagline: 'menu.taglineInvader',
     heroes: ['hunter', 'tank', 'worker'],
     bosses: null,
+    deckAbominations: printedAbominations(INVADER_SETS),
   },
   western: {
     id: 'western',

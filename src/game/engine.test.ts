@@ -3333,3 +3333,19 @@ test('a Marvel Zombies deck has no Abomination to count', () => {
   assert.equal(abominationShare(ids).count, 0);
 });
 
+test('an Invader Abomination switched off leaves its cards out of the deck', () => {
+  const invader = UNIVERSES.invader;
+  const setIds = ['invader', 'blackOps', 'civilianExtras'];
+  const deck = (off: string[]) => tailorDeck('invader', { ...DEFAULT_THREAT, off }, setIds)(selectCards(invader.sets, setIds), () => 0).cards;
+  const zombies = (off: string[]) => new Set(deck(off).flatMap((card) => (card.kind === 'xenoAbomination' ? [card.zombie] : [])));
+  assert.ok(zombies([]).has('juggernaut'));
+  // Black Ops prints six Juggernaut cards (#55-60).
+  assert.equal(deck(['juggernaut']).length, deck([]).length - 6);
+  assert.ok(!zombies(['juggernaut']).has('juggernaut'));
+  assert.ok(zombies(['juggernaut']).has('spoilerAbomination'));
+  // Every Abomination printed in the Invader boxes is listed once, with the box that prints it.
+  const listed = invader.deckAbominations ?? [];
+  assert.equal(new Set(listed.map((boss) => boss.zombie)).size, listed.length);
+  assert.deepEqual(listed.slice(0, 3).map((boss) => boss.setId), ['invader', 'darkSide', 'blackOps']);
+  for (const boss of listed) assert.ok(en[`zombie.${boss.zombie}.other` as keyof typeof en], boss.zombie);
+});

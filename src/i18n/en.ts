@@ -241,6 +241,7 @@ export const en: Record<TranslationKey, string> = {
   'threat.rules': 'Rules',
   'threat.deadMenTalesDetail': 'The deck keeps its Abominations and Necromancers; they reveal a boss drawn from their own deck, one card per chosen boss.',
   'threat.abominationDeckDetail': "Cards that spawn an Abomination draw from the Abomination deck: each one reveals an Abomination, one card for each one chosen.",
+  'threat.deckAbominationsDetail': "An Abomination switched off takes all its cards out of the deck.",
   'threat.oneAtATime': 'One at a time',
   'threat.fest': 'Abomination Fest',
   'threat.oneAtATimeDetail': 'If an Abomination is already on the board, it gets an Extra Activation instead.',

@@ -239,6 +239,7 @@ export const fr = {
   'threat.rules': 'Règles',
   'threat.deadMenTalesDetail': 'La pioche garde ses Abominations et Nécromanciens ; ils révèlent un boss tiré de leur paquet, une carte par boss choisi.',
   'threat.abominationDeckDetail': "Les cartes qui font apparaître une Abomination piochent dans le paquet d’Abominations : chaque carte en révèle une, une par Abomination choisie.",
+  'threat.deckAbominationsDetail': "Une Abomination désactivée retire toutes ses cartes du paquet.",
   'threat.oneAtATime': 'Une à la fois',
   'threat.fest': 'Abomination Fest',
   'threat.oneAtATimeDetail': 'Si une Abomination est déjà sur le plateau, elle gagne une activation supplémentaire à la place.',

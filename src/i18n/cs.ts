@@ -244,6 +244,7 @@ export const cs: Record<TranslationKey, string> = {
   'threat.rules': 'Pravidla',
   'threat.deadMenTalesDetail': 'Balíček si ponechává své zrůdy a nekromanty; ti odhalí bosse z vlastního balíčku, jednu kartu za každého vybraného bosse.',
   'threat.abominationDeckDetail': "Karty, které přivolají zrůdu, berou z balíčku zrůd: každá odhalí jednu zrůdu, po jedné kartě na každou vybranou.",
+  'threat.deckAbominationsDetail': "Vypnutá zrůda odebere z balíčku všechny své karty.",
   'threat.oneAtATime': 'Po jednom',
   'threat.fest': 'Abomination Fest',
   'threat.oneAtATimeDetail': 'Pokud už je na desce nějaká zrůda, získá místo toho extra aktivaci.',

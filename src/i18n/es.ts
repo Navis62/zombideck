@@ -241,6 +241,7 @@ export const es: Record<TranslationKey, string> = {
   'threat.rules': 'Reglas',
   'threat.deadMenTalesDetail': 'El mazo conserva sus Abominaciones y Nigromantes; revelan un jefe robado de su propio mazo, una carta por jefe elegido.',
   'threat.abominationDeckDetail': "Las cartas que hacen aparecer una Abominación roban del mazo de Abominaciones: cada una revela una Abominación, una carta por cada una elegida.",
+  'threat.deckAbominationsDetail': "Una Abominación desactivada retira todas sus cartas del mazo.",
   'threat.oneAtATime': 'Una a la vez',
   'threat.fest': 'Abomination Fest',
   'threat.oneAtATimeDetail': 'Si ya hay una Abominación en el tablero, obtiene una Activación adicional en su lugar.',
