@@ -31,6 +31,10 @@ const HEADER = {
   alone: { left: 0.1, top: 0.04, width: 0.72, height: 0.17 },
 };
 const NUMBER = { right: 0.035, top: 0.018, size: 13 };
+/** Android slants the italic number without widening its box and clips inside the padding: a trailing no-break space makes room for the last glyph. */
+const SLANT_SPACE = ' ';
+/** About the width of that space as a share of the font size: the number stays where it was. */
+const NUMBER_SLANT_ROOM = 0.25;
 /** Anton capitals (and Play for Cyrillic) as a share of the font size, measured in the browser. */
 const LETTER_EM = { latin: 0.45, cyrillic: 0.62 };
 const HEADER_FIT = { max: 17, min: 7, line: 1.08, lines: 4 };
@@ -270,7 +274,7 @@ export function ClassicFace({ card, danger, title, scale, reader }: { card: Clas
       <View style={[place(headerBox), styles.centred]} pointerEvents="none">
         <Text style={[styles.header, { fontFamily: fonts.title, fontSize: headerSize * scale, lineHeight: headerSize * HEADER_FIT.line * scale }]}>{headerText}</Text>
       </View>
-      <Text style={[styles.number, { right: `${NUMBER.right * 100}%`, top: `${NUMBER.top * 100}%`, fontFamily: fonts.title, fontSize: NUMBER.size * scale }]}>#{Number(card.id.slice(-3))}</Text>
+      <Text style={[styles.number, { right: `${NUMBER.right * 100}%`, top: `${NUMBER.top * 100}%`, fontFamily: fonts.title, fontSize: NUMBER.size * scale, marginRight: -NUMBER.size * NUMBER_SLANT_ROOM * scale }]}>#{Number(card.id.slice(-3))}{SLANT_SPACE}</Text>
       {cardDisplay === 'current'
         ? rowOf(danger, { left: LONE_ROW.left, top: columnCentre - LONE_ROW.height / 2, width: LONE_ROW.right - LONE_ROW.left, height: LONE_ROW.height }, LONE_ROW.split, false)
         : (
@@ -322,7 +326,7 @@ function ClassicBossFace({ card, boss, danger, title, scale, reader, fonts, em, 
       <View style={[place({ ...HEADER.alone, width: HEADER.alone.width * 0.8 }), styles.centred]} pointerEvents="none">
         <Text style={[styles.header, { fontFamily: fonts.title, fontSize: headerSize * scale, lineHeight: headerSize * HEADER_FIT.line * scale }]}>{headerText}</Text>
       </View>
-      <Text style={[styles.number, { right: `${NUMBER.right * 100}%`, top: `${NUMBER.top * 100}%`, fontFamily: fonts.title, fontSize: NUMBER.size * scale }]}>#{Number(card.id.slice(-3))}</Text>
+      <Text style={[styles.number, { right: `${NUMBER.right * 100}%`, top: `${NUMBER.top * 100}%`, fontFamily: fonts.title, fontSize: NUMBER.size * scale, marginRight: -NUMBER.size * NUMBER_SLANT_ROOM * scale }]}>#{Number(card.id.slice(-3))}{SLANT_SPACE}</Text>
       {current
         ? tab(danger, { left: tabs.left, top: columnCentre - BOSS_LAYOUT.lone.height / 2, width: tabs.right - tabs.left, height: BOSS_LAYOUT.lone.height }, false)
         : PRINTED_LEVELS.map((level, index) => tab(level, tabBox(index), index !== at))}
