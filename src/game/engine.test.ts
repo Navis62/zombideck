@@ -11,7 +11,7 @@ import { WESTERN_SETS } from '../data/western.ts';
 import { en } from '../i18n/en.ts';
 import { entryPosition, slotOf, slotPosition, tableSlots } from './table.ts';
 import { type Boss, DEFAULT_THREAT, FANTASY_BOSS_IDS, MODERN_ABOMINATIONS, MODERN_BOSS_IDS, parseThreat, WESTERN_ABOMINATIONS, WESTERN_BOSS_IDS, WESTERN_BOSS_RULES, presentSetIds, tailorFantasyDeck, tailorModernDeck, tailorWesternDeck, type Threat } from '../data/threat.ts';
-import { allExpansions, tailorDeck, bossCopiesOf, bossIdsOf, bossTrigger as fantasyBossTrigger, CARDS_BY_ID, cardEffect, cardIdsOf, isTrejoCard, noExpansions, switchableSets, UNIVERSES, withCoreBox, withExclusiveMode } from '../data/universes.ts';
+import { abominationShare, allExpansions, tailorDeck, bossCopiesOf, bossIdsOf, bossTrigger as fantasyBossTrigger, CARDS_BY_ID, cardEffect, cardIdsOf, isTrejoCard, noExpansions, switchableSets, UNIVERSES, withCoreBox, withExclusiveMode } from '../data/universes.ts';
 import {
   activeSetIds,
   ALL_PARTS,
@@ -3317,3 +3317,19 @@ test('undo takes back a Hidden Bystander and the card it drew in one go', () => 
   assert.deepEqual(drawn.piles.drawn, [HIDDEN, spawnA]);
   assert.deepEqual(undo(drawn).piles, start.piles);
 });
+
+test('the Abomination share counts the cards that call one at the Danger Level', () => {
+  // core2e-017 spawns no Abomination at Blue (x0, rulebook p.17), invader-016 is an Abomination card without levels.
+  assert.deepEqual(abominationShare(['core2e-017', 'core2e-001'], 'blue'), { count: 0, percent: 0 });
+  assert.deepEqual(abominationShare(['core2e-017', 'core2e-001'], 'red'), { count: 1, percent: 50 });
+  assert.deepEqual(abominationShare(['core2e-017', 'core2e-001', 'core2e-002']), { count: 1, percent: 33 });
+  assert.equal(abominationShare(['invader-016', 'invader-001'], 'blue').count, 1);
+  assert.equal(abominationShare(['undeadOrAlive-013'], 'blue').count, 1);
+  assert.deepEqual(abominationShare([]), { count: 0, percent: 0 });
+});
+
+test('a Marvel Zombies deck has no Abomination to count', () => {
+  const ids = UNIVERSES.marvelZombie.sets.flatMap((set) => set.cards.map((card) => card.id));
+  assert.equal(abominationShare(ids).count, 0);
+});
+

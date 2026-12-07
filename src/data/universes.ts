@@ -9,7 +9,7 @@ import {
   powersOf,
   type Tailor,
 } from '../game/engine.ts';
-import type { BossRule, CardSet, UniverseId, ZombieCard } from '../game/types';
+import type { BossRule, CardSet, DangerLevel, UniverseId, ZombieCard } from '../game/types';
 import type { TranslationKey } from '../i18n/fr.ts';
 import { CARD_SETS } from './decks.ts';
 import { ABOMINATIONS, FANTASY_SETS } from './fantasy.ts';
@@ -229,6 +229,17 @@ export const bossTrigger: BossTrigger = (cardId, danger) => {
   const level = card.levels[DANGER_LEVELS.indexOf(danger)];
   return level && ABOMINATIONS.has(level.zombie) ? 'abomination' : undefined;
 };
+
+/** Whether a card calls an Abomination at a Danger Level; an Invader Abomination card has no levels and always does. */
+export const callsAbomination = (cardId: string, danger: DangerLevel): boolean =>
+  CARDS_BY_ID.get(cardId)?.kind === 'xenoAbomination' || bossTrigger(cardId, danger) === 'abomination';
+
+/** How many of `cardIds` call an Abomination at `danger` (without one: at any Danger Level), and their share in whole percent. */
+export function abominationShare(cardIds: readonly string[], danger?: DangerLevel): { count: number; percent: number } {
+  const levels = danger ? [danger] : DANGER_LEVELS;
+  const count = cardIds.filter((id) => levels.some((level) => callsAbomination(id, level))).length;
+  return { count, percent: cardIds.length > 0 ? Math.round((count * 100) / cardIds.length) : 0 };
+}
 
 const coreIds = (universe: Universe) => universe.optionalSets.filter((set) => set.core).map((set) => set.id);
 

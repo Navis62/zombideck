@@ -15,14 +15,15 @@ const CARD_BACKS: Record<UniverseId, number> = {
 /** Card width the badge was drawn for; it scales with the card. */
 const DESIGN_WIDTH = 230;
 
-export function CardBack(props: { count: number; label: string; width: number; universe: UniverseId; onPress: () => void }) {
+/** `note`: a line shown at the bottom of the deck and read after its label (the Abominations left in it). */
+export function CardBack(props: { count: number; label: string; width: number; universe: UniverseId; onPress: () => void; note?: string }) {
   const s = Math.max(0.5, props.width / DESIGN_WIDTH);
   return (
     <Pressable
       style={({ pressed }) => [styles.pile, pressed && styles.pressed]}
       onPress={props.onPress}
       accessibilityRole="button"
-      accessibilityLabel={props.label}
+      accessibilityLabel={props.note ? `${props.label}. ${props.note}` : props.label}
     >
       <View style={[styles.edge, styles.edgeFar]} />
       <View style={[styles.edge, styles.edgeNear]} />
@@ -36,6 +37,13 @@ export function CardBack(props: { count: number; label: string; width: number; u
         >
           <Text style={[styles.count, { fontSize: 16 * s }]}>{props.count}</Text>
         </View>
+        {!!props.note && (
+          <View style={[styles.note, { bottom: 8 * s, left: 8 * s, right: 8 * s, paddingHorizontal: 6 * s, paddingVertical: 3 * s, borderRadius: 6 * s }]}>
+            <Text style={[styles.noteText, { fontSize: 12 * s }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+              {props.note}
+            </Text>
+          </View>
+        )}
       </View>
     </Pressable>
   );
@@ -51,4 +59,6 @@ const styles = StyleSheet.create({
   image: { width: '100%', height: '100%' },
   badge: { position: 'absolute', alignItems: 'center', backgroundColor: CARD_COLORS.back, borderWidth: 2, borderColor: CARD_COLORS.rush.background },
   count: { color: '#ffffff', fontWeight: '900' },
+  note: { position: 'absolute', alignItems: 'center', backgroundColor: CARD_COLORS.back, borderWidth: 2, borderColor: CARD_COLORS.rush.background },
+  noteText: { color: '#ffffff', fontWeight: '800' },
 });

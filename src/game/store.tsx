@@ -25,6 +25,7 @@ const EXPANSIONS_KEY = 'zombideck.expansions';
 const CARD_DISPLAY_KEY = 'zombideck.cardDisplay';
 const DECK_PARTS_KEY = 'zombideck.deckParts';
 const HAPTICS_KEY = 'zombideck.haptics';
+const ABOMINATION_SHARE_KEY = 'zombideck.abominationShare';
 const ZONE_DISPLAY_KEY = 'zombideck.zoneDisplay';
 const UNIVERSE_KEY = 'zombideck.universe';
 const threatKey = (universe: UniverseId) => `zombideck.threat.${universe}`;
@@ -84,6 +85,9 @@ type AppContextValue = {
   setDeckParts: (deckParts: DeckParts) => void;
   haptics: boolean;
   setHaptics: (haptics: boolean) => void;
+  /** Show on the deck how many of the cards left call an Abomination at the current Danger Level. */
+  abominationShare: boolean;
+  setAbominationShare: (abominationShare: boolean) => void;
   zoneDisplay: ZoneDisplay;
   setZoneDisplay: (zoneDisplay: ZoneDisplay) => void;
   t: Translate;
@@ -137,10 +141,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [cardDisplay, setCardDisplay] = useState<CardDisplay>('current');
   const [deckParts, setDeckParts] = useState<DeckParts>(ALL_PARTS);
   const [haptics, setHaptics] = useState(true);
+  const [abominationShare, setAbominationShare] = useState(true);
   const [zoneDisplay, setZoneDisplay] = useState<ZoneDisplay>('row');
 
   useEffect(() => {
-    const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, ZONE_DISPLAY_KEY];
+    const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, ABOMINATION_SHARE_KEY, ZONE_DISPLAY_KEY];
     AsyncStorage.multiGet([...keys, ...UNIVERSE_IDS.map(gameKey), ...UNIVERSE_IDS.map(expansionsKey), ...UNIVERSE_IDS.map(threatKey)])
       .then((entries) => {
         const stored = new Map(entries);
@@ -168,6 +173,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (isCardDisplay(savedCardDisplay)) setCardDisplay(savedCardDisplay);
         setDeckParts(parseDeckParts(savedDeckParts));
         setHaptics(savedHaptics !== 'off');
+        setAbominationShare(read(ABOMINATION_SHARE_KEY) !== 'off');
         if (isZoneDisplay(savedZoneDisplay)) setZoneDisplay(savedZoneDisplay);
       })
       .catch((error) => console.warn('Could not load the saved game', error))
@@ -256,6 +262,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     save(HAPTICS_KEY, next ? 'on' : 'off', 'vibration');
   }, []);
 
+  const chooseAbominationShare = useCallback((next: boolean) => {
+    setAbominationShare(next);
+    save(ABOMINATION_SHARE_KEY, next ? 'on' : 'off', 'Abomination share');
+  }, []);
+
   const chooseZoneDisplay = useCallback((next: ZoneDisplay) => {
     setZoneDisplay(next);
     save(ZONE_DISPLAY_KEY, next, 'zone display');
@@ -285,6 +296,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setDeckParts: chooseDeckParts,
       haptics,
       setHaptics: chooseHaptics,
+      abominationShare,
+      setAbominationShare: chooseAbominationShare,
       zoneDisplay,
       setZoneDisplay: chooseZoneDisplay,
       t: translator(language),
@@ -312,6 +325,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       chooseDeckParts,
       haptics,
       chooseHaptics,
+      abominationShare,
+      chooseAbominationShare,
       zoneDisplay,
       chooseZoneDisplay,
     ],

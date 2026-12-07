@@ -26,7 +26,7 @@ import { scrolledRecently } from '@/components/scroll-guard';
 import { ZoomButton } from '@/components/zoom-button';
 import { TEAM_VS_TEAM_SIDES } from '@/data/marvel';
 import { DEFAULT_THREAT } from '@/data/threat';
-import { bossTrigger, CARDS_BY_ID, cardEffect, isTrejoCard, tailorDeck, UNIVERSES } from '@/data/universes';
+import { abominationShare, bossTrigger, CARDS_BY_ID, cardEffect, isTrejoCard, tailorDeck, UNIVERSES } from '@/data/universes';
 import {
   activeSetIds,
   ALL_PARTS,
@@ -92,7 +92,7 @@ const BOARD_NAME_SIZE = 17;
 const KIND_BAR_WIDTH = 6;
 
 export default function GameScreen() {
-  const { game, games, setGame, setGameOf, setUniverse, haptics, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard } = useApp();
+  const { game, games, setGame, setGameOf, setUniverse, haptics, abominationShare: showAbominations, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard } = useApp();
   const drawnKey = game?.piles.drawn.join('|') ?? '';
   useKeepAwake();
 
@@ -195,6 +195,10 @@ export default function GameScreen() {
   });
 
   if (!game) return <Redirect href="/menu" />;
+  // The cards left in the deck that call an Abomination at the current Danger Level; a deck without any (Marvel) says nothing.
+  const deckAbominations = abominationShare(game.piles.draw, game.danger);
+  const hasAbominations = abominationShare([...game.piles.draw, ...game.piles.discard, ...game.piles.drawn]).count > 0;
+  const deckNote = showAbominations && hasAbominations ? t('deck.abominationShare', { n: deckAbominations.count, percent: deckAbominations.percent }) : undefined;
 
   const update = (change: (state: GameState) => GameState) =>
     setGame((state) => (state ? change(state) : state));
@@ -503,7 +507,7 @@ export default function GameScreen() {
           onLayout={({ nativeEvent: { layout } }) => setTable({ width: layout.width, height: layout.height })}
         >
           <Animated.View style={[{ width: deckWidth, aspectRatio: CARD_RATIO }, deckShake]}>
-            <CardBack count={game.piles.draw.length} label={t('game.draw')} width={deckWidth} universe={game.universe} onPress={draw} />
+            <CardBack count={game.piles.draw.length} label={t('game.draw')} width={deckWidth} universe={game.universe} onPress={draw} note={deckNote} />
           </Animated.View>
           {sequence ? (
             <OneAtATime

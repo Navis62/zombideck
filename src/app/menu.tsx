@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppBackground } from '@/components/app-background';
 import { Hazard } from '@/components/hazard';
 import { ZombieFigure } from '@/components/zombie-art';
-import { switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
+import { abominationShare, switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
 import { activeSetIds, ALL_PARTS, newGame, selectCards } from '@/game/engine';
 import { askForReviewIfDue } from '@/game/review';
 import { useApp } from '@/game/store';
@@ -36,10 +36,12 @@ export default function MenuScreen() {
 
   const setIds = useMemo(() => activeSetIds(sets, expansions), [sets, expansions]);
   const tailor = tailorDeck(universe, threat, setIds);
-  const deckSize = useMemo(
-    () => tailorDeck(universe, threat, setIds)(selectCards(sets, setIds, parts), Math.random).cards.length,
+  const deck = useMemo(
+    () => tailorDeck(universe, threat, setIds)(selectCards(sets, setIds, parts), Math.random).cards,
     [universe, threat, sets, setIds, parts],
   );
+  // At any Danger Level: the deck as it is printed, before the game picks one.
+  const abominations = useMemo(() => abominationShare(deck.map((card) => card.id)), [deck]);
   const expansionSets = switchableSets(UNIVERSES[universe]);
   const enabledExpansions = expansionSets.filter((set) => setIds.includes(set.id)).length;
 
@@ -101,7 +103,8 @@ export default function MenuScreen() {
             </Text>
             {!confirming && (
               <Text style={resumable ? styles.secondaryDetail : styles.primaryDetail}>
-                {t('menu.startDetail', { n: deckSize })}
+                {t('menu.startDetail', { n: deck.length })}
+                {abominations.count > 0 && ` · ${t('deck.abominationShare', { n: abominations.count, percent: abominations.percent })}`}
               </Text>
             )}
           </Pressable>

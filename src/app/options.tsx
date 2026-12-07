@@ -50,6 +50,8 @@ export default function OptionsScreen() {
     setCardDisplay,
     haptics,
     setHaptics,
+    abominationShare,
+    setAbominationShare,
     zoneDisplay,
     setZoneDisplay,
     t,
@@ -69,6 +71,13 @@ export default function OptionsScreen() {
               <Text style={styles.rowText}>{t('options.hapticsDetail')}</Text>
             </View>
             <Switch value={haptics} onValueChange={setHaptics} accessibilityLabel={t('options.hapticsDetail')} />
+          </View>
+          <Text style={styles.heading}>{t('options.abominationShare')}</Text>
+          <View style={styles.row}>
+            <View style={styles.rowLabel}>
+              <Text style={styles.rowText}>{t('options.abominationShareDetail')}</Text>
+            </View>
+            <Switch value={abominationShare} onValueChange={setAbominationShare} accessibilityLabel={t('options.abominationShareDetail')} />
           </View>
         </View>
 
