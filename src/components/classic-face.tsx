@@ -216,6 +216,13 @@ const isBoss = (zombie: ClassicZombie): zombie is ClassicBoss => zombie in BOSS_
 const bossOf = (card: ClassicCard): ClassicBoss | undefined => (card.kind === 'classicSpawn' && isBoss(card.header as ClassicZombie) ? (card.header as ClassicBoss) : undefined);
 /** Picture and tabs measured on the Pack #1 and #2 card pictures: the tabs run off the right edge. */
 const BOSS_LAYOUT = { art: { left: 0, top: 0.13, width: 0.8, height: 0.87 }, tabs: { left: 0.74, right: 1 }, lone: { height: 0.25 } };
+const STAY_PUFT_RATIO = 0.914;
+const STAY_PUFT_WIDTH = 0.96;
+const STAY_PUFT_HEIGHT = (STAY_PUFT_WIDTH * DESIGN_WIDTH) / STAY_PUFT_RATIO / CARD_HEIGHT;
+/** Wider than tall, Stay Puft would fit the art box by its width and float in it: enlarged, its cut legs stand on the bottom edge, a hand under the tabs. */
+const BOSS_ART_BOX: Partial<Record<ClassicBoss, Box>> = {
+  stayPuft: { left: 0, top: 1 - STAY_PUFT_HEIGHT, width: STAY_PUFT_WIDTH, height: STAY_PUFT_HEIGHT },
+};
 
 /** The rule of the Abomination a card spawns, from the Ghostbusters packs' rulebook (on the back of the card). */
 export function classicRule(card: ClassicCard, t: Translate): string | undefined {
@@ -311,7 +318,7 @@ function ClassicBossFace({ card, boss, danger, title, scale, reader, fonts, em, 
   return (
     <View style={[styles.face, { borderRadius: 12 * scale }]} {...reader}>
       <Image source={FACES.red} style={styles.blank} resizeMode="stretch" />
-      <Image source={BOSS_ART[boss]} style={place(BOSS_LAYOUT.art)} resizeMode="contain" />
+      <Image source={BOSS_ART[boss]} style={place(BOSS_ART_BOX[boss] ?? BOSS_LAYOUT.art)} resizeMode="contain" />
       <View style={[place({ ...HEADER.alone, width: HEADER.alone.width * 0.8 }), styles.centred]} pointerEvents="none">
         <Text style={[styles.header, { fontFamily: fonts.title, fontSize: headerSize * scale, lineHeight: headerSize * HEADER_FIT.line * scale }]}>{headerText}</Text>
       </View>
