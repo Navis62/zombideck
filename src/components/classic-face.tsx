@@ -40,7 +40,8 @@ const NUMBER_SLANT_ROOM = 0.25;
 /** Anton capitals (and Play for Cyrillic) as a share of the font size, measured in the browser. */
 const LETTER_EM = { latin: 0.45, cyrillic: 0.62 };
 const HEADER_FIT = { max: 17, min: 7, line: 1.08, lines: 4 };
-const WORD_FIT = { share: 0.6, line: 1.1 };
+/** `minScale`: a word of wide letters ("WORSE") outgrows the LETTER_EM estimate and shrinks to fit instead of being cut. */
+const WORD_FIT = { share: 0.6, line: 1.1, minScale: 0.5 };
 const LINE_FIT = { max: 13, min: 6, line: 1.1, lines: 3 };
 const COUNT_SHARE = 0.66;
 /** Width of a figure of the count ("4x") as a share of its size, measured on the emulator. */
@@ -361,7 +362,7 @@ function ClassicRow({ level, box, split, content, veiled, fonts, em, scale }: { 
   return (
     <View style={[place(box), styles.row]} pointerEvents="none">
       <View style={[styles.label, { width: `${labelShare * 100}%`, paddingHorizontal: PADDING * scale }]}>
-        <Text style={[styles.word, { fontFamily: content.long ? fonts.text : fonts.title, fontSize: size * scale, lineHeight: size * (content.long ? LINE_FIT.line : WORD_FIT.line) * scale }]} numberOfLines={content.long ? LINE_FIT.lines : 1}>
+        <Text style={[styles.word, { fontFamily: content.long ? fonts.text : fonts.title, fontSize: size * scale, lineHeight: size * (content.long ? LINE_FIT.line : WORD_FIT.line) * scale }]} numberOfLines={content.long ? LINE_FIT.lines : 1} adjustsFontSizeToFit={!content.long} minimumFontScale={WORD_FIT.minScale}>
           {text}
         </Text>
       </View>
