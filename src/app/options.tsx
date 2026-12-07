@@ -2,6 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
+import { CLASSIC_MIXES } from '@/data/classic';
 import { UNIVERSES } from '@/data/universes';
 import { type CardDisplay, useApp, type ZoneDisplay } from '@/game/store';
 import type { DeckParts, UniverseId } from '@/game/types';
@@ -95,6 +96,7 @@ export default function OptionsScreen() {
             onSelect={setZoneDisplay}
           />
           {hasDeckParts && <DeckPartsOptions universe={universe} />}
+          {universe === 'classic' && <ClassicMixOptions />}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -124,6 +126,23 @@ function DeckPartsOptions({ universe }: { universe: UniverseId }) {
   );
 }
 
+/** The Season 1 combinations CMON suggests to set the difficulty of a Classic game. */
+function ClassicMixOptions() {
+  const { classicMix, setClassicMix, t } = useApp();
+  return (
+    <>
+      <Text style={styles.heading}>{t('options.classicMix')}</Text>
+      <Choices
+        options={CLASSIC_MIXES.map((mix) => ({ value: mix, label: t(`classic.mix.${mix}`) }))}
+        selected={classicMix}
+        onSelect={setClassicMix}
+      />
+      <Text style={styles.rowDetail}>{t(`classic.mix.${classicMix}Detail`)}</Text>
+      <Text style={styles.muted}>{t('options.classicMixHint')}</Text>
+    </>
+  );
+}
+
 function Choices<T extends string>(props: {
   options: { value: T; label: string }[];
   selected: T;
@@ -139,7 +158,7 @@ function Choices<T extends string>(props: {
           accessibilityRole="button"
           accessibilityState={{ selected: value === props.selected }}
         >
-          <Text style={styles.rowText}>{label}</Text>
+          <Text style={[styles.rowText, styles.centred]}>{label}</Text>
         </Pressable>
       ))}
     </View>
@@ -177,4 +196,5 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   choiceActive: { borderColor: COLORS.text },
+  centred: { textAlign: 'center' },
 });

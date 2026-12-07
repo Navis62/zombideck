@@ -9,8 +9,9 @@ import {
   powersOf,
   type Tailor,
 } from '../game/engine.ts';
-import type { BossRule, CardSet, DangerLevel, UniverseId, ZombieCard } from '../game/types';
+import type { BossRule, CardSet, ClassicZombie, DangerLevel, UniverseId, ZombieCard } from '../game/types';
 import type { TranslationKey } from '../i18n/fr.ts';
+import { CLASSIC_SEASON_1, CLASSIC_SETS, type ClassicMix, mixClassicDeck } from './classic.ts';
 import { CARD_SETS } from './decks.ts';
 import { ABOMINATIONS, FANTASY_SETS } from './fantasy.ts';
 import { INVADER_SETS } from './invader.ts';
@@ -54,7 +55,7 @@ export type Universe = {
   heroes: readonly ArtSubject[];
   /** Boss decks of the era (see `threat.ts`); `null` where it has none. */
   bosses: BossDecks | null;
-  /** Abominations printed on spawn cards of the deck (Invader): each one switched off takes its cards out of a new deck. */
+  /** Abominations printed on spawn cards of the deck (Invader, Classic): each one switched off takes its cards out of a new deck. */
   deckAbominations?: readonly Boss<string>[];
   /** Takes cards out of a new deck according to the sets switched on (Team vs Team). */
   trim?: (cards: readonly ZombieCard[], setIds: ReadonlySet<string>) => ZombieCard[];
@@ -73,24 +74,47 @@ export type BossDecks = {
   manualDraw: boolean;
 };
 
-export function tailorDeck(universe: UniverseId, threat: Threat, setIds: readonly string[]): Tailor {
+/** `mix`: the Season 1 combination of a Classic deck (see `mixClassicDeck`). */
+export function tailorDeck(universe: UniverseId, threat: Threat, setIds: readonly string[], mix: ClassicMix = 'full'): Tailor {
   const { bosses, trim } = UNIVERSES[universe];
   const ids = new Set(setIds);
   const off = new Set(threat.off);
-  const kept = (cards: ZombieCard[]) => cards.filter((card) => card.kind !== 'xenoAbomination' || !off.has(card.zombie));
-  const trimmed = (cards: ZombieCard[]) => kept(trim ? trim(cards, ids) : cards);
+  const kept = (cards: ZombieCard[]) => cards.filter((card) => !spawnedAbominations(card).some((zombie) => off.has(zombie)));
+  const mixed = (cards: ZombieCard[]) => (universe === 'classic' ? mixClassicDeck(cards, mix) : cards);
+  const trimmed = (cards: ZombieCard[]) => kept(mixed(trim ? trim(cards, ids) : cards));
   return bosses ? (cards) => bosses.tailor(trimmed(cards), threat, ids) : (cards) => ({ cards: trimmed(cards) });
+}
+
+/** Abominations a 1st edition card spawns by count, like its zombies. */
+const CLASSIC_ABOMINATIONS: ReadonlySet<ClassicZombie> = new Set([
+  'abomination',
+  'toxicAbomination',
+  'berserkerAbomination',
+  'skinnerAbomination',
+  'zuul',
+  'vinzClortho',
+  'gozer',
+  'stayPuft',
+]);
+
+/** The Abominations a spawn card prints: an Invader Abomination card, or the Classic levels that spawn one. */
+function spawnedAbominations(card: ZombieCard): string[] {
+  if (card.kind === 'xenoAbomination') return [card.zombie];
+  if (card.kind === 'classicSpawn') return card.levels.flatMap((level) => (level && CLASSIC_ABOMINATIONS.has(level.zombie) ? [level.zombie] : []));
+  return [];
 }
 
 /** The Abominations printed on the spawn cards of `sets`, once each, in print order. */
 function printedAbominations(sets: readonly CardSet[]): Boss<string>[] {
   const seen = new Set<string>();
   return sets.flatMap((set) =>
-    set.cards.flatMap((card) => {
-      if (card.kind !== 'xenoAbomination' || seen.has(card.zombie)) return [];
-      seen.add(card.zombie);
-      return [{ zombie: card.zombie, setId: set.id }];
-    }),
+    set.cards.flatMap((card) =>
+      spawnedAbominations(card).flatMap((zombie) => {
+        if (seen.has(zombie)) return [];
+        seen.add(zombie);
+        return [{ zombie, setId: set.id }];
+      }),
+    ),
   );
 }
 
@@ -191,6 +215,18 @@ export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
     bosses: null,
     trim: trimTeamVsTeam,
   },
+  classic: {
+    id: 'classic',
+    sets: CLASSIC_SETS,
+    optionalSets: CLASSIC_SETS.filter((set) => set.optional),
+    exclusiveCores: false,
+    defaultExpansions: [CLASSIC_SEASON_1],
+    deckParts: false,
+    tagline: 'menu.taglineClassic',
+    heroes: ['classicFatty', 'classicRunner', 'classicWalker'],
+    bosses: null,
+    deckAbominations: printedAbominations(CLASSIC_SETS),
+  },
 };
 
 export type UpcomingUniverse = never;
@@ -208,6 +244,7 @@ const CARD_IDS: Readonly<Record<UniverseId, ReadonlySet<string>>> = {
   western: idsOf(UNIVERSES.western),
   marvelZombie: idsOf(UNIVERSES.marvelZombie),
   marvelHero: idsOf(UNIVERSES.marvelHero),
+  classic: idsOf(UNIVERSES.classic),
 };
 export const cardIdsOf = (universe: UniverseId): ReadonlySet<string> => CARD_IDS[universe];
 export const bossIdsOf = (universe: UniverseId): ReadonlySet<string> => UNIVERSES[universe].bosses?.ids ?? new Set();
@@ -248,8 +285,15 @@ export const bossTrigger: BossTrigger = (cardId, danger) => {
 };
 
 /** Whether a card calls an Abomination at a Danger Level; an Invader Abomination card has no levels and always does. */
-export const callsAbomination = (cardId: string, danger: DangerLevel): boolean =>
-  CARDS_BY_ID.get(cardId)?.kind === 'xenoAbomination' || bossTrigger(cardId, danger) === 'abomination';
+export function callsAbomination(cardId: string, danger: DangerLevel): boolean {
+  const card = CARDS_BY_ID.get(cardId);
+  if (card?.kind === 'xenoAbomination') return true;
+  if (card?.kind === 'classicSpawn') {
+    const level = card.levels[DANGER_LEVELS.indexOf(danger)];
+    return !!level && CLASSIC_ABOMINATIONS.has(level.zombie);
+  }
+  return bossTrigger(cardId, danger) === 'abomination';
+}
 
 /** How many of `cardIds` call an Abomination at `danger` (without one: at any Danger Level), and their share in whole percent. */
 export function abominationShare(cardIds: readonly string[], danger?: DangerLevel): { count: number; percent: number } {

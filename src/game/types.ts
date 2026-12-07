@@ -33,7 +33,7 @@ export type RushZombie =
 export type ExtraZombie = 'walker' | 'runner' | 'fatty' | 'skinnerWalker' | 'skinnerRunner' | 'skinnerFatty';
 export type DangerLevel = 'blue' | 'yellow' | 'orange' | 'red';
 
-export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero';
+export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero' | 'classic';
 
 export type NamedModernAbomination =
   | 'hobomination'
@@ -430,7 +430,66 @@ export type MarvelCard =
   /** Enemy hero card of Galactus' box: one card per mode. */
   | (MarvelBase & { kind: 'silverSurfer'; side: 'living' | 'zombie' });
 
-export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard;
+/** Zombies of the 1st edition spawn cards (Zombicide Seasons 1 to 3 and their expansions). */
+export type ClassicZombie =
+  | 'walker'
+  | 'runner'
+  | 'fatty'
+  | 'abomination'
+  | 'toxicWalker'
+  | 'toxicRunner'
+  | 'toxicFatty'
+  | 'toxicAbomination'
+  | 'berserkerWalker'
+  | 'berserkerRunner'
+  | 'berserkerFatty'
+  | 'berserkerAbomination'
+  | 'skinnerWalker'
+  | 'skinnerRunner'
+  | 'skinnerFatty'
+  | 'skinnerAbomination'
+  | 'dog'
+  | 'crawler'
+  | 'seeker'
+  | 'lostZombivor'
+  | 'vip'
+  | 'crow'
+  | ClassicBoss;
+/** The Ghostbusters Abominations: their cards print the boss's picture and its name as the header, 1 at every level. */
+export type ClassicBoss = 'zuul' | 'vinzClortho' | 'gozer' | 'stayPuft';
+/** Zombies a 1st edition Extra Activation card names ("All walkers 1 extra turn"). */
+export type ClassicActivated = 'walker' | 'runner' | 'fatty' | 'skinnerWalker' | 'skinnerRunner' | 'skinnerFatty';
+/** The line printed at the top of a 1st edition spawn card, with its symbol ("Bite me!" and the biohazard). */
+export type ClassicHeader =
+  | 'kickButt'
+  | 'frag'
+  | 'sewer'
+  | 'toxic'
+  | 'berserker'
+  | 'skinner'
+  | 'skinnerManhole'
+  | 'blueBed'
+  | 'greenBed'
+  | 'seeker'
+  | 'zombivor'
+  | 'vip'
+  | 'crowz'
+  | ClassicBoss;
+/** What one Danger Level of a 1st edition card spawns; `null` is a printed 0. */
+export type ClassicLevel = { zombie: ClassicZombie; count: number } | null;
+
+type ClassicBase = { id: string; setId: string };
+/** Card ids are `<setId>-<printed number on 3 digits>`; the numbers run from #001 to #246 across the boxes. */
+export type ClassicCard =
+  | (ClassicBase & {
+      kind: 'classicSpawn';
+      header: ClassicHeader;
+      levels: readonly [ClassicLevel, ClassicLevel, ClassicLevel, ClassicLevel];
+    })
+  /** All zombies of this type get one extra turn (or activation) on Red, Orange and Yellow; nothing on Blue. */
+  | (ClassicBase & { kind: 'classicExtra'; zombie: ClassicActivated });
+
+export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard | ClassicCard;
 
 const FANTASY_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
   'levels',
@@ -458,6 +517,8 @@ const MARVEL_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
   'silverSurfer',
 ]);
 export const isMarvelCard = (card: ZombieCard): card is MarvelCard => MARVEL_KINDS.has(card.kind);
+
+export const isClassicCard = (card: ZombieCard): card is ClassicCard => card.kind === 'classicSpawn' || card.kind === 'classicExtra';
 
 export type CardSet = {
   id: string;

@@ -18,7 +18,7 @@ const ART_RATIO = 0.5;
 const REVIEW_DELAY_MS = 1000;
 
 export default function MenuScreen() {
-  const { game, setGame, universe, expansions, threat, deckParts, t } = useApp();
+  const { game, setGame, universe, expansions, threat, deckParts, classicMix, t } = useApp();
   const { sets, deckParts: hasDeckParts, tagline, heroes } = UNIVERSES[universe];
   const resumable = game;
   const parts = hasDeckParts ? deckParts : ALL_PARTS;
@@ -35,10 +35,10 @@ export default function MenuScreen() {
   );
 
   const setIds = useMemo(() => activeSetIds(sets, expansions), [sets, expansions]);
-  const tailor = tailorDeck(universe, threat, setIds);
+  const tailor = tailorDeck(universe, threat, setIds, classicMix);
   const deck = useMemo(
-    () => tailorDeck(universe, threat, setIds)(selectCards(sets, setIds, parts), Math.random).cards,
-    [universe, threat, sets, setIds, parts],
+    () => tailorDeck(universe, threat, setIds, classicMix)(selectCards(sets, setIds, parts), Math.random).cards,
+    [universe, threat, sets, setIds, parts, classicMix],
   );
   // At any Danger Level: the deck as it is printed, before the game picks one.
   const abominations = useMemo(() => abominationShare(deck.map((card) => card.id)), [deck]);

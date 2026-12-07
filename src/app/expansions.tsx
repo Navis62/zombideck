@@ -132,19 +132,21 @@ function ThreatOptions() {
   );
 }
 
-// Abominations printed on the spawn cards (Invader): switching one off leaves its cards out of the next deck.
+// Abominations printed on the spawn cards (Invader, Classic): switching one off leaves its cards out of the next deck.
 function DeckAbominations(props: { bosses: readonly Boss<string>[] }) {
   const { universe, expansions, t } = useApp();
   const setIds = new Set(activeSetIds(UNIVERSES[universe].sets, expansions));
   const bosses = props.bosses.filter((boss) => setIds.has(boss.setId));
-  return <BossSwitches title={t('threat.abominations')} detail={t('threat.deckAbominationsDetail')} bosses={bosses} />;
+  // The 1st edition names its zombies in its own terms ("Toxic Abomination" as printed then).
+  const name = universe === 'classic' ? (zombie: string) => t(`classic.zombie.${zombie}.one` as TranslationKey) : undefined;
+  return <BossSwitches title={t('threat.abominations')} detail={t('threat.deckAbominationsDetail')} bosses={bosses} name={name} />;
 }
 
 /**
  * A heading with a button that switches the whole list on or off, then one switch per boss, two per line;
  * a boss switched off goes in the `off` list of the universe's choices.
  */
-function BossSwitches(props: { title: string; detail?: string; bosses: readonly Boss<string>[] }) {
+function BossSwitches(props: { title: string; detail?: string; bosses: readonly Boss<string>[]; name?: (zombie: string) => string }) {
   const { threat, setThreat, t } = useApp();
   if (props.bosses.length === 0) return null;
   const listed = props.bosses.map((boss) => boss.zombie);
@@ -159,7 +161,7 @@ function BossSwitches(props: { title: string; detail?: string; bosses: readonly 
   const switches = pairs(props.bosses).map((pair) => (
     <View key={pair[0].zombie} style={styles.line}>
       {pair.map((boss) => {
-        const label = t(`zombie.${boss.zombie}.other` as TranslationKey);
+        const label = props.name ? props.name(boss.zombie) : t(`zombie.${boss.zombie}.other` as TranslationKey);
         return (
           <View key={boss.zombie} style={styles.cell}>
             <View style={styles.row}>

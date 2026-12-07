@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { modernTextSize, wrappedLines } from '../components/modern-text.ts';
+import { CLASSIC_MIXES, type ClassicMix, parseClassicMix } from '../data/classic.ts';
 import { variantFor } from '../data/card-number.ts';
 import { CARD_SETS, OPTIONAL_SETS } from '../data/decks.ts';
 import { BOSS_RULE_IDS, BOSSES_WITHOUT_RULE, FANTASY_SETS } from '../data/fantasy.ts';
@@ -2141,6 +2142,16 @@ test('the ratio of every Fantasy and Modern official cut-out is that of its PNG'
   }
 });
 
+test('the ratio of every Classic silhouette is that of its PNG', () => {
+  const file = new URL('../components/classic-face.tsx', import.meta.url);
+  const entries = [...readFileSync(file, 'utf8').matchAll(/require\('(\.\.\/\.\.\/assets\/classic\/zombies\/[^']+\.png)'\), ratio: ([\d.]+)/g)];
+  assert.equal(entries.length, 28);
+  for (const [, path, ratio] of entries) {
+    const header = readFileSync(new URL(path, file));
+    assert.ok(Math.abs(header.readUInt32BE(16) / header.readUInt32BE(20) - Number(ratio)) < 0.002, `${path}: ratio ${ratio}`);
+  }
+});
+
 const everyCard: BossTrigger = () => 'abomination';
 const onBoardOf = (state: GameState) => bossesOf(state).onBoard;
 const OUT = (boss: string) => ({ from: 'board', boss }) as const;
@@ -3348,4 +3359,145 @@ test('an Invader Abomination switched off leaves its cards out of the deck', () 
   assert.equal(new Set(listed.map((boss) => boss.zombie)).size, listed.length);
   assert.deepEqual(listed.slice(0, 3).map((boss) => boss.setId), ['invader', 'darkSide', 'blackOps']);
   for (const boss of listed) assert.ok(en[`zombie.${boss.zombie}.other` as keyof typeof en], boss.zombie);
+});
+
+// Card ranges of each 1st edition box, as Patrick Galbraith's card database lists them (Prison Outbreak's rulebook
+// confirms "42 ZOMBIE CARDS (#79 to #120)").
+test('Classic boxes hold their printed card numbers, #001 to #262 without a gap', () => {
+  const ranges: Record<string, [number, number]> = {
+    classicSeason1: [1, 42],
+    classicWalkOfTheDead: [43, 54],
+    classicZombieDogs: [55, 66],
+    classicToxicCityMall: [67, 78],
+    classicPrisonOutbreak: [79, 120],
+    classicWalkOfTheDead2: [121, 132],
+    classicToxicCrowd: [133, 138],
+    classicAngryZombies: [139, 144],
+    classicRueMorgue: [145, 192],
+    classicAngryNeighbors: [193, 204],
+    classicLostZombivors: [205, 210],
+    classicVip1: [211, 222],
+    classicVip2: [223, 234],
+    classicMurderOfCrowz: [235, 246],
+    // Ghostbusters Packs #1 and #2 rulebook: Zuul #247-#250, Vinz Clortho #251-#254, Gozer #255-#258; Pack #3: Stay Puft
+    // #259-#262 (the user's printed cards).
+    classicGhostbusters: [247, 262],
+  };
+  const sets = UNIVERSES.classic.sets;
+  assert.deepEqual(sets.map((set) => set.id), Object.keys(ranges));
+  for (const set of sets) {
+    const [from, to] = ranges[set.id];
+    assert.deepEqual(set.cards.map((card) => card.id), Array.from({ length: to - from + 1 }, (_, i) => `${set.id}-${String(from + i).padStart(3, '0')}`));
+  }
+  assert.deepEqual(sets.filter((set) => set.core).map((set) => set.id), ['classicSeason1', 'classicPrisonOutbreak', 'classicRueMorgue']);
+  for (const set of sets) assert.ok(en[`set.${set.id}` as keyof typeof en], set.id);
+});
+
+test('Classic cards print the levels of the scans', () => {
+  const card = (id: string) => CARDS_BY_ID.get(id);
+  // #001, checked on the English Season 1 rulebook (p.13): Blue 0, Yellow 2 Runners, Orange 2 Runners, Red 5 Walkers.
+  assert.deepEqual(card('classicSeason1-001'), {
+    id: 'classicSeason1-001',
+    setId: 'classicSeason1',
+    kind: 'classicSpawn',
+    header: 'kickButt',
+    levels: [null, { zombie: 'runner', count: 2 }, { zombie: 'runner', count: 2 }, { zombie: 'walker', count: 5 }],
+  });
+  assert.deepEqual(card('classicSeason1-040'), { id: 'classicSeason1-040', setId: 'classicSeason1', kind: 'classicExtra', zombie: 'runner' });
+  // #181 is read like #182: no Extra Activation at Blue, as the Season 1 rulebook says of these cards (p.13).
+  assert.deepEqual(card('classicRueMorgue-181'), { id: 'classicRueMorgue-181', setId: 'classicRueMorgue', kind: 'classicExtra', zombie: 'skinnerWalker' });
+  // #110 spawns an Abomination at Blue: printed card, and Zombicide Compendium #1 (p. 89) lists it with #104, #111, #113.
+  const prison110 = card('classicPrisonOutbreak-110');
+  assert.ok(prison110?.kind === 'classicSpawn');
+  assert.deepEqual(prison110.levels[0], { zombie: 'abomination', count: 1 });
+  // #170-#174, checked on photos of the printed Rue Morgue cards: #174 reads "Aaaaah!" at Red like the others.
+  assert.deepEqual(card('classicRueMorgue-174'), {
+    id: 'classicRueMorgue-174',
+    setId: 'classicRueMorgue',
+    kind: 'classicSpawn',
+    header: 'skinner',
+    levels: [
+      { zombie: 'skinnerWalker', count: 1 },
+      { zombie: 'skinnerWalker', count: 2 },
+      { zombie: 'skinnerWalker', count: 6 },
+      { zombie: 'skinnerAbomination', count: 1 },
+    ],
+  });
+});
+
+test('the official combinations trim every box by the matrix of its cards', () => {
+  const classic = UNIVERSES.classic;
+  const setIds = classic.sets.map((set) => set.id);
+  const deck = (mix: ClassicMix) => tailorDeck('classic', DEFAULT_THREAT, setIds, mix)(selectCards(classic.sets, setIds), () => 0).cards.map((card) => card.id);
+  const numbers = (mix: ClassicMix, setId: string) =>
+    deck(mix).filter((id) => id.startsWith(`${setId}-`)).map((id) => Number(id.slice(-3))).sort((a, b) => a - b);
+  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  // Season 1: "Zombie cards' secrets", zombicide.com, 13 October 2012, copied in Zombicide Compendium #1 (p. 88).
+  assert.deepEqual(numbers('full', 'classicSeason1'), range(1, 42));
+  assert.deepEqual(numbers('predictable', 'classicSeason1'), range(1, 12));
+  assert.deepEqual(numbers('sundayWalk', 'classicSeason1'), range(1, 24));
+  assert.deepEqual(numbers('noSuddenDeath', 'classicSeason1'), [...range(1, 12), ...range(25, 36), 41, 42]);
+  assert.deepEqual(numbers('onYourGuard', 'classicSeason1'), [...range(1, 12), ...range(25, 42)]);
+  assert.deepEqual(numbers('zombieHell', 'classicSeason1'), range(25, 42));
+  // The other boxes, by the Compendium #1 distribution chart (p. 87): Prison Outbreak's soft series with Abominations
+  // (#103-#114, Abominations on #104, #110, #111, #113) is its soft copy, left out where no Abomination is promised.
+  assert.deepEqual(numbers('sundayWalk', 'classicPrisonOutbreak'), [...range(91, 103), ...range(105, 109), 112, 114]);
+  assert.deepEqual(numbers('onYourGuard', 'classicPrisonOutbreak'), [...range(79, 102), ...range(115, 120)]);
+  assert.deepEqual(numbers('zombieHell', 'classicPrisonOutbreak'), [...range(79, 90), ...range(115, 120)]);
+  assert.deepEqual(numbers('predictable', 'classicWalkOfTheDead'), range(43, 54));
+  assert.deepEqual(numbers('zombieHell', 'classicWalkOfTheDead'), []);
+  assert.deepEqual(numbers('predictable', 'classicToxicCityMall'), []);
+  assert.deepEqual(numbers('zombieHell', 'classicWalkOfTheDead2'), range(121, 132));
+  assert.deepEqual(numbers('noSuddenDeath', 'classicWalkOfTheDead2'), [...range(121, 126), 131, 132]);
+  // Rue Morgue repeats the Season 1 layout: soft #145-#156, copy #157-#168, hard #169-#180, Extra Activations
+  // #181-#184, then the manholes and beds (#185-#192) taken as sewers.
+  assert.deepEqual(numbers('predictable', 'classicRueMorgue'), range(145, 156));
+  assert.deepEqual(numbers('zombieHell', 'classicRueMorgue'), range(169, 192));
+  // The boxes published after the chart: VIP, Angry Neighbors and Murder of Crowz soft, Lost Zombivors hard.
+  for (const setId of ['classicAngryNeighbors', 'classicVip1', 'classicVip2', 'classicMurderOfCrowz']) {
+    assert.equal(numbers('predictable', setId).length, 12, setId);
+    assert.equal(numbers('zombieHell', setId).length, 0, setId);
+  }
+  assert.deepEqual(numbers('predictable', 'classicLostZombivors'), []);
+  assert.deepEqual(numbers('onYourGuard', 'classicLostZombivors'), range(205, 210));
+  // The Ghostbusters Abominations are hard cards.
+  assert.deepEqual(numbers('zombieHell', 'classicGhostbusters'), range(247, 262));
+  assert.deepEqual(numbers('sundayWalk', 'classicGhostbusters'), []);
+  // Every Classic card has its matrix: the full deck keeps all 262.
+  assert.equal(deck('full').length, 262);
+  for (const mix of CLASSIC_MIXES) assert.ok(deck(mix).length > 0, mix);
+  // The article: #37-#40 are the Extra Activations, #41-#42 the sewers.
+  const season1 = classic.sets.find((set) => set.id === 'classicSeason1')!.cards;
+  assert.deepEqual(season1.filter((card) => card.kind === 'classicExtra').map((card) => Number(card.id.slice(-3))), range(37, 40));
+  assert.deepEqual(season1.filter((card) => card.kind === 'classicSpawn' && card.header === 'sewer').map((card) => Number(card.id.slice(-3))), [41, 42]);
+  assert.equal(parseClassicMix('zombieHell'), 'zombieHell');
+  assert.equal(parseClassicMix('anything'), 'full');
+  assert.equal(parseClassicMix(null), 'full');
+});
+
+test('a Classic Abomination switched off leaves the cards that spawn it out of the deck', () => {
+  const classic = UNIVERSES.classic;
+  const setIds = ['classicSeason1', 'classicToxicCityMall'];
+  const deck = (off: string[]) => tailorDeck('classic', { ...DEFAULT_THREAT, off }, setIds)(selectCards(classic.sets, setIds), () => 0).cards;
+  assert.equal(deck([]).length, 54);
+  // Toxic City Mall spawns its Toxic Abomination on #070, #071, #072 and #078; Season 1 its Abomination on #028-#030 and #036.
+  assert.equal(deck(['toxicAbomination']).length, 50);
+  assert.equal(deck(['toxicAbomination', 'abomination']).length, 46);
+  const ids = deck([]).map((card) => card.id);
+  // Season 1 at Red: only #030 spawns the Abomination.
+  assert.deepEqual(abominationShare(ids.filter((id) => id.startsWith('classicSeason1')), 'red'), { count: 1, percent: 2 });
+  assert.deepEqual(abominationShare(ids.filter((id) => id.startsWith('classicSeason1'))), { count: 4, percent: 10 });
+  assert.deepEqual(
+    (classic.deckAbominations ?? []).map((boss) => [boss.zombie, boss.setId]),
+    [
+      ['abomination', 'classicSeason1'],
+      ['toxicAbomination', 'classicToxicCityMall'],
+      ['berserkerAbomination', 'classicPrisonOutbreak'],
+      ['skinnerAbomination', 'classicRueMorgue'],
+      ['zuul', 'classicGhostbusters'],
+      ['vinzClortho', 'classicGhostbusters'],
+      ['gozer', 'classicGhostbusters'],
+      ['stayPuft', 'classicGhostbusters'],
+    ],
+  );
 });

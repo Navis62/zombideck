@@ -163,6 +163,27 @@ export const marvelFonts = (language: Language, mode: 'zombie' | 'hero'): Marvel
     ? { title: 'Play-Bold', count: 'Play-Bold', text: 'Play-Bold' }
     : { title: mode === 'zombie' ? 'Anton' : 'Bangers', count: 'Anton', text: 'BarlowCondensed-Medium' };
 
+/** Colours of the 1st edition cards, picked on the scans: light grey sky, a dark band, then the ground of the box. */
+export const CLASSIC_COLORS = {
+  label: '#f5f4f0',
+  ink: '#151515',
+  count: '#ffffff',
+  number: '#8d8d88',
+  veil: 'rgba(16, 16, 16, 0.55)',
+  levels: { red: '#d0202a', orange: '#ea6a1c', yellow: '#f4b81c', blue: '#2b93c6' } satisfies Record<DangerLevel, string>,
+  header: { background: '#dcdcd7', text: '#151515' },
+  face: '#2b2b29',
+  panel: '#3a3a37',
+  hazardBase: '#151515',
+  hazardStripe: '#b81f25',
+  hazardAlert: '#dcdcd7',
+};
+
+export type ClassicFonts = { title: string; text: string };
+
+export const classicFonts = (language: Language): ClassicFonts =>
+  CYRILLIC.includes(language) ? { title: 'Play-Bold', text: 'Play-Bold' } : { title: 'Anton', text: 'Anton' };
+
 export const DANGER_COLORS: Record<DangerLevel, { background: string; text: string }> = {
   blue: { background: '#2f6fb5', text: '#ffffff' },
   yellow: { background: '#e8c53a', text: '#1b1a15' },

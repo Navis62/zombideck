@@ -24,7 +24,9 @@ const MODERN_VARIANTS: Partial<Record<ZombieType, readonly (keyof typeof MODERN_
 const NPC_WALKER_ART = ['npcWalker', 'npcWalkerBishop', 'npcWalkerHeadless'] as const;
 type NpcWalkerArt = typeof NPC_WALKER_ART[number];
 
-export type ArtSubject = (typeof TOXIC_WALKER_ART)[number] | (typeof MODERN_FATTY_ART)[number] | (typeof MODERN_RUNNER_ART)[number] | (typeof MODERN_WALKER_ART)[number] | NpcWalkerArt | ZombieType | InvaderXeno | InvaderAbomination | FantasyZombie | FantasyNecromancer | NamedModernAbomination | WesternSubject | MarvelSubject | 'trejo' | 'spam' | 'spamAbomination' | 'berserkerWalkerJacket' | 'skinnerWalkerParka';
+export type ArtSubject = (typeof TOXIC_WALKER_ART)[number] | (typeof MODERN_FATTY_ART)[number] | (typeof MODERN_RUNNER_ART)[number] | (typeof MODERN_WALKER_ART)[number] | NpcWalkerArt | ZombieType | InvaderXeno | InvaderAbomination | FantasyZombie | FantasyNecromancer | NamedModernAbomination | WesternSubject | MarvelSubject | 'trejo' | 'spam' | 'spamAbomination' | 'berserkerWalkerJacket' | 'skinnerWalkerParka' | ClassicHero;
+/** The Season 1 trio of the 1st edition card back, shown in the Classic menu and carousel. */
+export type ClassicHero = 'classicWalker' | 'classicRunner' | 'classicFatty';
 
 type OfficialArt = {
   source: ImageSourcePropType;
@@ -46,9 +48,12 @@ type OfficialArt = {
   cardLeft?: number;
   /** A picture that covers the whole picture area of a Modern card, cut at the edges (the wall of the SPAM Abomination card), instead of standing in it. */
   fill?: true;
+  /** Drawn behind this cut-out instead of the generic horde of the Modern cut-outs. */
+  backdrop?: ImageSourcePropType;
 };
 
 const MODERN_BACKDROP = require('../../assets/modern/backgrounds/generic-horde.jpg');
+const CLASSIC_BACKDROP = require('../../assets/classic/cards/face-red.jpg');
 
 // A subject missing here uses MODERN_ART (cartoon JPEG).
 const MODERN_OFFICIAL = {
@@ -85,6 +90,9 @@ const MODERN_OFFICIAL = {
   spam: { source: require('../../assets/modern/zombies/spam-official.png'), ratio: 0.666, cutout: true },
   spamAbomination: { source: require('../../assets/modern/abominations/spam-wall.png'), ratio: 1.333, cutout: true, fill: true },
   trejo: { source: require('../../assets/modern/zombies/trejo-official.png'), ratio: 0.576, cutout: true, whole: true },
+  classicWalker: { source: require('../../assets/classic/zombies/walker-official.png'), ratio: 0.434, cutout: true, backdrop: CLASSIC_BACKDROP },
+  classicRunner: { source: require('../../assets/classic/zombies/runner-official.png'), ratio: 0.568, cutout: true, backdrop: CLASSIC_BACKDROP },
+  classicFatty: { source: require('../../assets/classic/zombies/fatty-official.png'), ratio: 0.666, cutout: true, backdrop: CLASSIC_BACKDROP },
   walkerDenim: { source: require('../../assets/modern/zombies/walker-2e-3-official.png'), ratio: 0.666, cutout: true },
   berserkerFatty: { source: require('../../assets/modern/zombies/berserker-fatty-official.png'), ratio: 0.836, cutout: true },
   dog: { source: require('../../assets/modern/zombies/dog-official.png'), ratio: 1.433, cutout: true, whole: true },
@@ -605,7 +613,7 @@ export function ZombieFigure({
   if (official?.cutout) {
     const cutout = <Cutout art={official} anchor={anchor} silhouette={silhouette} zoomed={!plain} frame={frame} />;
     // Modern cut-outs always lie on the generic horde, except as silhouettes.
-    const behind = silhouette ? undefined : subject in MODERN_OFFICIAL ? MODERN_BACKDROP : backdrop ? FANTASY_PARTS.artBackground : undefined;
+    const behind = silhouette ? undefined : official.backdrop ?? (subject in MODERN_OFFICIAL ? MODERN_BACKDROP : backdrop ? FANTASY_PARTS.artBackground : undefined);
     if (!behind) return cutout;
     return (
       <>

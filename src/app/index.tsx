@@ -73,6 +73,11 @@ const PLAYABLE: Record<UniverseId, Omit<Extract<Slide, { kind: 'playable' }>, 'k
     detail: 'universe.marvelHeroGame',
     art: require('../../assets/marvel/backgrounds/hero-mode.jpg'),
   },
+  classic: {
+    name: 'universe.classic',
+    detail: 'universe.classicGame',
+    art: require('../../assets/classic/backgrounds/red-city.jpg'),
+  },
 };
 
 const UPCOMING: Record<UpcomingUniverse, TranslationKey> = {};

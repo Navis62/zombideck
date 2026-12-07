@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { type ClassicMix, parseClassicMix } from '@/data/classic';
 import { DEFAULT_THREAT, parseThreat, type Threat } from '@/data/threat';
 import { bossCopiesOf, bossIdsOf, cardIdsOf, UNIVERSES, withCoreBox } from '@/data/universes';
 import { deviceLanguage } from '@/i18n/device-language';
@@ -28,6 +29,7 @@ const HAPTICS_KEY = 'zombideck.haptics';
 const ABOMINATION_SHARE_KEY = 'zombideck.abominationShare';
 const ZONE_DISPLAY_KEY = 'zombideck.zoneDisplay';
 const UNIVERSE_KEY = 'zombideck.universe';
+const CLASSIC_MIX_KEY = 'zombideck.classicMix';
 const threatKey = (universe: UniverseId) => `zombideck.threat.${universe}`;
 
 /** Each universe has its own list; the modern one keeps the key it had before there were universes. */
@@ -90,6 +92,9 @@ type AppContextValue = {
   setAbominationShare: (abominationShare: boolean) => void;
   zoneDisplay: ZoneDisplay;
   setZoneDisplay: (zoneDisplay: ZoneDisplay) => void;
+  /** Which Season 1 cards a new Classic deck keeps (the official combinations). */
+  classicMix: ClassicMix;
+  setClassicMix: (classicMix: ClassicMix) => void;
   t: Translate;
 };
 
@@ -143,9 +148,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [haptics, setHaptics] = useState(true);
   const [abominationShare, setAbominationShare] = useState(true);
   const [zoneDisplay, setZoneDisplay] = useState<ZoneDisplay>('row');
+  const [classicMix, setClassicMix] = useState<ClassicMix>('full');
 
   useEffect(() => {
-    const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, ABOMINATION_SHARE_KEY, ZONE_DISPLAY_KEY];
+    const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, ABOMINATION_SHARE_KEY, ZONE_DISPLAY_KEY, CLASSIC_MIX_KEY];
     AsyncStorage.multiGet([...keys, ...UNIVERSE_IDS.map(gameKey), ...UNIVERSE_IDS.map(expansionsKey), ...UNIVERSE_IDS.map(threatKey)])
       .then((entries) => {
         const stored = new Map(entries);
@@ -175,6 +181,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setHaptics(savedHaptics !== 'off');
         setAbominationShare(read(ABOMINATION_SHARE_KEY) !== 'off');
         if (isZoneDisplay(savedZoneDisplay)) setZoneDisplay(savedZoneDisplay);
+        setClassicMix(parseClassicMix(read(CLASSIC_MIX_KEY)));
       })
       .catch((error) => console.warn('Could not load the saved game', error))
       .finally(() => setLoaded(true));
@@ -272,6 +279,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     save(ZONE_DISPLAY_KEY, next, 'zone display');
   }, []);
 
+  const chooseClassicMix = useCallback((next: ClassicMix) => {
+    setClassicMix(next);
+    save(CLASSIC_MIX_KEY, next, 'Season 1 combination');
+  }, []);
+
   const value = useMemo(
     () => ({
       game,
@@ -300,6 +312,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setAbominationShare: chooseAbominationShare,
       zoneDisplay,
       setZoneDisplay: chooseZoneDisplay,
+      classicMix,
+      setClassicMix: chooseClassicMix,
       t: translator(language),
     }),
     [
@@ -329,6 +343,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       chooseAbominationShare,
       zoneDisplay,
       chooseZoneDisplay,
+      classicMix,
+      chooseClassicMix,
     ],
   );
 

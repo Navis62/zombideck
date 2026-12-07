@@ -273,7 +273,7 @@ function labelsOf(card: MarvelCard, t: Translate): RowLabel[] | undefined {
 }
 
 /** Largest size (in design px) at which the text wraps within the box; `fits` is false when even the smallest overflows. */
-function fitFont(text: string, box: { width: number; height: number }, limits: { max: number; min: number; line: number; lines?: number }, em: number): { size: number; fits: boolean; lines: number } {
+export function fitFont(text: string, box: { width: number; height: number }, limits: { max: number; min: number; line: number; lines?: number }, em: number): { size: number; fits: boolean; lines: number } {
   // A hyphenated compound ("Spezialisten-Abwurf") may break after its hyphen.
   const words = text.match(/\S+?-(?=\S)|\S+/g) ?? [];
   for (let size = limits.max; size >= limits.min; size -= 0.5) {
