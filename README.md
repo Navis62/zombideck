@@ -60,7 +60,7 @@ npm run lint
   - `zombies/`, `abominations/` and (Fantasy only) `necromancers/`: one illustration per zombie type: the official `<name>-official.png` cut-outs (256-colour PNG with alpha, used first) and the 1280 px tall `-cartoon.jpg` drawings (Modern subjects without official art); a Modern zombie type may have several pictures, picked by card number (`MODERN_VARIANTS`); the full-size masters live in the gitignored `.art-sources/`; named bosses go in `abominations/` or `necromancers/`, everything else in `zombies/`
   - `icons/`: expansion symbols printed above the Danger Levels
   - `backgrounds/` and `cards/`: its carousel and menu background, its card back
-- `assets/*.png` and `assets/cards/back.jpg`: app icon, adaptive icon, favicon and splash image, referenced by `app.json` (moving them changes the native build)
+- `assets/*.png`: app icon, adaptive icon, favicon and splash logo (the head of the store icon, `store/icon-512.png`), referenced by `app.json` (moving them changes the native build)
 
 ## Adding content
 
