@@ -16,6 +16,7 @@ import { CARD_SETS } from './decks.ts';
 import { ABOMINATIONS, FANTASY_SETS } from './fantasy.ts';
 import { INVADER_SETS } from './invader.ts';
 import { MARVEL_HERO_SETS, MARVEL_ZOMBIE_SETS, MARVEL_ZOMBIES, X_MEN_RESISTANCE, trimTeamVsTeam } from './marvel.ts';
+import { NIGHT_OF_THE_LIVING_DEAD, NOLD_SETS } from './nold.ts';
 import { mergeWesternIronMaidenPacks, WESTERN_SETS } from './western.ts';
 import {
   ABOMINATION_BOSSES,
@@ -227,6 +228,17 @@ export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
     bosses: null,
     deckAbominations: printedAbominations(CLASSIC_SETS),
   },
+  nold: {
+    id: 'nold',
+    sets: NOLD_SETS,
+    optionalSets: NOLD_SETS.filter((set) => set.optional),
+    exclusiveCores: false,
+    defaultExpansions: [NIGHT_OF_THE_LIVING_DEAD],
+    deckParts: true,
+    tagline: 'menu.taglineNold',
+    heroes: ['noldFatty', 'noldBreaker', 'noldWalker'],
+    bosses: null,
+  },
 };
 
 export type UpcomingUniverse = never;
@@ -245,6 +257,7 @@ const CARD_IDS: Readonly<Record<UniverseId, ReadonlySet<string>>> = {
   marvelZombie: idsOf(UNIVERSES.marvelZombie),
   marvelHero: idsOf(UNIVERSES.marvelHero),
   classic: idsOf(UNIVERSES.classic),
+  nold: idsOf(UNIVERSES.nold),
 };
 export const cardIdsOf = (universe: UniverseId): ReadonlySet<string> => CARD_IDS[universe];
 export const bossIdsOf = (universe: UniverseId): ReadonlySet<string> => UNIVERSES[universe].bosses?.ids ?? new Set();

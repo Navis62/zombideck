@@ -184,6 +184,29 @@ export type ClassicFonts = { title: string; text: string };
 export const classicFonts = (language: Language): ClassicFonts =>
   CYRILLIC.includes(language) ? { title: 'Play-Bold', text: 'Play-Bold' } : { title: 'Anton', text: 'Anton' };
 
+/** Night of the Living Dead, as printed: off-white strips and boxes with a black ink outline on a sepia field. */
+export const NOLD_COLORS = {
+  box: '#f4f2ec',
+  ink: '#151515',
+  inkLight: '#f4f2ec',
+  number: '#4a4642',
+  veil: 'rgba(30, 18, 12, 0.55)',
+  levels: { red: '#c8202b', orange: '#ec6f22', yellow: '#f2b51e', blue: '#2d93c4' } satisfies Record<DangerLevel, string>,
+  header: { background: '#ede8dd', text: '#151515' },
+  face: '#5a3424',
+  panel: '#2a1a14',
+  hazardBase: '#141414',
+  hazardStripe: '#ede8dd',
+  hazardAlert: '#c8202b',
+};
+
+export type NoldFonts = { title: string; count: string; text: string; bold: string };
+
+export const noldFonts = (language: Language): NoldFonts =>
+  CYRILLIC.includes(language)
+    ? { title: 'Play-Bold', count: 'Play-Bold', text: 'Play-Bold', bold: 'Play-Bold' }
+    : { title: 'Anton', count: 'Anton', text: 'BarlowCondensed-Medium', bold: 'BarlowCondensed-Bold' };
+
 export const DANGER_COLORS: Record<DangerLevel, { background: string; text: string }> = {
   blue: { background: '#2f6fb5', text: '#ffffff' },
   yellow: { background: '#e8c53a', text: '#1b1a15' },

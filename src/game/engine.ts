@@ -20,7 +20,8 @@ import { NO_BOSS, NO_DECK } from './types.ts';
 export type Rng = () => number;
 
 export const DANGER_LEVELS: readonly DangerLevel[] = ['blue', 'yellow', 'orange', 'red'];
-export const UNIVERSE_IDS: readonly UniverseId[] = ['modern', 'fantasy', 'invader', 'western', 'marvelZombie', 'marvelHero', 'classic'];
+// In the order of the carousel: the 1st edition, then the 2nd edition universes.
+export const UNIVERSE_IDS: readonly UniverseId[] = ['classic', 'modern', 'fantasy', 'invader', 'western', 'marvelZombie', 'marvelHero', 'nold'];
 
 export const gameKey = (universe: UniverseId) => `zombideck.game.${universe}`;
 export const MAX_UNDO = 20;
@@ -84,7 +85,8 @@ export function activeSetIds(sets: readonly CardSet[], expansions: readonly stri
 export const ALL_PARTS: DeckParts = { easy: true, hard: true, extra: true };
 
 export function cardPart(set: CardSet, card: ZombieCard): CardPart {
-  if (card.kind === 'extra' || card.kind === 'xenoExtra' || card.kind === 'westernExtra') return 'extra';
+  // The Barricade and Door Opening cards of Night of the Living Dead take the place of the Extra Activations.
+  if (card.kind === 'extra' || card.kind === 'xenoExtra' || card.kind === 'westernExtra' || card.kind === 'noldBarricade') return 'extra';
   return set.isHard(card) ? 'hard' : 'easy';
 }
 

@@ -7,6 +7,7 @@ import { CLASSIC_MIXES, type ClassicMix, parseClassicMix } from '../data/classic
 import { variantFor } from '../data/card-number.ts';
 import { CARD_SETS, OPTIONAL_SETS } from '../data/decks.ts';
 import { BOSS_RULE_IDS, BOSSES_WITHOUT_RULE, FANTASY_SETS } from '../data/fantasy.ts';
+import { NOLD_SETS } from '../data/nold.ts';
 import { MARVEL_HERO_SETS, MARVEL_ZOMBIE_SETS, marvelModeOf } from '../data/marvel.ts';
 import { WESTERN_SETS } from '../data/western.ts';
 import { en } from '../i18n/en.ts';
@@ -3500,4 +3501,52 @@ test('a Classic Abomination switched off leaves the cards that spawn it out of t
       ['stayPuft', 'classicGhostbusters'],
     ],
   );
+});
+
+// Night of the Living Dead: A Zombicide Game, read on the printed cards (Tabletop Simulator scans of the core box).
+test('the Night of the Living Dead deck holds its 46 printed Ghoul cards, numbered without a gap', () => {
+  const cards = NOLD_SETS.flatMap((set) => set.cards);
+  assert.deepEqual(cards.map((card) => card.id), Array.from({ length: 46 }, (_, i) => `nold-${String(i + 1).padStart(3, '0')}`));
+  const count = (kind: string, zombie?: string) =>
+    cards.filter((card) => card.kind === kind && (!zombie || ('zombie' in card && card.zombie === zombie))).length;
+  // 12 Walker, 10 Breaker, 8 Fatty, 12 Relative and 4 Barricade & Door Opening cards (#43 #44 Walkers, #45 Fatties, #46 Breakers).
+  assert.deepEqual(
+    [count('noldSpawn', 'noldWalker'), count('noldSpawn', 'noldBreaker'), count('noldSpawn', 'noldFatty'), count('noldRelative'), count('noldBarricade')],
+    [12, 10, 8, 12, 4],
+  );
+  assert.deepEqual(cards.filter((card) => card.kind === 'noldBarricade').map((card) => 'zombie' in card && card.zombie), ['noldWalker', 'noldWalker', 'noldFatty', 'noldBreaker']);
+});
+
+test('the Night of the Living Dead deck splits as rulebook p.32 tunes the difficulty', () => {
+  // "Tuning the difficulty": #1-#21 easier, #22-#42 harder, #43-#46 Barricade and Door Opening cards.
+  const [set] = NOLD_SETS;
+  const parts: Record<string, number> = {};
+  for (const card of set.cards) parts[cardPart(set, card)] = (parts[cardPart(set, card)] ?? 0) + 1;
+  assert.deepEqual(parts, { easy: 21, hard: 21, extra: 4 });
+  assert.equal(cardPart(set, set.cards[20]), 'easy');
+  assert.equal(cardPart(set, set.cards[21]), 'hard');
+  assert.equal(cardPart(set, set.cards[42]), 'extra');
+  const ids = [set.id];
+  assert.equal(selectCards(NOLD_SETS, ids, { easy: true, hard: false, extra: false }).length, 21);
+  assert.equal(selectCards(NOLD_SETS, ids, { easy: false, hard: true, extra: true }).length, 25);
+  assert.equal(selectCards(NOLD_SETS, ids).length, 46);
+});
+
+test('a Night of the Living Dead game draws from the core box and spawns no Abomination', () => {
+  const nold = UNIVERSES.nold;
+  assert.deepEqual(nold.defaultExpansions, ['nold']);
+  const cards = selectCards(nold.sets, nold.defaultExpansions);
+  assert.equal(cards.length, 46);
+  assert.deepEqual(abominationShare(cards.map((card) => card.id)), { count: 0, percent: 0 });
+  for (const card of cards) assert.equal(CARDS_BY_ID.get(card.id), card);
+});
+
+test('the ratio of every Night of the Living Dead figure is that of its PNG', () => {
+  const file = new URL('../components/nold-face.tsx', import.meta.url);
+  const entries = [...readFileSync(file, 'utf8').matchAll(/require\('(\.\.\/\.\.\/assets\/nold\/zombies\/[^']+\.png)'\), ratio: ([\d.]+)/g)];
+  assert.equal(entries.length, 4);
+  for (const [, path, ratio] of entries) {
+    const header = readFileSync(new URL(path, file));
+    assert.ok(Math.abs(header.readUInt32BE(16) / header.readUInt32BE(20) - Number(ratio)) < 0.002, `${path}: ratio ${ratio}`);
+  }
 });

@@ -1,10 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
 import { Hazard } from '@/components/hazard';
+import { UNIVERSE_PORTRAITS } from '@/components/universe-portrait';
 import { ZombieFigure } from '@/components/zombie-art';
 import { abominationShare, switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
 import { activeSetIds, ALL_PARTS, newGame, selectCards } from '@/game/engine';
@@ -20,6 +21,7 @@ const REVIEW_DELAY_MS = 1000;
 export default function MenuScreen() {
   const { game, setGame, universe, expansions, threat, deckParts, classicMix, t } = useApp();
   const { sets, deckParts: hasDeckParts, tagline, heroes } = UNIVERSES[universe];
+  const portrait = UNIVERSE_PORTRAITS[universe];
   const resumable = game;
   const parts = hasDeckParts ? deckParts : ALL_PARTS;
   const [confirming, setConfirming] = useState(false);
@@ -69,11 +71,17 @@ export default function MenuScreen() {
             style={styles.horde}
             onLayout={({ nativeEvent: { layout } }) => setHorde({ width: layout.width, height: layout.height })}
           >
-            {heroes.map((subject) => (
-              <View key={subject} style={[styles.zombie, { width: zombieWidth, aspectRatio: ART_RATIO }]}>
-                <ZombieFigure subject={subject} backdrop plain />
+            {portrait ? (
+              <View style={[styles.zombie, styles.portrait]}>
+                <Image source={portrait} style={styles.portraitImage} resizeMode="cover" />
               </View>
-            ))}
+            ) : (
+              heroes.map((subject) => (
+                <View key={subject} style={[styles.zombie, { width: zombieWidth, aspectRatio: ART_RATIO }]}>
+                  <ZombieFigure subject={subject} backdrop plain />
+                </View>
+              ))
+            )}
           </View>
         </View>
 
@@ -108,7 +116,8 @@ export default function MenuScreen() {
               </Text>
             )}
           </Pressable>
-          {!confirming && (
+          {/* A universe with a single box has nothing to switch on or off. */}
+          {!confirming && expansionSets.length > 1 && (
             <Pressable
               style={({ pressed }) => [styles.secondary, pressed && PRESSED]}
               onPress={() => router.push('/expansions')}
@@ -159,6 +168,8 @@ const styles = StyleSheet.create({
   tagline: { color: '#fff0ce', fontSize: 13, fontWeight: '700' },
   horde: { flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: HORDE_GAP, marginTop: 10 },
   zombie: { borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: CARD_COLORS.ink },
+  portrait: { alignSelf: 'stretch', flex: 1 },
+  portraitImage: { width: '100%', height: '100%' },
   // flexGrow 0: a ScrollView would otherwise take the width of the illustrations.
   menu: { width: 260, flexGrow: 0, alignSelf: 'stretch' },
   menuContent: { flexGrow: 1, justifyContent: 'center', gap: 10, paddingVertical: 12 },

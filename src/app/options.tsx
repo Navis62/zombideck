@@ -21,12 +21,24 @@ const ZONE_DISPLAYS: { value: ZoneDisplay; label: TranslationKey }[] = [
 
 const DECK_PARTS: {
   part: keyof DeckParts;
-  label: TranslationKey;
+  label: Partial<Record<UniverseId, TranslationKey>> & { modern: TranslationKey };
   detail: Partial<Record<UniverseId, TranslationKey>> & { modern: TranslationKey };
 }[] = [
-  { part: 'easy', label: 'options.easy', detail: { modern: 'options.easyDetail', invader: 'options.easyDetailInvader' } },
-  { part: 'hard', label: 'options.hard', detail: { modern: 'options.hardDetail', invader: 'options.hardDetailInvader' } },
-  { part: 'extra', label: 'options.extra', detail: { modern: 'options.extraDetail', invader: 'options.extraDetailInvader' } },
+  {
+    part: 'easy',
+    label: { modern: 'options.easy' },
+    detail: { modern: 'options.easyDetail', invader: 'options.easyDetailInvader', nold: 'options.easyDetailNold' },
+  },
+  {
+    part: 'hard',
+    label: { modern: 'options.hard' },
+    detail: { modern: 'options.hardDetail', invader: 'options.hardDetailInvader', nold: 'options.hardDetailNold' },
+  },
+  {
+    part: 'extra',
+    label: { modern: 'options.extra', nold: 'options.extraNold' },
+    detail: { modern: 'options.extraDetail', invader: 'options.extraDetailInvader', nold: 'options.extraDetailNold' },
+  },
 ];
 
 // Switching off the last of easy/hard switches the other on.
@@ -111,17 +123,19 @@ function DeckPartsOptions({ universe }: { universe: UniverseId }) {
       {DECK_PARTS.map(({ part, label, detail }) => (
         <View key={part} style={styles.row}>
           <View style={styles.rowLabel}>
-            <Text style={styles.rowText}>{t(label)}</Text>
+            <Text style={styles.rowText}>{t(label[universe] ?? label.modern)}</Text>
             <Text style={styles.rowDetail}>{t(detail[universe] ?? detail.modern)}</Text>
           </View>
           <Switch
             value={deckParts[part]}
             onValueChange={(on) => setDeckParts(switchPart(deckParts, part, on))}
-            accessibilityLabel={t(label)}
+            accessibilityLabel={t(label[universe] ?? label.modern)}
           />
         </View>
       ))}
-      <Text style={styles.muted}>{t(universe === 'invader' ? 'options.deckHintInvader' : 'options.deckHint')}</Text>
+      {universe !== 'nold' && (
+        <Text style={styles.muted}>{t(universe === 'invader' ? 'options.deckHintInvader' : 'options.deckHint')}</Text>
+      )}
     </>
   );
 }

@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
 import { Hazard } from '@/components/hazard';
+import { UNIVERSE_PORTRAITS } from '@/components/universe-portrait';
 import { ZombieFigure } from '@/components/zombie-art';
 import { UNIVERSES, UPCOMING_UNIVERSES, type UpcomingUniverse } from '@/data/universes';
 import { UNIVERSE_IDS } from '@/game/engine';
@@ -78,6 +79,10 @@ const PLAYABLE: Record<UniverseId, Omit<Extract<Slide, { kind: 'playable' }>, 'k
     detail: 'universe.classicGame',
     art: require('../../assets/classic/backgrounds/red-city.jpg'),
   },
+  nold: {
+    name: 'universe.nold',
+    detail: 'universe.noldGame',
+    art: require('../../assets/nold/backgrounds/night-field.jpg'),  },
 };
 
 const UPCOMING: Record<UpcomingUniverse, TranslationKey> = {};
@@ -160,15 +165,24 @@ export default function UniverseScreen() {
                   .filter(Boolean)
                   .join(', ')}
               >
-                <Image source={slide.art} style={StyleSheet.absoluteFill} resizeMode="cover" />
-                <View style={styles.shade} />
-                <View style={styles.heroes}>
-                  {UNIVERSES[slide.id].heroes.map((subject) => (
-                    <View key={subject} style={styles.hero}>
-                      <ZombieFigure subject={subject} backdrop plain />
+                {UNIVERSE_PORTRAITS[slide.id] ? (
+                  <>
+                    <Image source={UNIVERSE_PORTRAITS[slide.id]} style={styles.portrait} resizeMode="cover" />
+                    <View style={styles.heroes} />
+                  </>
+                ) : (
+                  <>
+                    <Image source={slide.art} style={StyleSheet.absoluteFill} resizeMode="cover" />
+                    <View style={styles.shade} />
+                    <View style={styles.heroes}>
+                      {UNIVERSES[slide.id].heroes.map((subject) => (
+                        <View key={subject} style={styles.hero}>
+                          <ZombieFigure subject={subject} backdrop plain />
+                        </View>
+                      ))}
                     </View>
-                  ))}
-                </View>
+                  </>
+                )}
                 <View style={[styles.caption, styles.captionRow]}>
                   <View style={styles.captionText}>
                     {/* One line: a long name ("Médiéval-fantastique") shrinks instead of breaking inside the word. */}
@@ -235,6 +249,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   shade: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(9, 14, 12, 0.35)' },
+  portrait: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   heroes: { flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, padding: 12 },
   // Width over height 0.5, like the zombie illustrations.
   hero: { height: '100%', aspectRatio: 0.5, borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: CARD_COLORS.ink },

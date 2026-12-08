@@ -10,6 +10,7 @@ import { modernTextSize } from '@/components/modern-text';
 import { SCROLL_TRACKING } from '@/components/scroll-guard';
 import { COUNT_LABEL_STRIP, WESTERN_PARTS } from '@/components/western-parts';
 import { ClassicFace, classicRule, classicSpoken, classicTitle } from '@/components/classic-face';
+import { NoldFace, noldSpoken, noldTitle } from '@/components/nold-face';
 import { MarvelFace, marvelHasRuleBox, MarvelSidearmReminder, SIDEARM } from '@/components/marvel-face';
 import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
 import { marvelModeOf } from '@/data/marvel';
@@ -29,6 +30,7 @@ import {
   type InvaderCard,
   type InvaderXeno,
   type ClassicCard,
+  type NoldCard,
   type MarvelCard,
   type NamedModernAbomination,
   type NamedNecromancer,
@@ -40,6 +42,7 @@ import {
   isFantasyCard,
   isInvaderCard,
   isClassicCard,
+  isNoldCard,
   isMarvelCard,
   isWesternCard,
   NO_BOSS,
@@ -49,7 +52,7 @@ import {
   type ZombieType,
 } from '@/game/types';
 import type { Translate, TranslationKey } from '@/i18n/translations';
-import { CARD_COLORS, CLASSIC_COLORS, DANGER_COLORS, FANTASY_COLORS, INVADER_COLORS, MARVEL_COLORS, MODERN_COLORS, PRESSED, WESTERN_COLORS, fantasyFonts, invaderFonts, westernFonts } from '@/theme';
+import { CARD_COLORS, CLASSIC_COLORS, NOLD_COLORS, DANGER_COLORS, FANTASY_COLORS, INVADER_COLORS, MARVEL_COLORS, MODERN_COLORS, PRESSED, WESTERN_COLORS, fantasyFonts, invaderFonts, westernFonts } from '@/theme';
 
 // Printed top-down on the cards, red first.
 const PRINTED_LEVELS = [...DANGER_LEVELS].reverse();
@@ -400,6 +403,7 @@ function cardText(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: 
   if (isWesternCard(card)) return westernText(card, danger, t, reveal);
   if (isMarvelCard(card)) return marvelText(card, danger, t);
   if (isClassicCard(card)) return { title: classicTitle(card, t), footer: classicRule(card, t), spoken: classicSpoken(card, danger, t) };
+  if (isNoldCard(card)) return { title: noldTitle(card, t), spoken: noldSpoken(card, danger, t) };
   const level = t(`danger.${danger}`);
   switch (card.kind) {
     case 'trejo':
@@ -624,6 +628,12 @@ function ClassicCardFace({ card, danger, text, ruleOnBack }: { card: ClassicCard
   return <ClassicFace card={card} danger={danger} title={text.title} scale={scale} reader={readerProps(text, announced)} ruleOnBack={ruleOnBack} />;
 }
 
+function NoldCardFace({ card, danger, text, zoomButton }: { card: NoldCard; danger: DangerLevel; text: CardText; zoomButton?: boolean }) {
+  const { scale } = useContext(CardStyle);
+  const announced = useContext(CardAnnounced);
+  return <NoldFace card={card} danger={danger} title={text.title} scale={scale} reader={readerProps(text, announced)} zoomButton={zoomButton} />;
+}
+
 const extraLine = (zombie: ExtraZombie | InvaderXeno | WesternActivated, at: DangerLevel, t: Translate) =>
   at === 'blue' ? t('card.extraNobody') : t(`zombie.${zombie}.all`);
 
@@ -642,6 +652,7 @@ function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOu
   if (isMarvelCard(card)) return <MarvelCardFace card={card} danger={danger} text={text} footerOnFront={footerOnFront} zoomButton={zoomButton} />;
   if (isWesternCard(card)) return <WesternFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
   if (isClassicCard(card)) return <ClassicCardFace card={card} danger={danger} text={text} ruleOnBack={!footerOnFront} />;
+  if (isNoldCard(card)) return <NoldCardFace card={card} danger={danger} text={text} zoomButton={zoomButton} />;
 
   return <ModernCardFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} zoomButton={zoomButton} trejoOutcome={trejoOutcome} />;
 }
@@ -1451,11 +1462,12 @@ function headerFor(card: ZombieCard): Colors {
   if (isMarvelCard(card)) return card.kind === 'marvelExtra' ? MARVEL_COLORS.extra : MARVEL_COLORS[marvelModeOf(card)].header;
   if (isWesternCard(card)) return WESTERN_COLORS.header;
   if (isClassicCard(card)) return CLASSIC_COLORS.header;
+  if (isNoldCard(card)) return NOLD_COLORS.header;
   if (card.kind === 'extra') return MODERN_COLORS.extra;
   return card.kind === 'rush' || card.kind === 'trejoRush' ? MODERN_COLORS.rush : MODERN_COLORS.spawn;
 }
 
-const universeOf = (card: ZombieCard): UniverseId => (isFantasyCard(card) ? 'fantasy' : isInvaderCard(card) ? 'invader' : isWesternCard(card) ? 'western' : isClassicCard(card) ? 'classic' : isMarvelCard(card) ? MARVEL_UNIVERSE[marvelModeOf(card)] : 'modern');
+const universeOf = (card: ZombieCard): UniverseId => (isFantasyCard(card) ? 'fantasy' : isInvaderCard(card) ? 'invader' : isWesternCard(card) ? 'western' : isClassicCard(card) ? 'classic' : isNoldCard(card) ? 'nold' : isMarvelCard(card) ? MARVEL_UNIVERSE[marvelModeOf(card)] : 'modern');
 const MARVEL_UNIVERSE = { zombie: 'marvelZombie', hero: 'marvelHero' } as const;
 
 const SIDE_PANEL: Record<UniverseId, { frame: string; box: string; ink: string }> = {
@@ -1466,6 +1478,7 @@ const SIDE_PANEL: Record<UniverseId, { frame: string; box: string; ink: string }
   marvelZombie: { frame: MARVEL_COLORS.zombie.header.background, box: MARVEL_COLORS.ruleBox, ink: MARVEL_COLORS.ruleInk },
   marvelHero: { frame: MARVEL_COLORS.hero.header.background, box: MARVEL_COLORS.ruleBox, ink: MARVEL_COLORS.ruleInk },
   classic: { frame: CLASSIC_COLORS.panel, box: CLASSIC_COLORS.label, ink: CLASSIC_COLORS.ink },
+  nold: { frame: NOLD_COLORS.panel, box: NOLD_COLORS.box, ink: NOLD_COLORS.ink },
 };
 
 // When a printed Abomination or Necromancer was swapped for a named boss, says why: "Tainted Abomination → Siege Breaker".
@@ -1544,6 +1557,7 @@ const BOSS_LOOK: Record<UniverseId, { header: { background: string; text: string
   marvelZombie: { header: MARVEL_COLORS.zombie.header, face: MARVEL_COLORS.zombie.face },
   marvelHero: { header: MARVEL_COLORS.hero.header, face: MARVEL_COLORS.hero.face },
   classic: { header: CLASSIC_COLORS.header, face: CLASSIC_COLORS.face },
+  nold: { header: NOLD_COLORS.header, face: NOLD_COLORS.face },
 };
 
 const feedsHorde = (card: FantasyCard, level: FantasyLevel) =>

@@ -4,7 +4,7 @@ import { Image, type ImageSourcePropType, StyleSheet, View } from 'react-native'
 import { FANTASY_PARTS } from '@/components/fantasy-parts';
 import { variantFor } from '@/data/card-number';
 import { FANTASY_COLORS } from '@/theme';
-import type { FantasyNecromancer, FantasyZombie, InvaderAbomination, InvaderXeno, MarvelEnemy, ModernCard, NamedModernAbomination, WesternAbomination, WesternCard, WesternZombie, ZombieType } from '@/game/types';
+import type { FantasyNecromancer, FantasyZombie, InvaderAbomination, InvaderXeno, MarvelEnemy, ModernCard, NamedModernAbomination, NoldGhoul, WesternAbomination, WesternCard, WesternZombie, ZombieType } from '@/game/types';
 
 // Zombies shown alone (menu, carousel; on cards see `westernCardArt`) and named Abominations (see `westernWindow`).
 /** The three enemies of each Marvel mode, shown alone (menu, carousel); cards draw their own cut-outs (`marvel-face.tsx`). */
@@ -24,7 +24,7 @@ const MODERN_VARIANTS: Partial<Record<ZombieType, readonly (keyof typeof MODERN_
 const NPC_WALKER_ART = ['npcWalker', 'npcWalkerBishop', 'npcWalkerHeadless'] as const;
 type NpcWalkerArt = typeof NPC_WALKER_ART[number];
 
-export type ArtSubject = (typeof TOXIC_WALKER_ART)[number] | (typeof MODERN_FATTY_ART)[number] | (typeof MODERN_RUNNER_ART)[number] | (typeof MODERN_WALKER_ART)[number] | NpcWalkerArt | ZombieType | InvaderXeno | InvaderAbomination | FantasyZombie | FantasyNecromancer | NamedModernAbomination | WesternSubject | MarvelSubject | 'trejo' | 'spam' | 'spamAbomination' | 'berserkerWalkerJacket' | 'skinnerWalkerParka' | ClassicHero;
+export type ArtSubject = (typeof TOXIC_WALKER_ART)[number] | (typeof MODERN_FATTY_ART)[number] | (typeof MODERN_RUNNER_ART)[number] | (typeof MODERN_WALKER_ART)[number] | NpcWalkerArt | ZombieType | InvaderXeno | InvaderAbomination | FantasyZombie | FantasyNecromancer | NamedModernAbomination | WesternSubject | MarvelSubject | 'trejo' | 'spam' | 'spamAbomination' | 'berserkerWalkerJacket' | 'skinnerWalkerParka' | ClassicHero | NoldGhoul;
 /** The Season 1 trio of the 1st edition card back, shown in the Classic menu and carousel. */
 export type ClassicHero = 'classicWalker' | 'classicRunner' | 'classicFatty';
 
@@ -54,6 +54,7 @@ type OfficialArt = {
 
 const MODERN_BACKDROP = require('../../assets/modern/backgrounds/generic-horde.jpg');
 const CLASSIC_BACKDROP = require('../../assets/classic/cards/face-red.jpg');
+const NOLD_BACKDROP = require('../../assets/nold/cards/background-spawn.jpg');
 
 // A subject missing here uses MODERN_ART (cartoon JPEG).
 const MODERN_OFFICIAL = {
@@ -93,6 +94,10 @@ const MODERN_OFFICIAL = {
   classicWalker: { source: require('../../assets/classic/zombies/walker-official.png'), ratio: 0.434, cutout: true, backdrop: CLASSIC_BACKDROP },
   classicRunner: { source: require('../../assets/classic/zombies/runner-official.png'), ratio: 0.568, cutout: true, backdrop: CLASSIC_BACKDROP },
   classicFatty: { source: require('../../assets/classic/zombies/fatty-official.png'), ratio: 0.666, cutout: true, backdrop: CLASSIC_BACKDROP },
+  // Night of the Living Dead Ghouls, shown in its menu and carousel.
+  noldWalker: { source: require('../../assets/nold/zombies/walker-official.png'), ratio: 0.395, cutout: true, backdrop: NOLD_BACKDROP },
+  noldBreaker: { source: require('../../assets/nold/zombies/breaker-official.png'), ratio: 0.580, cutout: true, backdrop: NOLD_BACKDROP },
+  noldFatty: { source: require('../../assets/nold/zombies/fatty-official.png'), ratio: 0.693, cutout: true, backdrop: NOLD_BACKDROP },
   walkerDenim: { source: require('../../assets/modern/zombies/walker-2e-3-official.png'), ratio: 0.666, cutout: true },
   berserkerFatty: { source: require('../../assets/modern/zombies/berserker-fatty-official.png'), ratio: 0.836, cutout: true },
   dog: { source: require('../../assets/modern/zombies/dog-official.png'), ratio: 1.433, cutout: true, whole: true },

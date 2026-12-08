@@ -33,7 +33,7 @@ export type RushZombie =
 export type ExtraZombie = 'walker' | 'runner' | 'fatty' | 'skinnerWalker' | 'skinnerRunner' | 'skinnerFatty';
 export type DangerLevel = 'blue' | 'yellow' | 'orange' | 'red';
 
-export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero' | 'classic';
+export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero' | 'classic' | 'nold';
 
 export type NamedModernAbomination =
   | 'hobomination'
@@ -489,7 +489,19 @@ export type ClassicCard =
   /** All zombies of this type get one extra turn (or activation) on Red, Orange and Yellow; nothing on Blue. */
   | (ClassicBase & { kind: 'classicExtra'; zombie: ClassicActivated });
 
-export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard | ClassicCard;
+/** The Ghouls of Night of the Living Dead that spawn by count (Relatives come one at a time, from their own card). */
+export type NoldGhoul = 'noldWalker' | 'noldBreaker' | 'noldFatty';
+
+type NoldBase = { id: string; setId: string };
+/** Card ids are `<setId>-<printed number on 3 digits>`, #01 to #46. */
+export type NoldCard =
+  | (NoldBase & { kind: 'noldSpawn'; zombie: NoldGhoul; counts: SpawnCounts })
+  /** 1 Relative on Red, Orange and Yellow, and the Survivors shift to their Romero ID; nothing on Blue. */
+  | (NoldBase & { kind: 'noldRelative' })
+  /** No Ghoul spawns: Barricades and Doors open in every Zone with Ghouls of this type on Red, Orange and Yellow; nothing on Blue. */
+  | (NoldBase & { kind: 'noldBarricade'; zombie: NoldGhoul });
+
+export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard | ClassicCard | NoldCard;
 
 const FANTASY_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
   'levels',
@@ -519,6 +531,9 @@ const MARVEL_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
 export const isMarvelCard = (card: ZombieCard): card is MarvelCard => MARVEL_KINDS.has(card.kind);
 
 export const isClassicCard = (card: ZombieCard): card is ClassicCard => card.kind === 'classicSpawn' || card.kind === 'classicExtra';
+
+const NOLD_KINDS: ReadonlySet<ZombieCard['kind']> = new Set(['noldSpawn', 'noldRelative', 'noldBarricade']);
+export const isNoldCard = (card: ZombieCard): card is NoldCard => NOLD_KINDS.has(card.kind);
 
 export type CardSet = {
   id: string;
