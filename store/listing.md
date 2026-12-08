@@ -25,14 +25,13 @@ Zombie Deck replaces the zombie spawn deck of Zombicide 2nd Edition on your phon
 • Danny Trejo tracked: the card highlights the choice that applies, and the Trejo Walker or Trejobomination stays in the “On the board” panel
 • A “Draw an Abomination” button, in Modern, Western and Fantasy (when named bosses are picked)
 • Choose the Danger Level in one tap; show only the current level or all four
-• Shuffle the draw pile or reshuffle everything, and undo a draw
 • Your game is saved automatically: close the app and pick up where you left off; each universe keeps its own game
 • Works offline, no ads, no account, no data collected
 
 Expansions and promos (switch them on in the Expansions & promos menu):
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, the extra Abomination cards, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden and the Kickstarter exclusives.
 
-The medieval-fantasy era. When the app opens, pick your universe: Zombicide 2nd Edition, or Black Plague, Green Horde, White Death and Eternal Empire, alone or mixed. Every spawn card of the core boxes, with Double Spawn, Enter the Horde, the Horde symbol and White Death's Zombie Siege; each universe has its own expansions. Fantasy expansions: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, the Warlords boxes and some twenty more, with named Abominations and Necromancers.
+The medieval-fantasy era. When the app opens, pick your universe: Zombicide 2nd Edition, or Black Plague, Green Horde and White Death, alone or mixed. Every spawn card of the core boxes, with Double Spawn, Enter the Horde, the Horde symbol and White Death's Zombie Siege; each universe has its own expansions. Fantasy expansions: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, the Warlords boxes and some twenty more, with named Abominations and Necromancers.
 
 The sci-fi universe. Invader: the Invader and Dark Side core boxes, alone or together, with Xeno Workers, Tanks and Hunters (Drillers in Dark Side), Spoiler and Driller Abominations, Mold Spawn and Pit Spawn cards and Extra Activations. Switch on the easier or the harder half of the cards in the options. Invader expansions: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 and the Comic Book Extras, with named Abominations.
 
@@ -40,9 +39,11 @@ The Western universe. Zombicide: Undead or Alive: the core box with Walkers, Run
 
 The Marvel universes. Zombicide: Marvel Zombies, Zombie Mode (Marvel Zombies core box) and Hero Mode (X-Men Resistance core box), with cards drawn like the printed ones, Hydra Resurrection, Sentinel Strike, Galactus the Devourer and Clash of the Sinister Six. In Team vs Team, one button switches between the two teams’ decks.
 
-The Classic universe. Zombicide 1st Edition: Season 1, Prison Outbreak and Rue Morgue with Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP and Murder of Crowz: 262 cards drawn like the printed ones, and the five official deck combinations, from Predictable to Zombie Hell, to set the difficulty.
+The Classic universe. Zombicide 1st Edition: Season 1, Prison Outbreak and Rue Morgue with their expansions and promos: 262 cards drawn like the printed ones, and the five official deck combinations, from Predictable to Zombie Hell, to set the difficulty.
 
-Available in 10 languages, with the official zombie names of each edition.
+The Night of the Living Dead universe: the 46 cards of Night of the Living Dead: A Zombicide Game, Walkers, Breakers, Fatties, Relatives and Barricade & Door Opening, drawn like the printed ones.
+
+Available in 10 languages.
 
 You need your own copy of the game to play: the app only replaces the spawn deck.
 
@@ -66,14 +67,13 @@ Zombie Deck remplace la pioche zombie de Zombicide 2e édition sur votre télép
 • Art officiel sur les cartes Moderne ; Danny Trejo suivi dans « Sur le plateau »
 • Bouton « Piocher une Abomination », en Moderne, en Western et en Médiéval-fantastique (quand des boss nommés sont choisis)
 • Niveau de danger en un geste ; affichez le niveau en cours ou les quatre
-• Mélangez la pioche ou remélangez tout, et annulez une pioche
 • La partie est sauvegardée automatiquement : fermez l'appli et reprenez où vous en étiez ; chaque univers garde sa propre partie
 • Fonctionne hors ligne, sans publicité, sans compte, sans collecte de données
 
 Extensions et promos :
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, les cartes Abomination supplémentaires, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden et les exclusivités Kickstarter.
 
-L'univers médiéval-fantastique. Black Plague, Green Horde, White Death et Eternal Empire, seuls ou mélangés, en plus de Zombicide 2e édition. Toutes les cartes d'invasion des boîtes de base, avec Double invasion, La Horde arrive, le symbole de la Horde et le Siège zombie de White Death ; chaque univers a ses propres extensions. Extensions Fantasy : Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, les boîtes Warlords et une vingtaine d’autres, avec des Abominations et des Nécromanciens nommés.
+L'univers médiéval-fantastique. Black Plague, Green Horde et White Death, seuls ou mélangés, en plus de Zombicide 2e édition. Toutes les cartes d'invasion des boîtes de base, avec Double invasion, La Horde arrive, le symbole de la Horde et le Siège zombie de White Death ; chaque univers a ses propres extensions. Extensions Fantasy : Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, les boîtes Warlords et une vingtaine d’autres, avec des Abominations et des Nécromanciens nommés.
 
 L'univers science-fiction. Invader : les boîtes de base Invader et Dark Side, seules ou ensemble, avec des Ouvriers, Tanks et Chasseurs Xenos (Fouisseurs dans Dark Side), les Abominations Putrescentes et Fouisseuses, les cartes Invasion de Fonge et Invasion de Tunnel et les Activations supplémentaires. Extensions Invader : Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 et les Comic Book Extras, avec des Abominations nommées.
 
@@ -81,9 +81,11 @@ L'univers western. Zombicide: Undead or Alive : la boîte de base avec ses carte
 
 Les univers Marvel. Zombicide: Marvel Zombies, Mode Zombie (boîte Marvel Zombies) et Mode Héros (boîte X-Men Resistance), avec des cartes dessinées comme les imprimées, Hydra : Résurrection, Sentinel Strike, Galactus the Devourer et La bataille des Sinister Six. En Équipe contre équipe, un bouton passe de la pioche d’une équipe à l’autre.
 
-L’univers Classique. Zombicide 1re édition : Saison 1, Prison Outbreak et Rue Morgue avec Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP et Murder of Crowz : 262 cartes dessinées comme les imprimées, et les cinq combinaisons officielles, de Prévisible à Enfer zombie, pour régler la difficulté.
+L’univers Classique. Zombicide 1re édition : Saison 1, Prison Outbreak et Rue Morgue avec leurs extensions et promos : 262 cartes dessinées comme les imprimées, et les cinq combinaisons officielles, de Prévisible à Enfer zombie, pour régler la difficulté.
 
-Disponible en 10 langues, avec les noms officiels des zombies de chaque édition.
+L’univers Night of the Living Dead : les 46 cartes de Night of the Living Dead : un jeu Zombicide, Rôdeurs, Casseurs, Balèzes, Proches et Ouverture de Barricade & de Porte, dessinées comme les imprimées.
+
+Disponible en 10 langues.
 
 Il faut posséder le jeu : l'appli remplace seulement la pioche zombie.
 
@@ -108,14 +110,13 @@ Zombie Deck ersetzt den Zombie-Stapel von Zombicide Zweite Edition auf deinem Ha
 • Danny Trejo unter „Auf dem Spielplan“ verfolgt; die Karte hebt die geltende Wahl hervor
 • Button „Monstrum ziehen“, in Moderne, Western und Fantasy (bei benannten Bossen)
 • Gefahrenstufe mit einem Tippen; nur die aktuelle Stufe oder alle vier anzeigen
-• Nachziehstapel mischen oder alles neu mischen, und einen Zug rückgängig machen
 • Die Partie wird automatisch gespeichert: App schließen und später weiterspielen; jedes Universum behält seine eigene Partie
 • Funktioniert offline, ohne Werbung, ohne Konto, ohne Datensammlung
 
 Erweiterungen und Promos (im Menü Erweiterungen & Promos einschalten):
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, die zusätzlichen Monstrum-Karten, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden und die Kickstarter-Exklusives.
 
-Die Fantasy-Welt. Beim Start wählst du dein Universum: Zombicide Zweite Edition oder Black Plague, Green Horde, White Death und Eternal Empire, einzeln oder gemischt. Alle Spawnkarten der Grundboxen, mit Doppel-Spawn, „Die Horde kommt!“, dem Horden-Symbol und der Zombie-Belagerung von White Death; jedes Universum hat seine eigenen Erweiterungen. Fantasy-Erweiterungen: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, die Warlords-Boxen und rund zwanzig weitere, mit benannten Monstren und Nekromanten.
+Die Fantasy-Welt. Beim Start wählst du dein Universum: Zombicide Zweite Edition oder Black Plague, Green Horde und White Death, einzeln oder gemischt. Alle Spawnkarten der Grundboxen, mit Doppel-Spawn, „Die Horde kommt!“, dem Horden-Symbol und der Zombie-Belagerung von White Death; jedes Universum hat seine eigenen Erweiterungen. Fantasy-Erweiterungen: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, die Warlords-Boxen und rund zwanzig weitere, mit benannten Monstren und Nekromanten.
 
 Das Science-Fiction-Universum. Invader: die Grundboxen Invader und Dark Side, einzeln oder zusammen, mit Xeno-Arbeitern, -Berserkern und -Jägern (Minen-Varianten in Dark Side), Fauligen und Minen-Monstren, Fäulnis-Brut- und Schacht-Brut-Karten und Zusätzlichen Aktivierungen. Invader-Erweiterungen: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 und die Comic Book Extras, mit benannten Monstren.
 
@@ -123,9 +124,11 @@ Das Western-Universum. Zombicide: Undead or Alive: die Grundbox mit Karten für 
 
 Die Marvel-Universen. Zombicide: Marvel Zombies, Zombie-Modus (Grundbox Marvel Zombies) und Helden-Modus (Grundbox X-Men Resistance), mit Karten wie die gedruckten, Hydra Resurrection, Sentinel Strike, Galactus the Devourer und Clash of the Sinister Six. Im Modus Team gegen Team wechselt ein Knopf zwischen den Stapeln der beiden Teams.
 
-Das klassische Universum. Zombicide Erste Edition: Season 1, Prison Outbreak und Rue Morgue mit Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP und Murder of Crowz: 262 Karten wie die gedruckten und die fünf offiziellen Kombinationen, von Vorhersehbar bis Zombiehölle, für den Schwierigkeitsgrad.
+Das klassische Universum. Zombicide Erste Edition: Season 1, Prison Outbreak und Rue Morgue mit ihren Erweiterungen und Promos: 262 Karten wie die gedruckten und die fünf offiziellen Kombinationen, von Vorhersehbar bis Zombiehölle, für den Schwierigkeitsgrad.
 
-Verfügbar in 10 Sprachen, mit den offiziellen Zombienamen jeder Ausgabe.
+Das Universum Night of the Living Dead: die 46 Karten von Night of the Living Dead: Ein Zombicide-Spiel, Schlurfer, Zertrümmerer, Fettbrocken, Verwandte und „Barrikaden & Türen öffnen“, wie die gedruckten.
+
+Verfügbar in 10 Sprachen.
 
 Du brauchst dein eigenes Exemplar des Spiels: Die App ersetzt nur den Zombie-Stapel.
 
@@ -150,14 +153,13 @@ Zombie Deck sustituye el mazo de zombis de Zombicide Segunda Edición en tu móv
 • Danny Trejo en «En el tablero»: la carta resalta la opción que se aplica
 • Botón «Robar una Abominación», en Moderno, en Western y en Fantasía (con jefes con nombre)
 • Nivel de peligro en un toque; muestra solo el nivel actual o los cuatro
-• Baraja el mazo o vuelve a barajarlo todo, y deshaz un robo
 • La partida se guarda sola: cierra la app y continúa donde lo dejaste; cada universo conserva su propia partida
 • Funciona sin conexión, sin anuncios, sin cuenta y sin recoger datos
 
 Expansiones y promos (actívalas en el menú Expansiones y promos):
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, las cartas de Abominación adicionales, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden y los exclusivos de Kickstarter.
 
-El universo de fantasía medieval. Al abrir la app, elige tu universo: Zombicide Segunda Edición, o Black Plague, Green Horde, White Death y Eternal Empire, por separado o mezclados. Todas las cartas de aparición de las cajas básicas, con Aparición doble, ¡Llega la Horda!, el símbolo de la Horda y el Asedio zombi de White Death; cada universo tiene sus propias expansiones. Expansiones de fantasía: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, las cajas Warlords y una veintena más, con Abominaciones y Nigromantes con nombre.
+El universo de fantasía medieval. Al abrir la app, elige tu universo: Zombicide Segunda Edición, o Black Plague, Green Horde y White Death, por separado o mezclados. Todas las cartas de aparición de las cajas básicas, con Aparición doble, ¡Llega la Horda!, el símbolo de la Horda y el Asedio zombi de White Death; cada universo tiene sus propias expansiones. Expansiones de fantasía: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, las cajas Warlords y una veintena más, con Abominaciones y Nigromantes con nombre.
 
 El universo de ciencia ficción. Invader: las cajas básicas Invader y Dark Side, por separado o juntas, con Obreros, Tanques y Cazadores Xeno (Driller en Dark Side), Abominaciones supurantes y Driller, cartas de Aparición micótica y de Aparición en Pit y Activaciones adicionales. Expansiones de Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 y los Comic Book Extras, con Abominaciones con nombre.
 
@@ -165,9 +167,11 @@ El universo Western. Zombicide: Undead or Alive: la caja básica con cartas de C
 
 Los universos Marvel. Zombicide: Marvel Zombies, Modo Zombi (caja básica Marvel Zombies) y Modo Héroe (caja básica X-Men Resistance), con cartas como las impresas, Hydra Resurrection, Sentinel Strike, Galactus the Devourer y Clash of the Sinister Six. En Equipo contra equipo, un botón pasa del mazo de un equipo al del otro.
 
-El universo Clásico. Zombicide 1.ª edición: Temporada 1, Prison Outbreak y Rue Morgue con Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP y Murder of Crowz: 262 cartas como las impresas y las cinco combinaciones oficiales, de Previsible a Infierno zombi, para ajustar la dificultad.
+El universo Clásico. Zombicide 1.ª edición: Temporada 1, Prison Outbreak y Rue Morgue con sus expansiones y promos: 262 cartas como las impresas y las cinco combinaciones oficiales, de Previsible a Infierno zombi, para ajustar la dificultad.
 
-Disponible en 10 idiomas, con los nombres oficiales de los zombis de cada edición.
+El universo de La noche de los muertos vivientes: las 46 cartas de La noche de los muertos vivientes: un juego de Zombicide, Caminantes, Rompedores, Gordos, Parientes y Barricadas y puertas derribadas, como las impresas.
+
+Disponible en 10 idiomas.
 
 Necesitas tu propio ejemplar del juego: la app solo sustituye el mazo de zombis.
 
@@ -192,14 +196,13 @@ Zombie Deck sostituisce il mazzo Zombie di Zombicide 2a Edizione sul tuo telefon
 • Danny Trejo seguito: la carta evidenzia la scelta che vale; Deambulante Trejo e Trejobominio restano in «Sul tabellone»
 • Pulsante «Pesca un Abominio», in Moderno, in Western e in Fantasy (con boss con nome)
 • Scegli il Livello di Pericolo con un tocco; mostra solo il livello attuale o tutti e quattro
-• Mescola il mazzo o rimescola tutto, e annulla una pescata
 • La partita si salva da sola: chiudi l'app e riprendi da dove eri rimasto; ogni universo conserva la sua partita
 • Funziona offline, senza pubblicità, senza account, senza raccolta di dati
 
 Espansioni e promo (da attivare nel menu Espansioni e promo):
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, le carte Abominio aggiuntive, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden e le esclusive Kickstarter.
 
-L'universo fantasy medievale. All'apertura, scegli il tuo universo: Zombicide 2a Edizione, oppure Black Plague, Green Horde, White Death ed Eternal Empire, da soli o insieme. Tutte le carte Zombie delle scatole base, con Generazione doppia, Arriva l'Orda!, il simbolo dell'Orda e l'Assedio zombie di White Death; ogni universo ha le sue espansioni. Espansioni fantasy: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, le scatole Warlords e una ventina di altre, con Abomini e Negromanti con nome.
+L'universo fantasy medievale. All'apertura, scegli il tuo universo: Zombicide 2a Edizione, oppure Black Plague, Green Horde e White Death, da soli o insieme. Tutte le carte Zombie delle scatole base, con Generazione doppia, Arriva l'Orda!, il simbolo dell'Orda e l'Assedio zombie di White Death; ogni universo ha le sue espansioni. Espansioni fantasy: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, le scatole Warlords e una ventina di altre, con Abomini e Negromanti con nome.
 
 L'universo fantascientifico. Invader: le scatole base Invader e Dark Side, da sole o insieme, con Operai, Tank e Cacciatori Xeno (Scavatori in Dark Side), Abomini Corruttori e Scavatori, carte Generazione nella Melma e nella Fossa e Attivazioni Extra. Attiva nelle opzioni la metà facile o la metà difficile delle carte. Espansioni Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 e i Comic Book Extras, con Abomini con nome.
 
@@ -207,9 +210,11 @@ L'universo Western. Zombicide: Undead or Alive: la scatola base con carte Deambu
 
 Gli universi Marvel. Zombicide: Marvel Zombies, Modalità Zombie (scatola base Marvel Zombies) e Modalità Eroi (scatola base X-Men Resistance), con carte come quelle stampate, Hydra Resurrection, Sentinel Strike, Galactus the Devourer e Clash of the Sinister Six. In Squadra contro squadra, un pulsante passa dal mazzo di una squadra all’altro.
 
-L’universo Classico. Zombicide 1ª edizione: Stagione 1, Prison Outbreak e Rue Morgue con Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP e Murder of Crowz: 262 carte come quelle stampate e le cinque combinazioni ufficiali, da Prevedibile a Inferno zombie, per regolare la difficoltà.
+L’universo Classico. Zombicide 1ª edizione: Stagione 1, Prison Outbreak e Rue Morgue con espansioni e promo: 262 carte come quelle stampate e le cinque combinazioni ufficiali, da Prevedibile a Inferno zombie, per regolare la difficoltà.
 
-Disponibile in 10 lingue, con i nomi ufficiali degli zombie di ogni edizione.
+L’universo Night of the Living Dead: le 46 carte di Night of the Living Dead: un gioco di Zombicide, Walkers, Breakers, Fatties, Relatives e Apertura di barricata e porta, come quelle stampate.
+
+Disponibile in 10 lingue.
 
 Ti serve una copia del gioco: l'app sostituisce solo il mazzo Zombie.
 
@@ -234,14 +239,13 @@ Zombie Deck zastępuje talię Zombie z Zombicide 2. edycja na twoim telefonie lu
 • Danny Trejo śledzony: karta wyróżnia obowiązujący wybór; Szwendacz Trejo i Trejominacja zostają w „Na planszy”
 • Przycisk „Dobierz Abominację” we Współczesności, w Westernie i w Fantasy (przy nazwanych bossach)
 • Wybierz poziom zagrożenia jednym dotknięciem; pokaż tylko bieżący poziom lub wszystkie cztery
-• Potasuj talię lub przetasuj wszystko i cofnij dobranie karty
 • Gra zapisuje się automatycznie: zamknij aplikację i wróć do rozgrywki później; każdy świat ma własną zapisaną grę
 • Działa offline, bez reklam, bez konta, bez zbierania danych
 
 Dodatki i promo (do włączenia w menu Dodatki i promo):
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie psy, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, dodatkowe karty Abominacji, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden i ekskluzywy Kickstarter.
 
-Świat fantasy. Po uruchomieniu wybierz swój świat: Zombicide 2. edycja albo Czarna Plaga, Zielona Horda, White Death i Eternal Empire, osobno lub razem. Wszystkie karty namnażania z podstawowych pudełek, z Podwójnym namnażaniem, kartami „Nadchodzi Horda!”, symbolem Hordy i Oblężeniem zombie z White Death; każdy świat ma własne dodatki. Dodatki fantasy: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, pudełka Warlords i około dwudziestu innych, z nazwanymi Abominacjami i Nekromantami.
+Świat fantasy. Po uruchomieniu wybierz swój świat: Zombicide 2. edycja albo Czarna Plaga, Zielona Horda i White Death, osobno lub razem. Wszystkie karty namnażania z podstawowych pudełek, z Podwójnym namnażaniem, kartami „Nadchodzi Horda!”, symbolem Hordy i Oblężeniem zombie z White Death; każdy świat ma własne dodatki. Dodatki fantasy: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, pudełka Warlords i około dwudziestu innych, z nazwanymi Abominacjami i Nekromantami.
 
 Świat science fiction. Invader: podstawowe pudełka Invader i Dark Side, osobno lub razem, z Robotnikami, Mięśniakami i Łowcami Xeno (Driller w Dark Side), Gnijącymi Abominacjami i Abominacjami Driller, kartami Namnażania z Pleśni i z Pit oraz Dodatkowymi Aktywacjami. W opcjach włączysz łatwiejszą lub trudniejszą połowę kart. Dodatki Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 i Comic Book Extras, z nazwanymi Abominacjami.
 
@@ -249,9 +253,11 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Światy Marvel. Zombicide: Marvel Zombies, Tryb Zombie (pudełko Marvel Zombies) i Tryb Bohaterów (pudełko Rewolucja X-Men), z kartami jak drukowane, Hydra Resurrection, Sentinel Strike, Galactus the Devourer i Clash of the Sinister Six. W trybie Drużyna kontra drużyna jeden przycisk przełącza między taliami obu drużyn.
 
-Świat Klasyczny. Zombicide 1. edycja: Sezon 1, Prison Outbreak i Rue Morgue z Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP i Murder of Crowz: 262 kart jak drukowane i pięć oficjalnych kombinacji, od Przewidywalnie do Piekło zombie, do ustawienia trudności.
+Świat Klasyczny. Zombicide 1. edycja: Sezon 1, Prison Outbreak i Rue Morgue z dodatkami i promkami: 262 kart jak drukowane i pięć oficjalnych kombinacji, od Przewidywalnie do Piekło zombie, do ustawienia trudności.
 
-Dostępna w 10 językach, z oficjalnymi nazwami zombie z każdego wydania.
+Świat Night of the Living Dead: 46 kart z Night of the Living Dead: gra z serii Zombicide, Walkers, Breakers, Fatties, Relatives i Otwarcie barykady i drzwi, jak drukowane.
+
+Dostępna w 10 językach.
 
 Potrzebujesz własnego egzemplarza gry: aplikacja zastępuje tylko talię Zombie.
 
@@ -276,14 +282,13 @@ Zombie Deck substitui o baralho de zumbis de Zombicide 2ª Edição no seu celul
 • Danny Trejo acompanhado: a carta destaca a escolha que vale; Lerdo Trejo e Trejobominação ficam em “No tabuleiro”
 • Botão “Comprar uma Abominação”, no Moderno, no Western e na Fantasia (com chefes nomeados)
 • Escolha o Nível de Perigo com um toque; mostre só o nível atual ou os quatro
-• Embaralhe o baralho ou embaralhe tudo de novo, e desfaça uma compra
 • A partida é salva automaticamente: feche o app e continue de onde parou; cada universo guarda a sua própria partida
 • Funciona offline, sem anúncios, sem conta e sem coleta de dados
 
 Expansões e promos (ative no menu Expansões e promos):
 Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, as cartas de Abominação extras, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden e os exclusivos do Kickstarter.
 
-O universo de fantasia medieval. Ao abrir o app, escolha seu universo: Zombicide 2ª Edição, ou Black Plague, Green Horde, White Death e Eternal Empire, separados ou misturados. Todas as cartas de entrada das caixas básicas, com Entrada dupla, A Horda chegou!, o símbolo da Horda e o Cerco zumbi de White Death; cada universo tem suas próprias expansões. Expansões de fantasia: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, as caixas Warlords e mais umas vinte, com Abominações e Necromantes nomeados.
+O universo de fantasia medieval. Ao abrir o app, escolha seu universo: Zombicide 2ª Edição, ou Black Plague, Green Horde e White Death, separados ou misturados. Todas as cartas de entrada das caixas básicas, com Entrada dupla, A Horda chegou!, o símbolo da Horda e o Cerco zumbi de White Death; cada universo tem suas próprias expansões. Expansões de fantasia: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, as caixas Warlords e mais umas vinte, com Abominações e Necromantes nomeados.
 
 O universo de ficção científica. Invader: as caixas básicas Invader e Dark Side, separadas ou juntas, com Operários, Tanques e Corredores Xeno (Driller em Dark Side), Abominações Destruidoras e Driller, cartas de Entrada no Mofo e no Pit e Ativações Extras. Ative nas opções a metade fácil ou a difícil das cartas. Expansões de Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 e os Comic Book Extras, com Abominações nomeadas.
 
@@ -291,9 +296,11 @@ O universo Western. Zombicide: Undead or Alive: a caixa básica com cartas de Le
 
 Os universos Marvel. Zombicide: Marvel Zombies, Modo Zumbi (caixa básica Marvel Zombies) e Modo Herói (caixa básica X-Men Resistance), com cartas como as impressas, Hydra Resurrection, Sentinel Strike, Galactus the Devourer e Clash of the Sinister Six. Em Equipe contra equipe, um botão passa do baralho de uma equipe para o da outra.
 
-O universo Clássico. Zombicide 1ª edição: Temporada 1, Prison Outbreak e Rue Morgue com Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP e Murder of Crowz: 262 cartas como as impressas e as cinco combinações oficiais, de Previsível a Inferno zumbi, para ajustar a dificuldade.
+O universo Clássico. Zombicide 1ª edição: Temporada 1, Prison Outbreak e Rue Morgue com suas expansões e promos: 262 cartas como as impressas e as cinco combinações oficiais, de Previsível a Inferno zumbi, para ajustar a dificuldade.
 
-Disponível em 10 idiomas, com os nomes oficiais dos zumbis de cada edição.
+O universo Night of the Living Dead: as 46 cartas de Night of the Living Dead: Um Jogo Zombicide, Lerdos, Destruidores, Balofos, Parentes e Abertura de Barricadas & Portas, como as impressas.
+
+Disponível em 10 idiomas.
 
 Você precisa ter o jogo: o app substitui apenas o baralho de zumbis.
 
@@ -318,14 +325,13 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 • Дэнни Трехо отслеживается: карта выделяет подходящий выбор; Треходок и Трехотродье остаются в «На поле»
 • Кнопка «Взять отродье» в «Современности», в Western и в фэнтези (при именных боссах)
 • Выбирайте уровень опасности одним касанием; показывайте только текущий уровень или все четыре
-• Перемешайте колоду или перемешайте всё, отмените взятие карты
 • Партия сохраняется автоматически: закройте приложение и продолжите позже; в каждом мире своя партия
 • Работает офлайн, без рекламы, без аккаунта и без сбора данных
 
 Дополнения и промо (включаются в меню «Дополнения и промо»):
 Форт Хендрикс, Токсичный центр, Prison Outbreak, Rue Morgue, Злобные соседи, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, дополнительные карты отродий, Дэнни Трехо, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden и эксклюзивы Kickstarter.
 
-Мир фэнтези. При запуске выберите свой мир: «Зомбицид. Вторая редакция» или «Чёрная чума», «Зелёная орда», White Death и Eternal Empire, по отдельности или вместе. Все карты появления из базовых коробок, с двойным появлением, картами «Орда идёт!», символом орды и осадой зомби из White Death; у каждого мира свои дополнения. Дополнения фэнтези: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, коробки Warlords и ещё около двадцати, с именными отродьями и некромантами.
+Мир фэнтези. При запуске выберите свой мир: «Зомбицид. Вторая редакция» или «Чёрная чума», «Зелёная орда» и White Death, по отдельности или вместе. Все карты появления из базовых коробок, с двойным появлением, картами «Орда идёт!», символом орды и осадой зомби из White Death; у каждого мира свои дополнения. Дополнения фэнтези: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, коробки Warlords и ещё около двадцати, с именными отродьями и некромантами.
 
 Научно-фантастический мир. Invader: базовые коробки Invader и Dark Side, по отдельности или вместе, с Xeno Workers, Tanks и Hunters (Drillers в Dark Side), Отродья Spoiler и Driller, картами появления Mold и Pit и дополнительными ходами. В настройках включается лёгкая или сложная половина карт. Дополнения Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 и Comic Book Extras, с именными отродьями.
 
@@ -333,9 +339,11 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 
 Миры Marvel. Zombicide: Marvel Zombies, режим зомби (коробка Marvel Zombies) и режим героев (коробка X-Men Resistance), с картами как печатные, Hydra Resurrection, Sentinel Strike, Galactus the Devourer и Clash of the Sinister Six. В режиме «команда против команды» одна кнопка переключает колоды двух команд.
 
-Классический мир. Зомбицид. Первая редакция: Сезон 1, Prison Outbreak и Rue Morgue с Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP и Murder of Crowz: 262 карт как печатные и пять официальных сочетаний, от «Предсказуемо» до «Зомби-ад», для настройки сложности.
+Классический мир. Зомбицид. Первая редакция: Сезон 1, Prison Outbreak и Rue Morgue с дополнениями и промо: 262 карт как печатные и пять официальных сочетаний, от «Предсказуемо» до «Зомби-ад», для настройки сложности.
 
-Доступно на 10 языках, с официальными названиями зомби каждого издания.
+Мир Night of the Living Dead: 46 карт Night of the Living Dead: игра Zombicide, Walkers, Breakers, Fatties, Relatives и «Вскрытие баррикады и двери», как печатные.
+
+Доступно на 10 языках.
 
 Для игры нужен свой экземпляр игры: приложение заменяет только колоду зомби.
 
@@ -360,7 +368,6 @@ Zombie Deck замінює колоду зомбі з «Зомбіцид. Дру
 • Danny Trejo відстежується: карта виділяє чинний вибір; Trejo Walker і Trejobomination лишаються в «На полі»
 • Кнопка «Взяти потвору» в «Сучасності», у Western і у фентезі (з іменними босами)
 • Обирайте рівень небезпеки одним дотиком; показуйте лише поточний рівень або всі чотири
-• Перетасуйте колоду або перетасуйте все, скасуйте взяття карти
 • Гру збережено автоматично: закрийте застосунок і продовжте пізніше; у кожному світі своя гра
 • Працює офлайн, без реклами, без облікового запису й без збору даних
 
@@ -375,9 +382,11 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Світи Marvel. Zombicide: Marvel Zombies, режим зомбі (коробка Marvel Zombies) і режим героїв (коробка X-Men Resistance), з картами як друковані, Hydra Resurrection, Sentinel Strike, Galactus the Devourer і Clash of the Sinister Six. У режимі «команда проти команди» одна кнопка перемикає колоди двох команд.
 
-Класичний світ. Зомбіцид. Перше видання: Сезон 1, Prison Outbreak і Rue Morgue з Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP і Murder of Crowz: 262 карт як друковані та п’ять офіційних поєднань, від «Передбачувано» до «Зомбі-пекло», для налаштування складності.
+Класичний світ. Зомбіцид. Перше видання: Сезон 1, Prison Outbreak і Rue Morgue з доповненнями та промо: 262 карт як друковані та п’ять офіційних поєднань, від «Передбачувано» до «Зомбі-пекло», для налаштування складності.
 
-Доступно 10 мовами, з офіційними назвами зомбі кожного видання.
+Світ Night of the Living Dead: 46 карт Night of the Living Dead: гра Zombicide, Walkers, Breakers, Fatties, Relatives і «Злам барикади та дверей», як друковані.
+
+Доступно 10 мовами.
 
 Для гри потрібен власний примірник гри: застосунок замінює лише колоду появи зомбі.
 
@@ -402,7 +411,6 @@ Zombie Deck nahrazuje balíček karet zombií ze hry Zombicide 2. edice ve vaše
 • Danny Trejo se sleduje: karta zvýrazní platnou volbu; Trejo Walker a Trejobomination zůstanou v „Na desce“
 • Tlačítko „Vytáhnout zrůdu“ v Moderním světě, ve Westernu i ve Fantasy (s pojmenovanými bossy)
 • Úroveň nebezpečí vyberete jedním klepnutím; zobrazte jen aktuální úroveň, nebo všechny čtyři
-• Zamíchejte balíček nebo vše znovu zamíchejte a vraťte vytažení karty zpět
 • Hra se ukládá automaticky: zavřete aplikaci a pokračujte později; každý svět si drží vlastní hru
 • Funguje offline, bez reklam, bez účtu a bez sběru dat
 
@@ -417,9 +425,11 @@ Western svět. Zombicide: Undead or Alive: základní krabice s kartami chodců,
 
 Světy Marvel. Zombicide: Marvel Zombies, Zombie režim (krabice Marvel Zombies) a Hrdinský režim (krabice X-Men Resistance), s kartami jako tištěné, Hydra Resurrection, Sentinel Strike, Galactus the Devourer a Clash of the Sinister Six. V režimu Tým proti týmu jedno tlačítko přepíná balíčky obou týmů.
 
-Svět Klasika. Zombicide 1. edice: 1. série, Prison Outbreak a Rue Morgue s Walk of the Dead, Zombie Dogz, Toxic City Mall, Toxic Crowd, Angry Zombies, Angry Neighbors, Lost Zombivors, VIP a Murder of Crowz: 262 karet jako ty tištěné a pět oficiálních kombinací, od Předvídatelné po Zombie peklo, pro nastavení obtížnosti.
+Svět Klasika. Zombicide 1. edice: 1. série, Prison Outbreak a Rue Morgue s rozšířeními a promy: 262 karet jako ty tištěné a pět oficiálních kombinací, od Předvídatelné po Zombie peklo, pro nastavení obtížnosti.
 
-Dostupné v 10 jazycích, s oficiálními názvy zombií z každého vydání.
+Svět Night of the Living Dead: 46 karet z Night of the Living Dead: hra Zombicide, Walkers, Breakers, Fatties, Relatives a Otevření barikády a dveří, jako ty tištěné.
+
+Dostupné v 10 jazycích.
 
 K hraní potřebujete vlastní kopii hry: aplikace nahrazuje pouze balíček zombií.
 
@@ -429,94 +439,84 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language. Release name: `1.5.0`.
+Play Console, 500 characters per language. Release name: `1.6.0`.
 
 <en-US>
-New: the Classic universe!
-• Zombicide 1st Edition: Season 1, Prison Outbreak, Rue Morgue and their expansions and promos, 262 cards drawn like the printed ones
-• The official deck combinations to set the difficulty, from Predictable to Zombie Hell, for every box
-• The menu tells how many cards of the deck spawn an Abomination
-• Invader: switch off each Abomination on its own
-• Western: the Abomination card shows its picture
+New: the Night of the Living Dead universe!
+• The 46 cards of Night of the Living Dead: A Zombicide Game: Walkers, Breakers, Fatties, Relatives and Barricade & Door Opening, drawn like the printed ones
+• Switch off the easier or the harder half of the deck, or the Barricade cards, in the options
+• The girl from the film on the universe card and in its menu
+• Classic now opens the carousel; Invader is called Sci-Fi
 </en-US>
 
 <fr-FR>
-Nouveau : l’univers Classique !
-• Zombicide 1re édition : Saison 1, Prison Outbreak, Rue Morgue, leurs extensions et promos, 262 cartes dessinées comme les imprimées
-• Les combinaisons officielles pour régler la difficulté, de Prévisible à Enfer zombie, pour toutes les boîtes
-• Le menu indique combien de cartes du paquet font apparaître une Abomination
-• Invader : chaque Abomination se désactive à part
-• Western : la carte Abomination montre son illustration
+Nouveau : l’univers Night of the Living Dead !
+• Les 46 cartes de Night of the Living Dead : un jeu Zombicide : Rôdeurs, Casseurs, Balèzes, Proches et Ouverture de Barricade & de Porte, dessinées comme les imprimées
+• Les options retirent la moitié facile ou difficile du paquet, ou les cartes Barricade
+• La gamine du film sur la carte de l’univers et dans son menu
+• Classique ouvre le carrousel ; Invader devient Science-Fiction
 </fr-FR>
 
 <de-DE>
-Neu: das klassische Universum!
-• Zombicide Erste Edition: Season 1, Prison Outbreak, Rue Morgue mit ihren Erweiterungen und Promos, 262 Karten wie die gedruckten
-• Die offiziellen Kombinationen für den Schwierigkeitsgrad, von Vorhersehbar bis Zombiehölle, für alle Boxen
-• Das Menü zeigt, wie viele Karten ein Monstrum erscheinen lassen
-• Invader: jedes Monstrum einzeln abschaltbar
-• Western: die Monstrum-Karte zeigt ihr Bild
+Neu: das Universum Night of the Living Dead!
+• Die 46 Karten von Night of the Living Dead: Ein Zombicide-Spiel: Schlurfer, Zertrümmerer, Fettbrocken, Verwandte und „Barrikaden & Türen öffnen“, wie die gedruckten
+• In den Optionen die leichtere oder schwerere Hälfte oder die Barrikaden-Karten abschalten
+• Das Mädchen aus dem Film auf der Universumskarte und im Menü
+• Klassisch steht vorne im Karussell; Invader heißt jetzt Sci-Fi
 </de-DE>
 
 <es-ES>
-Novedad: ¡el universo Clásico!
-• Zombicide 1.ª edición: Temporada 1, Prison Outbreak, Rue Morgue y sus expansiones y promos, 262 cartas como las impresas
-• Las combinaciones oficiales para ajustar la dificultad, de Previsible a Infierno zombi, para todas las cajas
-• El menú indica cuántas cartas del mazo hacen aparecer una Abominación
-• Invader: cada Abominación se desactiva por separado
-• Western: la carta de Abominación muestra su ilustración
+Novedad: ¡el universo de La noche de los muertos vivientes!
+• Las 46 cartas de La noche de los muertos vivientes: un juego de Zombicide: Caminantes, Rompedores, Gordos, Parientes y Barricadas y puertas derribadas, como las impresas
+• En las opciones, quita la mitad fácil o difícil del mazo, o las cartas de Barricada
+• La niña de la película en la carta del universo y en su menú
+• Clásico abre el carrusel; Invader pasa a llamarse Ciencia ficción
 </es-ES>
 
 <it-IT>
-Novità: l’universo Classico!
-• Zombicide 1ª edizione: Stagione 1, Prison Outbreak, Rue Morgue con espansioni e promo, 262 carte come quelle stampate
-• Le combinazioni ufficiali per regolare la difficoltà, da Prevedibile a Inferno zombie, per tutte le scatole
-• Il menu indica quante carte del mazzo fanno apparire un Abominio
-• Invader: ogni Abominio si disattiva da solo
-• Western: la carta Abominio mostra la sua illustrazione
+Novità: l’universo Night of the Living Dead!
+• Le 46 carte di Night of the Living Dead: un gioco di Zombicide: Walkers, Breakers, Fatties, Relatives e Apertura di barricata e porta, come quelle stampate
+• Nelle opzioni togli la metà facile o difficile del mazzo, o le carte Barricata
+• La bambina del film sulla carta dell’universo e nel suo menu
+• Classico apre il carosello; Invader si chiama Fantascienza
 </it-IT>
 
 <pl-PL>
-Nowość: świat Klasyczny!
-• Zombicide 1. edycja: Sezon 1, Prison Outbreak, Rue Morgue z dodatkami i promkami, 262 kart jak drukowane
-• Oficjalne kombinacje do ustawienia trudności, od Przewidywalnie do Piekło zombie, dla wszystkich pudełek
-• Menu pokazuje, ile kart talii przywołuje Abominację
-• Invader: każdą Abominację można wyłączyć osobno
-• Western: karta Abominacji pokazuje jej ilustrację
+Nowość: świat Night of the Living Dead!
+• 46 kart z Night of the Living Dead: gra z serii Zombicide: Walkers, Breakers, Fatties, Relatives i Otwarcie barykady i drzwi, jak drukowane
+• W opcjach wyłączysz łatwiejszą lub trudniejszą połowę talii albo karty Barykady
+• Dziewczynka z filmu na karcie świata i w jego menu
+• Klasyczny otwiera karuzelę; Invader nazywa się teraz Sci-fi
 </pl-PL>
 
 <pt-BR>
-Novidade: o universo Clássico!
-• Zombicide 1ª edição: Temporada 1, Prison Outbreak, Rue Morgue e suas expansões e promos, 262 cartas como as impressas
-• As combinações oficiais para ajustar a dificuldade, de Previsível a Inferno zumbi, para todas as caixas
-• O menu mostra quantas cartas do baralho geram uma Abominação
-• Invader: cada Abominação pode ser desativada sozinha
-• Western: a carta de Abominação mostra sua ilustração
+Novidade: o universo Night of the Living Dead!
+• As 46 cartas de Night of the Living Dead: Um Jogo Zombicide: Lerdos, Destruidores, Balofos, Parentes e Abertura de Barricadas & Portas, como as impressas
+• Nas opções, desative a metade mais fácil ou mais difícil do baralho, ou as cartas de Barricada
+• A menina do filme na carta do universo e no seu menu
+• Clássico abre o carrossel; Invader agora se chama Ficção científica
 </pt-BR>
 
 <ru-RU>
-Новое: классический мир!
-• Зомбицид. Первая редакция: Сезон 1, Prison Outbreak, Rue Morgue с дополнениями и промо, 262 карт как печатные
-• Официальные сочетания для настройки сложности, от «Предсказуемо» до «Зомби-ад», для всех коробок
-• Меню показывает, сколько карт колоды вызывают Отродье
-• Invader: каждое Отродье отключается отдельно
-• Western: карта Отродья показывает его иллюстрацию
+Новое: мир Night of the Living Dead!
+• 46 карт Night of the Living Dead: игра Zombicide: Walkers, Breakers, Fatties, Relatives и «Вскрытие баррикады и двери», как печатные
+• В настройках можно убрать лёгкую или сложную половину колоды или карты баррикад
+• Девочка из фильма на карте мира и в его меню
+• Классический мир теперь первый в карусели; Invader называется «Научная фантастика»
 </ru-RU>
 
 <uk>
-Нове: класичний світ!
-• Зомбіцид. Перше видання: Сезон 1, Prison Outbreak, Rue Morgue з доповненнями та промо, 262 карт як друковані
-• Офіційні поєднання для налаштування складності, від «Передбачувано» до «Зомбі-пекло», для всіх коробок
-• Меню показує, скільки карт колоди викликають Потвору
-• Invader: кожну Потвору можна вимкнути окремо
-• Western: карта Потвори показує її ілюстрацію
+Нове: світ Night of the Living Dead!
+• 46 карт Night of the Living Dead: гра Zombicide: Walkers, Breakers, Fatties, Relatives і «Злам барикади та дверей», як друковані
+• У налаштуваннях можна прибрати легшу чи складнішу половину колоди або карти барикад
+• Дівчинка з фільму на картці світу та в його меню
+• Класичний світ тепер перший у каруселі; Invader називається «Наукова фантастика»
 </uk>
 
 <cs-CZ>
-Novinka: svět Klasika!
-• Zombicide 1. edice: 1. série, Prison Outbreak, Rue Morgue s rozšířeními a promy, 262 karet jako ty tištěné
-• Oficiální kombinace pro nastavení obtížnosti, od Předvídatelné po Zombie peklo, pro všechny krabice
-• Menu ukazuje, kolik karet balíčku vyvolá Zrůdu
-• Invader: každou Zrůdu lze vypnout zvlášť
-• Western: karta Zrůdy ukazuje svou ilustraci
+Novinka: svět Night of the Living Dead!
+• 46 karet z Night of the Living Dead: hra Zombicide: Walkers, Breakers, Fatties, Relatives a Otevření barikády a dveří, jako ty tištěné
+• V nastavení vypneš lehčí nebo těžší polovinu balíčku, nebo karty barikád
+• Holčička z filmu na kartě světa a v jeho menu
+• Klasika otevírá karusel; Invader se teď jmenuje Sci-fi
 </cs-CZ>
