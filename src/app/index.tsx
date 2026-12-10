@@ -1,18 +1,6 @@
 import { router } from 'expo-router';
-import { type ComponentRef, useRef, useState } from 'react';
-import {
-  Image,
-  type ImageSourcePropType,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { useState } from 'react';
+import { Image, type ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
@@ -26,13 +14,12 @@ import type { UniverseId } from '@/game/types';
 import type { TranslationKey } from '@/i18n/translations';
 import { CARD_COLORS, COLORS, PRESSED } from '@/theme';
 
-const GAP = 16;
-/** A universe card never grows wider than this, so a tablet still shows its neighbours. */
-const MAX_CARD_WIDTH = 420;
-/** ms between scroll events, about one per frame (iOS only; Android ignores it). */
-const SCROLL_EVENT_THROTTLE = 16;
-/** Share of the screen width one card takes: the next one peeks in, which tells the row scrolls. */
-const CARD_SHARE = 0.46;
+const GAP = 10;
+/** Every universe in sight at once: four tiles a row, two rows filling the screen; more rows scroll. */
+const COLUMNS = 4;
+const VISIBLE_ROWS = 2;
+/** Below this height a tile would squeeze its figures: the grid scrolls instead. */
+const MIN_TILE_HEIGHT = 120;
 
 type Slide =
   | {
@@ -51,7 +38,8 @@ const PLAYABLE: Record<UniverseId, Omit<Extract<Slide, { kind: 'playable' }>, 'k
     art: require('../../assets/modern/backgrounds/ruined-city.jpg'),
   },
   fantasy: {
-    name: 'universe.fantasy', detail: 'universe.fantasyGame',
+    name: 'universe.fantasy',
+    detail: 'universe.fantasyGame',
     art: require('../../assets/fantasy/backgrounds/ruined-castle.jpg'),
   },
   invader: {
@@ -82,7 +70,8 @@ const PLAYABLE: Record<UniverseId, Omit<Extract<Slide, { kind: 'playable' }>, 'k
   nold: {
     name: 'universe.nold',
     detail: 'universe.noldGame',
-    art: require('../../assets/nold/backgrounds/night-field.jpg'),  },
+    art: require('../../assets/nold/backgrounds/night-field.jpg'),
+  },
 };
 
 const UPCOMING: Record<UpcomingUniverse, TranslationKey> = {};
@@ -94,30 +83,9 @@ const SLIDES: readonly Slide[] = [
 
 export default function UniverseScreen() {
   const { universe, setUniverse, games, t } = useApp();
-  const window = useWindowDimensions();
-  const cardWidth = Math.min(MAX_CARD_WIDTH, Math.round(window.width * CARD_SHARE));
-  const interval = cardWidth + GAP;
-  // Lets the first and last card sit centred.
-  const inset = Math.max(0, (window.width - cardWidth) / 2);
-  const startIndex = Math.max(0, SLIDES.findIndex((slide) => slide.id === universe));
-  const [index, setIndex] = useState(startIndex);
-  // The scenery follows the focused card; on a "soon" card it keeps the last universe shown.
-  const focused = SLIDES[index];
-  const [scenery, setScenery] = useState<UniverseId>(universe);
-  if (focused.kind === 'playable' && focused.id !== scenery) setScenery(focused.id);
-
-  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
-  const placed = useRef(false);
-
-  // react-native-web ignores `contentOffset` and never fires momentum events: place the row by hand once it is laid out.
-  const placeOnWeb = () => {
-    if (Platform.OS !== 'web' || placed.current) return;
-    placed.current = true;
-    scroller.current?.scrollTo({ x: startIndex * interval, y: 0, animated: false });
-  };
-
-  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) =>
-    setIndex(Math.min(SLIDES.length - 1, Math.max(0, Math.round(event.nativeEvent.contentOffset.x / interval))));
+  const [grid, setGrid] = useState({ width: 0, height: 0 });
+  const tileWidth = Math.max(0, (grid.width - GAP * (COLUMNS - 1)) / COLUMNS);
+  const tileHeight = Math.max(MIN_TILE_HEIGHT, (grid.height - GAP * (VISIBLE_ROWS - 1)) / VISIBLE_ROWS);
 
   const open = (id: UniverseId) => {
     setUniverse(id);
@@ -126,8 +94,9 @@ export default function UniverseScreen() {
 
   return (
     <View style={styles.screen}>
-      <AppBackground universe={scenery} />
-      <Hazard universe={scenery} stripes={48} />
+      {/* The scenery of the universe last played: all of them are in sight, none is singled out. */}
+      <AppBackground universe={universe} />
+      <Hazard universe={universe} stripes={48} />
       <SafeAreaView style={styles.content} edges={['left', 'right']}>
         <View style={styles.header}>
           {/* Two Texts side by side, not a nested one: some Android phones (system font or bold text settings)
@@ -142,134 +111,124 @@ export default function UniverseScreen() {
         </View>
 
         <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          snapToInterval={interval}
-          decelerationRate="fast"
-          ref={scroller}
-          contentOffset={{ x: startIndex * interval, y: 0 }}
-          onContentSizeChange={placeOnWeb}
-          scrollEventThrottle={SCROLL_EVENT_THROTTLE}
-          onScroll={onScroll}
-          contentContainerStyle={[styles.row, { paddingHorizontal: inset }]}
-          style={styles.carousel}
+          style={styles.grid}
+          contentContainerStyle={styles.gridContent}
+          onLayout={({ nativeEvent: { layout } }) => setGrid({ width: layout.width, height: layout.height })}
+          showsVerticalScrollIndicator={false}
         >
-          {SLIDES.map((slide) =>
-            slide.kind === 'playable' ? (
-              <Pressable
-                key={slide.id}
-                style={({ pressed }) => [styles.card, { width: cardWidth }, pressed && PRESSED]}
-                onPress={() => open(slide.id)}
-                accessibilityRole="button"
-                accessibilityLabel={[t(slide.name), t(slide.detail), games[slide.id] !== null ? t('universe.inProgress') : '']
-                  .filter(Boolean)
-                  .join(', ')}
-              >
-                {UNIVERSE_PORTRAITS[slide.id] ? (
-                  <>
-                    <Image source={UNIVERSE_PORTRAITS[slide.id]} style={styles.portrait} resizeMode="cover" />
-                    <View style={styles.heroes} />
-                  </>
-                ) : (
-                  <>
-                    <Image source={slide.art} style={StyleSheet.absoluteFill} resizeMode="cover" />
-                    <View style={styles.shade} />
-                    <View style={styles.heroes}>
-                      {UNIVERSES[slide.id].heroes.map((subject) => (
-                        <View key={subject} style={styles.hero}>
-                          <ZombieFigure subject={subject} backdrop plain />
-                        </View>
-                      ))}
-                    </View>
-                  </>
-                )}
-                <View style={[styles.caption, styles.captionRow]}>
-                  <View style={styles.captionText}>
+          {grid.width > 0 &&
+            SLIDES.map((slide) =>
+              slide.kind === 'playable' ? (
+                <Pressable
+                  key={slide.id}
+                  style={({ pressed }) => [styles.tile, { width: tileWidth, height: tileHeight }, pressed && PRESSED]}
+                  onPress={() => open(slide.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={[t(slide.name), t(slide.detail), games[slide.id] !== null ? t('universe.inProgress') : '']
+                    .filter(Boolean)
+                    .join(', ')}
+                >
+                  {UNIVERSE_PORTRAITS[slide.id] ? (
+                    <>
+                      <Image source={UNIVERSE_PORTRAITS[slide.id]} style={styles.fill} resizeMode="cover" />
+                      <View style={styles.heroes} />
+                    </>
+                  ) : (
+                    <>
+                      <Image source={slide.art} style={styles.fill} resizeMode="cover" />
+                      <View style={styles.shade} />
+                      <View style={styles.heroes}>
+                        {UNIVERSES[slide.id].heroes.map((subject) => (
+                          <View key={subject} style={styles.hero}>
+                            <ZombieFigure subject={subject} backdrop plain />
+                          </View>
+                        ))}
+                      </View>
+                    </>
+                  )}
+                  <View style={styles.caption}>
+                    {games[slide.id] !== null && (
+                      <View style={styles.badge}>
+                        <Text style={styles.badgeText} numberOfLines={1}>
+                          {t('universe.inProgress')}
+                        </Text>
+                      </View>
+                    )}
                     {/* One line: a long name ("Médiéval-fantastique") shrinks instead of breaking inside the word. */}
                     <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
                       {t(slide.name)}
                     </Text>
-                    <Text style={styles.detail}>{t(slide.detail)}</Text>
+                    <Text style={styles.detail} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                      {t(slide.detail)}
+                    </Text>
                   </View>
-                  {games[slide.id] !== null && (
-                    <View style={styles.badge}>
-                      <Text style={styles.badgeText}>{t('universe.inProgress')}</Text>
-                    </View>
-                  )}
+                </Pressable>
+              ) : (
+                <View
+                  key={slide.id}
+                  style={[styles.tile, styles.upcoming, { width: tileWidth, height: tileHeight }]}
+                  accessible
+                  accessibilityLabel={`${t(slide.name)}, ${t('universe.soon')}`}
+                  accessibilityState={{ disabled: true }}
+                >
+                  <View style={styles.soon}>
+                    <Text style={styles.soonText}>{t('universe.soon')}</Text>
+                  </View>
+                  <View style={styles.caption}>
+                    <Text style={[styles.name, styles.upcomingName]} numberOfLines={1}>
+                      {t(slide.name)}
+                    </Text>
+                  </View>
                 </View>
-              </Pressable>
-            ) : (
-              <View
-                key={slide.id}
-                style={[styles.card, styles.upcoming, { width: cardWidth }]}
-                accessible
-                accessibilityLabel={`${t(slide.name)}, ${t('universe.soon')}`}
-                accessibilityState={{ disabled: true }}
-              >
-                <View style={styles.soon}>
-                  <Text style={styles.soonText}>{t('universe.soon')}</Text>
-                </View>
-                <View style={styles.caption}>
-                  <Text style={[styles.name, styles.upcomingName]}>{t(slide.name)}</Text>
-                </View>
-              </View>
-            ),
-          )}
+              ),
+            )}
         </ScrollView>
-
-        {SLIDES.length > 1 && (
-          <View style={styles.dots} accessible={false} importantForAccessibility="no-hide-descendants">
-            {SLIDES.map((slide, i) => (
-              <View key={slide.id} style={[styles.dot, i === index && styles.dotActive]} />
-            ))}
-          </View>
-        )}
       </SafeAreaView>
-      <Hazard universe={scenery} stripes={48} />
+      <Hazard universe={universe} stripes={48} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { flex: 1, paddingVertical: 8, gap: 8 },
+  content: { flex: 1, paddingVertical: 8, paddingHorizontal: 16, gap: 8 },
   header: { alignItems: 'center' },
   titleRow: { flexDirection: 'row' },
   title: { color: '#fff0ce', fontSize: 28, lineHeight: 32, fontWeight: '900', textShadowColor: '#171b19', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8 },
   titleAccent: { color: '#ffbf69' },
   subtitle: { color: '#fff0ce', fontSize: 14, fontWeight: '700', textTransform: 'uppercase' },
-  carousel: { flex: 1 },
-  row: { gap: GAP, alignItems: 'stretch' },
-  card: {
-    borderRadius: 12,
+  grid: { flex: 1 },
+  gridContent: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  tile: {
+    borderRadius: 10,
     overflow: 'hidden',
     borderWidth: 2,
     borderColor: CARD_COLORS.ink,
     backgroundColor: COLORS.surface,
     justifyContent: 'flex-end',
   },
+  fill: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   shade: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(9, 14, 12, 0.35)' },
-  portrait: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
-  heroes: { flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, padding: 12 },
+  heroes: { flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 4, padding: 6 },
   // Width over height 0.5, like the zombie illustrations.
-  hero: { height: '100%', aspectRatio: 0.5, borderRadius: 8, overflow: 'hidden', borderWidth: 2, borderColor: CARD_COLORS.ink },
-  caption: { padding: 14, backgroundColor: 'rgba(9, 14, 12, 0.72)' },
-  name: { color: '#ffffff', fontSize: 22, fontWeight: '900', textTransform: 'uppercase' },
-  detail: { color: '#fff0ce', fontSize: 13, fontWeight: '600', marginTop: 2 },
-  captionRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  captionText: { flex: 1 },
+  hero: { height: '100%', aspectRatio: 0.5, borderRadius: 6, overflow: 'hidden', borderWidth: 1.5, borderColor: CARD_COLORS.ink },
+  caption: { paddingHorizontal: 8, paddingVertical: 6, backgroundColor: 'rgba(9, 14, 12, 0.72)' },
+  name: { color: '#ffffff', fontSize: 16, fontWeight: '900', textTransform: 'uppercase' },
+  detail: { color: '#fff0ce', fontSize: 11, fontWeight: '600' },
   badge: {
+    // Astride the top edge of the caption, below the figures.
+    position: 'absolute',
+    top: -11,
+    right: 6,
+    maxWidth: '90%',
     backgroundColor: CARD_COLORS.rush.background,
     borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
   },
-  badgeText: { color: CARD_COLORS.ink, fontSize: 12, fontWeight: '900', textTransform: 'uppercase' },
+  badgeText: { color: CARD_COLORS.ink, fontSize: 10, fontWeight: '900', textTransform: 'uppercase' },
   upcoming: { borderStyle: 'dashed', borderColor: COLORS.border, opacity: 0.75 },
   upcomingName: { color: COLORS.muted },
   soon: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  soonText: { color: COLORS.muted, fontSize: 16, fontWeight: '800', textTransform: 'uppercase' },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, paddingBottom: 2 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: COLORS.border },
-  dotActive: { backgroundColor: COLORS.text },
+  soonText: { color: COLORS.muted, fontSize: 14, fontWeight: '800', textTransform: 'uppercase' },
 });
