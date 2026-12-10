@@ -4,7 +4,7 @@ Text for the Google Play and App Store listings, one section per language. Limit
 
 Language codes are the Play Console ones (Ukrainian is `uk`, not `uk-UA`).
 
-Images: `feature-graphic.png` (Play Store banner, 1024×500) and `screenshots/` (1920×1080, in display order: `1-universes.png` the universes carousel, `2-modern-four-zones.png` a Modern game on four zones (official art), `3-modern-abomination.png` a Modern game with a named Abomination, `4-western.png` a Western game, `5-fantasy.png` a Fantasy game, `6-invader.png` an Invader game, `7-marvel.png` a Marvel Zombies game in Zombie Mode, Team vs Team, `8-expansions.png` the expansions menu).
+Images: `feature-graphic.png` (Play Store banner, 1024×500) and `screenshots/` (1920×1080, in display order: `1-universes.png` the universe grid, `2-modern-four-zones.png` a Modern game on four zones (official art), `3-modern-abomination.png` a Modern game with a named Abomination, `4-western.png` a Western game, `5-fantasy.png` a Fantasy game, `6-invader.png` an Invader game, `7-marvel.png` a Marvel Zombies game in Zombie Mode, Team vs Team, `8-expansions.png` the expansions menu, `9-night-of-the-living-dead.png` a Night of the Living Dead game on three zones).
 
 ---
 
@@ -439,14 +439,14 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language. Release name: `1.6.0`.
+Play Console, 500 characters per language. Release name: `1.6.1`.
 
 <en-US>
 New: the Night of the Living Dead universe!
 • The 46 cards of Night of the Living Dead: A Zombicide Game: Walkers, Breakers, Fatties, Relatives and Barricade & Door Opening, drawn like the printed ones
 • Switch off the easier or the harder half of the deck, or the Barricade cards, in the options
 • The girl from the film on the universe card and in its menu
-• Classic now opens the carousel; Invader is called Sci-Fi
+• All the universes in sight at once on the opening screen; Invader is called Sci-Fi
 </en-US>
 
 <fr-FR>
@@ -454,7 +454,7 @@ Nouveau : l’univers Night of the Living Dead !
 • Les 46 cartes de Night of the Living Dead : un jeu Zombicide : Rôdeurs, Casseurs, Balèzes, Proches et Ouverture de Barricade & de Porte, dessinées comme les imprimées
 • Les options retirent la moitié facile ou difficile du paquet, ou les cartes Barricade
 • La gamine du film sur la carte de l’univers et dans son menu
-• Classique ouvre le carrousel ; Invader devient Science-Fiction
+• Tous les univers d’un coup d’œil sur l’écran d’accueil ; Invader devient Science-Fiction
 </fr-FR>
 
 <de-DE>
@@ -462,7 +462,7 @@ Neu: das Universum Night of the Living Dead!
 • Die 46 Karten von Night of the Living Dead: Ein Zombicide-Spiel: Schlurfer, Zertrümmerer, Fettbrocken, Verwandte und „Barrikaden & Türen öffnen“, wie die gedruckten
 • In den Optionen die leichtere oder schwerere Hälfte oder die Barrikaden-Karten abschalten
 • Das Mädchen aus dem Film auf der Universumskarte und im Menü
-• Klassisch steht vorne im Karussell; Invader heißt jetzt Sci-Fi
+• Alle Universen auf einen Blick auf dem Startbildschirm; Invader heißt jetzt Sci-Fi
 </de-DE>
 
 <es-ES>
@@ -470,7 +470,7 @@ Novedad: ¡el universo de La noche de los muertos vivientes!
 • Las 46 cartas de La noche de los muertos vivientes: un juego de Zombicide: Caminantes, Rompedores, Gordos, Parientes y Barricadas y puertas derribadas, como las impresas
 • En las opciones, quita la mitad fácil o difícil del mazo, o las cartas de Barricada
 • La niña de la película en la carta del universo y en su menú
-• Clásico abre el carrusel; Invader pasa a llamarse Ciencia ficción
+• Todos los universos de un vistazo en la pantalla de inicio; Invader pasa a llamarse Ciencia ficción
 </es-ES>
 
 <it-IT>
@@ -478,7 +478,7 @@ Novità: l’universo Night of the Living Dead!
 • Le 46 carte di Night of the Living Dead: un gioco di Zombicide: Walkers, Breakers, Fatties, Relatives e Apertura di barricata e porta, come quelle stampate
 • Nelle opzioni togli la metà facile o difficile del mazzo, o le carte Barricata
 • La bambina del film sulla carta dell’universo e nel suo menu
-• Classico apre il carosello; Invader si chiama Fantascienza
+• Tutti gli universi a colpo d’occhio nella schermata iniziale; Invader si chiama Fantascienza
 </it-IT>
 
 <pl-PL>
@@ -486,7 +486,7 @@ Nowość: świat Night of the Living Dead!
 • 46 kart z Night of the Living Dead: gra z serii Zombicide: Walkers, Breakers, Fatties, Relatives i Otwarcie barykady i drzwi, jak drukowane
 • W opcjach wyłączysz łatwiejszą lub trudniejszą połowę talii albo karty Barykady
 • Dziewczynka z filmu na karcie świata i w jego menu
-• Klasyczny otwiera karuzelę; Invader nazywa się teraz Sci-fi
+• Wszystkie światy naraz na ekranie startowym; Invader nazywa się teraz Sci-fi
 </pl-PL>
 
 <pt-BR>
@@ -494,7 +494,7 @@ Novidade: o universo Night of the Living Dead!
 • As 46 cartas de Night of the Living Dead: Um Jogo Zombicide: Lerdos, Destruidores, Balofos, Parentes e Abertura de Barricadas & Portas, como as impressas
 • Nas opções, desative a metade mais fácil ou mais difícil do baralho, ou as cartas de Barricada
 • A menina do filme na carta do universo e no seu menu
-• Clássico abre o carrossel; Invader agora se chama Ficção científica
+• Todos os universos de uma vez na tela inicial; Invader agora se chama Ficção científica
 </pt-BR>
 
 <ru-RU>
@@ -502,7 +502,7 @@ Novidade: o universo Night of the Living Dead!
 • 46 карт Night of the Living Dead: игра Zombicide: Walkers, Breakers, Fatties, Relatives и «Вскрытие баррикады и двери», как печатные
 • В настройках можно убрать лёгкую или сложную половину колоды или карты баррикад
 • Девочка из фильма на карте мира и в его меню
-• Классический мир теперь первый в карусели; Invader называется «Научная фантастика»
+• Все миры сразу на начальном экране; Invader называется «Научная фантастика»
 </ru-RU>
 
 <uk>
@@ -510,7 +510,7 @@ Novidade: o universo Night of the Living Dead!
 • 46 карт Night of the Living Dead: гра Zombicide: Walkers, Breakers, Fatties, Relatives і «Злам барикади та дверей», як друковані
 • У налаштуваннях можна прибрати легшу чи складнішу половину колоди або карти барикад
 • Дівчинка з фільму на картці світу та в його меню
-• Класичний світ тепер перший у каруселі; Invader називається «Наукова фантастика»
+• Усі світи одразу на початковому екрані; Invader називається «Наукова фантастика»
 </uk>
 
 <cs-CZ>
@@ -518,5 +518,5 @@ Novinka: svět Night of the Living Dead!
 • 46 karet z Night of the Living Dead: hra Zombicide: Walkers, Breakers, Fatties, Relatives a Otevření barikády a dveří, jako ty tištěné
 • V nastavení vypneš lehčí nebo těžší polovinu balíčku, nebo karty barikád
 • Holčička z filmu na kartě světa a v jeho menu
-• Klasika otevírá karusel; Invader se teď jmenuje Sci-fi
+• Všechny světy najednou na úvodní obrazovce; Invader se teď jmenuje Sci-fi
 </cs-CZ>
