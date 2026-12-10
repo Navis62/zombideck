@@ -36,8 +36,8 @@ const CURRENT_GROW = 0.01;
 const FIGURE = { left: 0.02, height: 0.86, barricadeHeight: 0.62, relativeDrop: 0.08, relativeLeft: -0.04 };
 /** The quotes as large as their space allows, never smaller than a readable size. */
 const QUOTE_FIT = { max: 12, min: 8, line: 1.18, lines: 3 };
-/** The Barricade quote starts right of the enlarge button, which sits in the bottom left corner; the enlarged card has none. */
-const BARRICADE_QUOTE = { left: 0.2, clear: 0.06, right: 0.04 };
+/** The Barricade quote starts right of the enlarge button (zoom-button.tsx: 30 px + 6 px inset, plus a margin, in screen px), which sits in the bottom left corner; the enlarged card has none. */
+const BARRICADE_QUOTE = { left: 0.06, right: 0.04, zoomClearance: 40 };
 /** On Relative cards the quote runs under the title, across the grey strip: the strip height the quote leaves the title. */
 const RELATIVE_QUOTE = { titleRoom: 0.11, top: 0.12, height: 0.085 };
 /** A line tall enough for the accent of a capital ("RÔDEURS"), which Android cuts off a tighter line. */
@@ -113,7 +113,7 @@ export function NoldFace({ card, danger, title, scale, reader, zoomButton }: { c
   const ink = barricade ? NOLD_COLORS.inkLight : NOLD_COLORS.ink;
   const figureBottom = barricade ? STRIP.barricadeBottom : relative ? -FIGURE.relativeDrop : 0;
   const figureHeight = barricade ? FIGURE.barricadeHeight : FIGURE.height;
-  const quoteLeft = zoomButton ? BARRICADE_QUOTE.left : BARRICADE_QUOTE.clear;
+  const quoteLeft = zoomButton ? Math.max(BARRICADE_QUOTE.left, BARRICADE_QUOTE.zoomClearance / (DESIGN_WIDTH * scale)) : BARRICADE_QUOTE.left;
 
   return (
     <View style={[styles.face, { borderRadius: 12 * scale }]} {...reader}>
