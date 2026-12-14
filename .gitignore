@@ -7,6 +7,9 @@ node_modules/
 .expo/
 dist/
 web-build/
+
+# Cloudflare Wrangler (web app deploys)
+.wrangler/
 expo-env.d.ts
 
 # Native
