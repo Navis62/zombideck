@@ -56,6 +56,10 @@ const MODERN_BACKDROP = require('../../assets/modern/backgrounds/generic-horde.j
 const CLASSIC_BACKDROP = require('../../assets/classic/cards/face-red.jpg');
 const NOLD_BACKDROP = require('../../assets/nold/cards/background-spawn.jpg');
 const AOTD_BACKDROP = require('../../assets/aotd/cards/background-spawn.jpg');
+/** The ship wall behind the Worker and Hunter renders, laid behind a Xeno cut-out on the universe tile and menu. */
+const INVADER_BACKDROP = require('../../assets/invader/backgrounds/xeno-backdrop.jpg');
+/** Enlargement of a square Xeno cut-out on that wall, to stand as tall as the Worker and Hunter renders beside it (its tentacle tips run off the sides). */
+const INVADER_TILE_ZOOM: Partial<Record<ArtSubject, number>> = { tank: 1.3 };
 
 // A subject missing here uses MODERN_ART (cartoon JPEG).
 const MODERN_OFFICIAL = {
@@ -103,7 +107,7 @@ const MODERN_OFFICIAL = {
   aotdShambler: { source: require('../../assets/aotd/zombies/shambler-official.png'), ratio: 0.641, cutout: true, backdrop: AOTD_BACKDROP },
   aotdAlpha: { source: require('../../assets/aotd/zombies/alpha-official.png'), ratio: 0.743, cutout: true, backdrop: AOTD_BACKDROP },
   valentine: { source: require('../../assets/aotd/abominations/valentine-official.png'), ratio: 1.437, cutout: true, whole: true, backdrop: AOTD_BACKDROP },
-  queen: { source: require('../../assets/aotd/abominations/queen-official.png'), ratio: 0.751, cutout: true, backdrop: AOTD_BACKDROP },
+  queen: { source: require('../../assets/aotd/abominations/queen-official.png'), ratio: 0.751, cutout: true, focus: 0.38, backdrop: AOTD_BACKDROP },
   walkerDenim: { source: require('../../assets/modern/zombies/walker-2e-3-official.png'), ratio: 0.666, cutout: true },
   berserkerFatty: { source: require('../../assets/modern/zombies/berserker-fatty-official.png'), ratio: 0.836, cutout: true },
   dog: { source: require('../../assets/modern/zombies/dog-official.png'), ratio: 1.433, cutout: true, whole: true },
@@ -608,7 +612,7 @@ export function ZombieFigure({
   anchor?: 'center' | 'upper' | 'full' | 'fill' | 'whole' | 'card';
   /** Faded stamp for a Danger Level row: a cut-out is tinted, a drawing keeps its colours. */
   silhouette?: boolean;
-  /** Lay a Fantasy cut-out on the Fantasy backdrop (carousel, menu). */
+  /** Lay a Fantasy cut-out on the Fantasy backdrop, an Invader one on the ship wall (carousel, menu). */
   backdrop?: boolean;
   /** No enlargement (carousel, menu). */
   plain?: boolean;
@@ -633,7 +637,17 @@ export function ZombieFigure({
       </>
     );
   }
-  if (isInvaderCutout(subject)) return <Image source={source} style={styles.fullFigure} resizeMode="contain" />;
+  if (isInvaderCutout(subject)) {
+    const figure = <Image source={source} style={styles.fullFigure} resizeMode="contain" />;
+    if (!backdrop) return figure;
+    const zoom = INVADER_TILE_ZOOM[subject] ?? 1;
+    return (
+      <>
+        <Image source={INVADER_BACKDROP} style={styles.fullFigure} resizeMode="cover" />
+        <Image source={source} style={[styles.fullFigure, { transform: [{ scale: zoom }] }]} resizeMode="contain" />
+      </>
+    );
+  }
   if (subject === 'translucent') return <Image source={source} style={styles.fullFigure} resizeMode="cover" />;
   if (anchor === 'card') {
     const scaled = width * CARD_DRAWING.oversize;

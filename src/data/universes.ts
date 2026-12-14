@@ -248,7 +248,7 @@ export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
     defaultExpansions: [ARMY_OF_THE_DEAD],
     deckParts: false,
     tagline: 'menu.taglineAotd',
-    heroes: ['aotdAlpha', 'valentine', 'aotdShambler'],
+    heroes: ['aotdAlpha', 'queen', 'aotdShambler'],
     bosses: null,
   },
 };
