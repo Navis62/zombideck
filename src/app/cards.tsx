@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, FlatList, Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppBackground } from '@/components/app-background';
 import { Button } from '@/components/button';
@@ -41,6 +41,7 @@ export default function CardsScreen() {
   }, [setRemovedCards]);
   const { sets, deckParts: hasDeckParts } = UNIVERSES[universe];
   const window = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const [zoomed, setZoomed] = useState<ZombieCard | null>(null);
   // The list's own width: the safe area may take some of the screen's.
   const [listWidth, setListWidth] = useState(0);
@@ -55,7 +56,9 @@ export default function CardsScreen() {
   const kept = useMemo(() => candidates.filter((card) => !removed.has(card.id)), [candidates, removed]);
   const share = useMemo(() => abominationShare(kept.map((card) => card.id)), [kept]);
 
-  const columns = Math.max(1, Math.floor(((listWidth || window.width) - 2 * PADDING + GAP) / (CARD_WIDTH + GAP)));
+  // The list is first measured before the safe area insets apply (a camera cut-out): never wider than the space they leave.
+  const width = Math.min(listWidth || Infinity, window.width - insets.left - insets.right);
+  const columns = Math.max(1, Math.floor((width - 2 * PADDING + GAP) / (CARD_WIDTH + GAP)));
   const rows = useMemo(
     () =>
       sets
