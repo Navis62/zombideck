@@ -20,7 +20,6 @@ Zombie Deck replaces the zombie spawn deck of Zombicide 2nd Edition on your phon
 
 • Every spawn card of the core box, with the zombie count for your Danger Level
 • Modern Abomination deck: named Abominations with their rules, drawn when a Zombie card spawns one, plus special cards (SPAM, Gozer, Batman-Who-Laughs)
-• Official art on the Modern cards, drawn like the printed ones
 • A “Draw an Abomination” button, in Modern, Western and Fantasy (when named bosses are picked)
 • Choose the Danger Level in one tap; show only the current level or all four
 • Cards of the deck: take single cards out of the next deck, set by set
@@ -44,7 +43,7 @@ The Night of the Living Dead universe: the 46 cards of Night of the Living Dead:
 
 The Army of the Dead universe: the 18 Zombie cards of Army of the Dead: A Zombicide Game, Shamblers, Alphas, Valentine and the Queen, and the Zeus Orders deck of the Zeus Spawn Zone, drawn like the printed ones.
 
-Available in 10 languages.
+Available in 10 languages. On iPhone or iPad, play the web version: zombiedeck.pages.dev
 
 You need your own copy of the game to play: the app only replaces the spawn deck.
 
@@ -64,8 +63,7 @@ Zombie Deck remplace la pioche zombie de Zombicide 2e édition sur votre télép
 
 • Toutes les cartes d'apparition de la boîte de base, avec le nombre de zombies de votre niveau de danger
 • Paquet d'Abominations en Moderne : Abominations nommées avec leur règle, piochées quand une carte Zombie en fait apparaître une, et cartes spéciales (SPAM, Gozer, Batman-qui-rit)
-• Art officiel sur les cartes Moderne
-• Bouton « Piocher une Abomination », en Moderne, en Western et en Médiéval-fantastique (avec des boss nommés)
+• Bouton « Piocher une Abomination », en Moderne, en Western et en Médiéval-fantastique
 • Niveau de danger en un geste ; affichez le niveau en cours ou les quatre
 • Cartes du paquet : retirez des cartes une à une du prochain paquet
 • La partie est sauvegardée automatiquement : reprenez où vous en étiez ; chaque univers garde la sienne
@@ -88,7 +86,7 @@ L’univers Night of the Living Dead : les 46 cartes de Night of the Living Dead
 
 L’univers Army of the Dead : les 18 cartes Zombie de Army of the Dead : un jeu Zombicide, Boiteux, Alphas, Valentine et la Reine, et le paquet des Ordres de Zeus de la zone d’invasion de Zeus, dessinées comme les imprimées.
 
-Disponible en 10 langues.
+Disponible en 10 langues. Sur iPhone ou iPad, jouez à la version web : zombiedeck.pages.dev
 
 Il faut posséder le jeu : l'appli remplace seulement la pioche zombie.
 
@@ -108,8 +106,7 @@ Zombie Deck ersetzt den Zombie-Stapel von Zombicide Zweite Edition auf deinem Ha
 
 • Alle Zombiekarten des Grundspiels, mit der Zombieanzahl für deine Gefahrenstufe
 • Monstrum-Stapel in Moderne: benannte Monstren mit ihren Regeln, gezogen, wenn eine Zombiekarte eines erscheinen lässt, dazu Spezialkarten (SPAM, Gozer, Batman-Who-Laughs)
-• Offizielle Bilder auf den Moderne-Karten
-• Button „Monstrum ziehen“, in Moderne, Western und Fantasy (bei benannten Bossen)
+• Button „Monstrum ziehen“, in Moderne, Western und Fantasy
 • Gefahrenstufe mit einem Tippen; nur die aktuelle Stufe oder alle vier anzeigen
 • Karten des Stapels: einzelne Karten aus dem nächsten Stapel nehmen, Set für Set
 • Die Partie wird automatisch gespeichert: App schließen und später weiterspielen; jedes Universum behält seine eigene Partie
@@ -132,7 +129,7 @@ Das Universum Night of the Living Dead: die 46 Karten von Night of the Living De
 
 Das Universum Army of the Dead: die 18 Zombiekarten von Army of the Dead: Ein Zombicide-Spiel, Shamblers, Alphas, Valentine und The Queen, und der Stapel der Zeus-Befehle für die Zeus-Spawnzone, wie die gedruckten.
 
-Verfügbar in 10 Sprachen.
+Verfügbar in 10 Sprachen. Auf iPhone oder iPad läuft die Web-Version: zombiedeck.pages.dev
 
 Du brauchst dein eigenes Exemplar des Spiels: Die App ersetzt nur den Zombie-Stapel.
 
@@ -152,8 +149,7 @@ Zombie Deck sustituye el mazo de zombis de Zombicide Segunda Edición en tu móv
 
 • Todas las cartas de aparición de la caja básica, con el número de zombis de tu nivel de peligro
 • Mazo de Abominaciones en Moderno: Abominaciones con nombre y su regla, que se roban cuando una carta de Zombi hace aparecer una, y cartas especiales (SPAM, Gozer, El Batman que Ríe)
-• Arte oficial en las cartas Moderno
-• Botón «Robar una Abominación», en Moderno, en Western y en Fantasía (con jefes con nombre)
+• Botón «Robar una Abominación», en Moderno, en Western y en Fantasía
 • Nivel de peligro en un toque; muestra solo el nivel actual o los cuatro
 • Cartas del mazo: quita cartas una a una del próximo mazo, expansión por expansión
 • La partida se guarda sola: continúa donde lo dejaste; cada universo conserva la suya
@@ -176,7 +172,7 @@ El universo de La noche de los muertos vivientes: las 46 cartas de La noche de l
 
 El universo Army of the Dead: las 18 cartas de Zombi de Army of the Dead: un juego de Zombicide, Renqueantes, Alfas, Valentine y la Reina, y el mazo de Órdenes de Zeus de la Zona de Aparición de Zeus, como las impresas.
 
-Disponible en 10 idiomas.
+Disponible en 10 idiomas. En iPhone o iPad, juega a la versión web: zombiedeck.pages.dev
 
 Necesitas tu propio ejemplar del juego: la app solo sustituye el mazo de zombis.
 
@@ -196,7 +192,6 @@ Zombie Deck sostituisce il mazzo Zombie di Zombicide 2a Edizione sul tuo telefon
 
 • Tutte le carte Zombie della scatola base, con il numero di zombie del tuo Livello di Pericolo
 • Mazzo Abomini in Moderno: Abomini con nome e la loro regola, pescati quando una carta Zombie ne genera uno, più carte speciali (SPAM, Gozer, Batman Che Ride)
-• Illustrazioni ufficiali sulle carte Moderno
 • Pulsante «Pesca un Abominio», in Moderno, in Western e in Fantasy (con boss con nome)
 • Scegli il Livello di Pericolo con un tocco; mostra solo il livello attuale o tutti e quattro
 • Carte del mazzo: togli singole carte dal prossimo mazzo, espansione per espansione
@@ -220,7 +215,7 @@ L’universo Night of the Living Dead: le 46 carte di Night of the Living Dead: 
 
 L’universo Army of the Dead: le 18 carte Zombie di Army of the Dead: un gioco di Zombicide, Shambler, Alpha, Valentine e la Regina, e il mazzo Ordini di Zeus della Zona di Generazione di Zeus, come quelle stampate.
 
-Disponibile in 10 lingue.
+Disponibile in 10 lingue. Su iPhone o iPad, gioca alla versione web: zombiedeck.pages.dev
 
 Ti serve una copia del gioco: l'app sostituisce solo il mazzo Zombie.
 
@@ -240,7 +235,6 @@ Zombie Deck zastępuje talię Zombie z Zombicide 2. edycja na twoim telefonie lu
 
 • Wszystkie karty Zombie z podstawowego pudełka, z liczbą zombie dla twojego poziomu zagrożenia
 • Talia Abominacji we Współczesności: nazwane Abominacje wraz z zasadami, dobierane, gdy karta Zombie je namnaża, oraz karty specjalne (SPAM, Gozer, Batman-Who-Laughs)
-• Oficjalne ilustracje na kartach Współczesności, jak drukowane
 • Przycisk „Dobierz Abominację” we Współczesności, w Westernie i w Fantasy (przy nazwanych bossach)
 • Wybierz poziom zagrożenia jednym dotknięciem; pokaż tylko bieżący poziom lub wszystkie cztery
 • Karty talii: wyjmuj pojedyncze karty z następnej talii, zestaw po zestawie
@@ -264,7 +258,7 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Świat Army of the Dead: 18 kart Zombie z Army of the Dead: gra z serii Zombicide, Szuracze, Alfy, Valentine i Królowa, oraz talia Rozkazów Zeusa dla Strefy Namnażania Zeusa, jak drukowane.
 
-Dostępna w 10 językach.
+Dostępna w 10 językach. Na iPhonie lub iPadzie zagraj w wersję przeglądarkową: zombiedeck.pages.dev
 
 Potrzebujesz własnego egzemplarza gry: aplikacja zastępuje tylko talię Zombie.
 
@@ -284,7 +278,6 @@ Zombie Deck substitui o baralho de zumbis de Zombicide 2ª Edição no seu celul
 
 • Todas as cartas de entrada da caixa básica, com o número de zumbis do seu Nível de Perigo
 • Baralho de Abominações no Moderno: Abominações nomeadas com suas regras, compradas quando uma carta de Zumbi gera uma, e cartas especiais (SPAM, Gozer, Batman-Who-Laughs)
-• Arte oficial nas cartas do Moderno
 • Botão “Comprar uma Abominação”, no Moderno, no Western e na Fantasia (com chefes nomeados)
 • Escolha o Nível de Perigo com um toque; mostre só o nível atual ou os quatro
 • Cartas do baralho: retire cartas uma a uma do próximo baralho, expansão por expansão
@@ -308,7 +301,7 @@ O universo Night of the Living Dead: as 46 cartas de Night of the Living Dead: U
 
 O universo Army of the Dead: as 18 cartas de Zumbi de Army of the Dead: Um Jogo Zombicide, Shamblers, Alphas, Valentine e The Queen, e o baralho de Ordens de Zeus da Zona de Geração de Zeus, como as impressas.
 
-Disponível em 10 idiomas.
+Disponível em 10 idiomas. No iPhone ou iPad, jogue a versão web: zombiedeck.pages.dev
 
 Você precisa ter o jogo: o app substitui apenas o baralho de zumbis.
 
@@ -328,7 +321,6 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 
 • Все карты зомби из базовой коробки с количеством зомби для вашего уровня опасности
 • Колода отродий в «Современности»: именные отродья с их правилами, берутся, когда карта зомби их порождает, и особые карты (SPAM, Gozer, Batman-Who-Laughs)
-• Официальные иллюстрации на картах «Современности», как печатные
 • Дэнни Трехо отслеживается: карта выделяет подходящий выбор; Треходок и Трехотродье остаются в «На поле»
 • Кнопка «Взять отродье» в «Современности», в Western и в фэнтези (при именных боссах)
 • Выбирайте уровень опасности одним касанием; показывайте только текущий уровень или все четыре
@@ -353,7 +345,7 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 
 Мир Army of the Dead: 18 карт зомби из Army of the Dead: игра Zombicide, Shamblers, Alphas, Valentine и The Queen, и колода приказов Зевса для зоны появления Зевса, как печатные.
 
-Доступно на 10 языках.
+Доступно на 10 языках. На iPhone или iPad играйте в веб-версию: zombiedeck.pages.dev
 
 Для игры нужен свой экземпляр игры: приложение заменяет только колоду зомби.
 
@@ -373,7 +365,6 @@ Zombie Deck замінює колоду зомбі з «Зомбіцид. Дру
 
 • Усі карти зомбі з базової коробки з кількістю зомбі для вашого рівня небезпеки
 • Колода потвор у «Сучасності»: іменні потвори з їхніми правилами, беруться, коли карта зомбі їх породжує, та особливі карти (SPAM, Gozer, Batman-Who-Laughs)
-• Офіційні ілюстрації на картах «Сучасності», як друковані
 • Кнопка «Взяти потвору» в «Сучасності», у Western і у фентезі (з іменними босами)
 • Обирайте рівень небезпеки одним дотиком; показуйте лише поточний рівень або всі чотири
 • Карти колоди: прибирайте окремі карти з наступної колоди, набір за набором
@@ -397,7 +388,7 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Світ Army of the Dead: 18 карт зомбі з Army of the Dead: гра Zombicide, Shamblers, Alphas, Valentine і The Queen, та колода наказів Зевса для зони появи Зевса, як друковані.
 
-Доступно 10 мовами.
+Доступно 10 мовами. На iPhone чи iPad грайте у вебверсію: zombiedeck.pages.dev
 
 Для гри потрібен власний примірник гри: застосунок замінює лише колоду появи зомбі.
 
@@ -417,7 +408,6 @@ Zombie Deck nahrazuje balíček karet zombií ze hry Zombicide 2. edice ve vaše
 
 • Všechny karty zombií ze základní krabice s počtem zombií pro vaši úroveň nebezpečí
 • Balíček zrůd v Moderním světě: pojmenované zrůdy s pravidly, tažené, když je karta zombie oživí, a zvláštní karty (SPAM, Gozer, Batman-Who-Laughs)
-• Oficiální ilustrace na kartách Moderního světa, jako tištěné
 • Tlačítko „Vytáhnout zrůdu“ v Moderním světě, ve Westernu i ve Fantasy (s pojmenovanými bossy)
 • Úroveň nebezpečí vyberete jedním klepnutím; zobrazte jen aktuální úroveň, nebo všechny čtyři
 • Karty balíčku: odeberte jednotlivé karty z příštího balíčku, sadu po sadě
@@ -441,7 +431,7 @@ Svět Night of the Living Dead: 46 karet z Night of the Living Dead: hra Zombici
 
 Svět Army of the Dead: 18 karet zombií z Army of the Dead: hra Zombicide, Shamblers, Alphas, Valentine a The Queen, a balíček Diových rozkazů pro zónu zjevení Dia, jako ty tištěné.
 
-Dostupné v 10 jazycích.
+Dostupné v 10 jazycích. Na iPhonu nebo iPadu hrajte webovou verzi: zombiedeck.pages.dev
 
 K hraní potřebujete vlastní kopii hry: aplikace nahrazuje pouze balíček zombií.
 
