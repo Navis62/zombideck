@@ -27,11 +27,11 @@ Zombie Deck replaces the zombie spawn deck of Zombicide 2nd Edition on your phon
 • Works offline, no ads, no account, no data collected
 
 Expansions and promos (switch them on in the Expansions & promos menu):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, the extra Abomination cards, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden and the Kickstarter exclusives.
+Fort Hendrix, PariZ (Guillotine), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, the extra Abomination cards, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden and the Kickstarter exclusives.
 
 The medieval-fantasy era. When the app opens, pick your universe: Zombicide 2nd Edition, or Black Plague, Green Horde and White Death, alone or mixed. Every spawn card of the core boxes, with Double Spawn, Enter the Horde, the Horde symbol and White Death's Zombie Siege; each universe has its own expansions. Fantasy expansions: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, the Warlords boxes and some twenty more, with named Abominations and Necromancers.
 
-The sci-fi universe. Invader: the Invader and Dark Side core boxes, alone or together, with Xeno Workers, Tanks and Hunters (Drillers in Dark Side), Spoiler and Driller Abominations, Mold Spawn and Pit Spawn cards and Extra Activations. Switch on the easier or the harder half of the cards in the options. Invader expansions: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 and the Comic Book Extras, with named Abominations.
+The sci-fi universe. Invader: the Invader and Dark Side core boxes, alone or together, with Xeno Workers, Tanks and Hunters (Drillers in Dark Side), Spoiler and Driller Abominations, Mold Spawn and Pit Spawn cards and Extra Activations. Switch on the easier or the harder half of the cards in its Variants. Invader expansions: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 and the Comic Book Extras, with named Abominations.
 
 The Western universe. Zombicide: Undead or Alive: the core box with Walkers, Runners, Brutes, Abomination and Extra Activation cards, the Long-Dead Walkers, and a deck of named Abominations with their rules, dealt one at a time. Western expansions: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, Promos and Iron Maiden.
 
@@ -41,7 +41,7 @@ The Classic universe. Zombicide 1st Edition: Season 1, Prison Outbreak and Rue M
 
 The Night of the Living Dead universe: the 46 cards of Night of the Living Dead: A Zombicide Game, Walkers, Breakers, Fatties, Relatives and Barricade & Door Opening, drawn like the printed ones.
 
-The Army of the Dead universe: the 18 Zombie cards of Army of the Dead: A Zombicide Game, Shamblers, Alphas, Valentine and the Queen, and the Zeus Orders deck of the Zeus Spawn Zone, drawn like the printed ones.
+The Army of the Dead universe: the 18 Zombie cards of Army of the Dead: A Zombicide Game, Shamblers, Alphas, Valentine and the Queen, and the Zeus Orders deck of the Zeus Spawn Zone.
 
 Available in 10 languages. On iPhone or iPad, play the web version: zombiedeck.pages.dev
 
@@ -70,7 +70,7 @@ Zombie Deck remplace la pioche zombie de Zombicide 2e édition sur votre télép
 • Fonctionne hors ligne, sans publicité, sans compte, sans collecte de données
 
 Extensions et promos :
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, les cartes Abomination supplémentaires, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden et les exclusivités Kickstarter.
+Fort Hendrix, PariZ (Guillotine), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, les cartes Abomination supplémentaires, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden et les exclusivités Kickstarter.
 
 L'univers médiéval-fantastique. Black Plague, Green Horde et White Death, seuls ou mélangés. Toutes les cartes d'invasion des boîtes de base, avec Double invasion, La Horde arrive, le symbole de la Horde et le Siège zombie de White Death ; chaque univers a ses propres extensions. Extensions Fantasy : Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, les boîtes Warlords et une vingtaine d’autres, avec des Abominations et des Nécromanciens nommés.
 
@@ -84,7 +84,7 @@ L’univers Classique. Zombicide 1re édition : Saison 1, Prison Outbreak et Rue
 
 L’univers Night of the Living Dead : les 46 cartes de Night of the Living Dead : un jeu Zombicide, Rôdeurs, Casseurs, Balèzes, Proches et Ouverture de Barricade & de Porte, dessinées comme les imprimées.
 
-L’univers Army of the Dead : les 18 cartes Zombie de Army of the Dead : un jeu Zombicide, Boiteux, Alphas, Valentine et la Reine, et le paquet des Ordres de Zeus de la zone d’invasion de Zeus, dessinées comme les imprimées.
+L’univers Army of the Dead : les 18 cartes Zombie de Army of the Dead : un jeu Zombicide, Boiteux, Alphas, Valentine et la Reine, et le paquet des Ordres de Zeus de la zone d’invasion de Zeus.
 
 Disponible en 10 langues. Sur iPhone ou iPad, jouez à la version web : zombiedeck.pages.dev
 
@@ -113,7 +113,7 @@ Zombie Deck ersetzt den Zombie-Stapel von Zombicide Zweite Edition auf deinem Ha
 • Funktioniert offline, ohne Werbung, ohne Konto, ohne Datensammlung
 
 Erweiterungen und Promos (im Menü Erweiterungen & Promos einschalten):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, die zusätzlichen Monstrum-Karten, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden und die Kickstarter-Exklusives.
+Fort Hendrix, PariZ (Guillotine), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, die zusätzlichen Monstrum-Karten, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden und die Kickstarter-Exklusives.
 
 Die Fantasy-Welt. Beim Start wählst du dein Universum: Zombicide Zweite Edition oder Black Plague, Green Horde und White Death, einzeln oder gemischt. Alle Spawnkarten der Grundboxen, mit Doppel-Spawn, „Die Horde kommt!“, dem Horden-Symbol und der Zombie-Belagerung von White Death; jedes Universum hat seine eigenen Erweiterungen. Fantasy-Erweiterungen: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, die Warlords-Boxen und rund zwanzig weitere, mit benannten Monstren und Nekromanten.
 
@@ -127,7 +127,7 @@ Das klassische Universum. Zombicide Erste Edition: Season 1, Prison Outbreak und
 
 Das Universum Night of the Living Dead: die 46 Karten von Night of the Living Dead: Ein Zombicide-Spiel, Schlurfer, Zertrümmerer, Fettbrocken, Verwandte und „Barrikaden & Türen öffnen“, wie die gedruckten.
 
-Das Universum Army of the Dead: die 18 Zombiekarten von Army of the Dead: Ein Zombicide-Spiel, Shamblers, Alphas, Valentine und The Queen, und der Stapel der Zeus-Befehle für die Zeus-Spawnzone, wie die gedruckten.
+Das Universum Army of the Dead: die 18 Zombiekarten von Army of the Dead: Ein Zombicide-Spiel, Shamblers, Alphas, Valentine und The Queen, und der Stapel der Zeus-Befehle für die Zeus-Spawnzone.
 
 Verfügbar in 10 Sprachen. Auf iPhone oder iPad läuft die Web-Version: zombiedeck.pages.dev
 
@@ -156,7 +156,7 @@ Zombie Deck sustituye el mazo de zombis de Zombicide Segunda Edición en tu móv
 • Funciona sin conexión, sin anuncios, sin cuenta y sin recoger datos
 
 Expansiones y promos (en el menú Expansiones y promos):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, las cartas de Abominación adicionales, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden y los exclusivos de Kickstarter.
+Fort Hendrix, PariZ (Guillotina), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, las cartas de Abominación adicionales, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden y los exclusivos de Kickstarter.
 
 El universo de fantasía medieval. Al abrir la app, elige tu universo: Zombicide Segunda Edición, o Black Plague, Green Horde y White Death, por separado o mezclados. Todas las cartas de aparición de las cajas básicas, con Aparición doble, ¡Llega la Horda!, el símbolo de la Horda y el Asedio zombi de White Death; cada universo tiene sus propias expansiones. Expansiones de fantasía: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, las cajas Warlords y una veintena más, con Abominaciones y Nigromantes con nombre.
 
@@ -170,7 +170,7 @@ El universo Clásico. Zombicide 1.ª edición: Temporada 1, Prison Outbreak y Ru
 
 El universo de La noche de los muertos vivientes: las 46 cartas de La noche de los muertos vivientes: un juego de Zombicide, Caminantes, Rompedores, Gordos, Parientes y Barricadas y puertas derribadas, como las impresas.
 
-El universo Army of the Dead: las 18 cartas de Zombi de Army of the Dead: un juego de Zombicide, Renqueantes, Alfas, Valentine y la Reina, y el mazo de Órdenes de Zeus de la Zona de Aparición de Zeus, como las impresas.
+El universo Army of the Dead: las 18 cartas de Zombi de Army of the Dead: un juego de Zombicide, Renqueantes, Alfas, Valentine y la Reina, y el mazo de Órdenes de Zeus de la Zona de Aparición de Zeus.
 
 Disponible en 10 idiomas. En iPhone o iPad, juega a la versión web: zombiedeck.pages.dev
 
@@ -199,11 +199,11 @@ Zombie Deck sostituisce il mazzo Zombie di Zombicide 2a Edizione sul tuo telefon
 • Funziona offline, senza pubblicità, senza account, senza raccolta di dati
 
 Espansioni e promo (da attivare nel menu Espansioni e promo):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, le carte Abominio aggiuntive, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden e le esclusive Kickstarter.
+Fort Hendrix, PariZ (Ghigliottina), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, le carte Abominio aggiuntive, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden e le esclusive Kickstarter.
 
 L'universo fantasy medievale. All'apertura, scegli il tuo universo: Zombicide 2a Edizione, oppure Black Plague, Green Horde e White Death, da soli o insieme. Tutte le carte Zombie delle scatole base, con Generazione doppia, Arriva l'Orda!, il simbolo dell'Orda e l'Assedio zombie di White Death; ogni universo ha le sue espansioni. Espansioni fantasy: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, le scatole Warlords e una ventina di altre, con Abomini e Negromanti con nome.
 
-L'universo fantascientifico. Invader: le scatole base Invader e Dark Side, da sole o insieme, con Operai, Tank e Cacciatori Xeno (Scavatori in Dark Side), Abomini Corruttori e Scavatori, carte Generazione nella Melma e nella Fossa e Attivazioni Extra. Attiva nelle opzioni la metà facile o la metà difficile delle carte. Espansioni Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 e i Comic Book Extras, con Abomini con nome.
+L'universo fantascientifico. Invader: le scatole base Invader e Dark Side, da sole o insieme, con Operai, Tank e Cacciatori Xeno (Scavatori in Dark Side), Abomini Corruttori e Scavatori, carte Generazione nella Melma e nella Fossa e Attivazioni Extra. Attiva nelle sue Varianti la metà facile o la metà difficile delle carte. Espansioni Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 e i Comic Book Extras, con Abomini con nome.
 
 L'universo Western. Zombicide: Undead or Alive: la scatola base con carte Deambulanti, Corridori, Bruti, Abominio e Attivazione Extra, i Long-Dead Walkers e un mazzo di Abomini con nome e la loro regola, pescati uno alla volta. Espansioni Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, le promo e Iron Maiden.
 
@@ -213,7 +213,7 @@ L’universo Classico. Zombicide 1ª edizione: Stagione 1, Prison Outbreak e Rue
 
 L’universo Night of the Living Dead: le 46 carte di Night of the Living Dead: un gioco di Zombicide, Walkers, Breakers, Fatties, Relatives e Apertura di barricata e porta, come quelle stampate.
 
-L’universo Army of the Dead: le 18 carte Zombie di Army of the Dead: un gioco di Zombicide, Shambler, Alpha, Valentine e la Regina, e il mazzo Ordini di Zeus della Zona di Generazione di Zeus, come quelle stampate.
+L’universo Army of the Dead: le 18 carte Zombie di Army of the Dead: un gioco di Zombicide, Shambler, Alpha, Valentine e la Regina, e il mazzo Ordini di Zeus della Zona di Generazione di Zeus.
 
 Disponibile in 10 lingue. Su iPhone o iPad, gioca alla versione web: zombiedeck.pages.dev
 
@@ -242,11 +242,11 @@ Zombie Deck zastępuje talię Zombie z Zombicide 2. edycja na twoim telefonie lu
 • Działa offline, bez reklam, bez konta, bez zbierania danych
 
 Dodatki i promo (do włączenia w menu Dodatki i promo):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie psy, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, dodatkowe karty Abominacji, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden i ekskluzywy Kickstarter.
+Fort Hendrix, PariZ (Gilotyna), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie psy, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, dodatkowe karty Abominacji, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden i ekskluzywy Kickstarter.
 
 Świat fantasy. Po uruchomieniu wybierz swój świat: Zombicide 2. edycja albo Czarna Plaga, Zielona Horda i White Death, osobno lub razem. Wszystkie karty namnażania z podstawowych pudełek, z Podwójnym namnażaniem, kartami „Nadchodzi Horda!”, symbolem Hordy i Oblężeniem zombie z White Death; każdy świat ma własne dodatki. Dodatki fantasy: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, pudełka Warlords i około dwudziestu innych, z nazwanymi Abominacjami i Nekromantami.
 
-Świat science fiction. Invader: podstawowe pudełka Invader i Dark Side, osobno lub razem, z Robotnikami, Mięśniakami i Łowcami Xeno (Driller w Dark Side), Gnijącymi Abominacjami i Abominacjami Driller, kartami Namnażania z Pleśni i z Pit oraz Dodatkowymi Aktywacjami. W opcjach włączysz łatwiejszą lub trudniejszą połowę kart. Dodatki Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 i Comic Book Extras, z nazwanymi Abominacjami.
+Świat science fiction. Invader: podstawowe pudełka Invader i Dark Side, osobno lub razem, z Robotnikami, Mięśniakami i Łowcami Xeno (Driller w Dark Side), Gnijącymi Abominacjami i Abominacjami Driller, kartami Namnażania z Pleśni i z Pit oraz Dodatkowymi Aktywacjami. W Wariantach włączysz łatwiejszą lub trudniejszą połowę kart. Dodatki Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 i Comic Book Extras, z nazwanymi Abominacjami.
 
 Świat Western. Zombicide: Undead or Alive: podstawowe pudełko z kartami Szwendaczy, Biegaczy, Osiłków, Abominacji i Dodatkowej Aktywacji, Long-Dead Walkers oraz talia nazwanych Abominacji z ich zasadami, dobieranych pojedynczo. Dodatki Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, Promo i Iron Maiden.
 
@@ -256,7 +256,7 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Świat Night of the Living Dead: 46 kart z Night of the Living Dead: gra z serii Zombicide, Walkers, Breakers, Fatties, Relatives i Otwarcie barykady i drzwi, jak drukowane.
 
-Świat Army of the Dead: 18 kart Zombie z Army of the Dead: gra z serii Zombicide, Szuracze, Alfy, Valentine i Królowa, oraz talia Rozkazów Zeusa dla Strefy Namnażania Zeusa, jak drukowane.
+Świat Army of the Dead: 18 kart Zombie z Army of the Dead: gra z serii Zombicide, Szuracze, Alfy, Valentine i Królowa, oraz talia Rozkazów Zeusa dla Strefy Namnażania Zeusa.
 
 Dostępna w 10 językach. Na iPhonie lub iPadzie zagraj w wersję przeglądarkową: zombiedeck.pages.dev
 
@@ -285,11 +285,11 @@ Zombie Deck substitui o baralho de zumbis de Zombicide 2ª Edição no seu celul
 • Funciona offline, sem anúncios, sem conta e sem coleta de dados
 
 Expansões e promos (ative no menu Expansões e promos):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, as cartas de Abominação extras, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden e os exclusivos do Kickstarter.
+Fort Hendrix, PariZ (Guilhotina), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, as cartas de Abominação extras, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden e os exclusivos do Kickstarter.
 
 O universo de fantasia medieval. Ao abrir o app, escolha seu universo: Zombicide 2ª Edição, ou Black Plague, Green Horde e White Death, separados ou misturados. Todas as cartas de entrada das caixas básicas, com Entrada dupla, A Horda chegou!, o símbolo da Horda e o Cerco zumbi de White Death; cada universo tem suas próprias expansões. Expansões de fantasia: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, as caixas Warlords e mais umas vinte, com Abominações e Necromantes nomeados.
 
-O universo de ficção científica. Invader: as caixas básicas Invader e Dark Side, separadas ou juntas, com Operários, Tanques e Corredores Xeno (Driller em Dark Side), Abominações Destruidoras e Driller, cartas de Entrada no Mofo e no Pit e Ativações Extras. Ative nas opções a metade fácil ou a difícil das cartas. Expansões de Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 e os Comic Book Extras, com Abominações nomeadas.
+O universo de ficção científica. Invader: as caixas básicas Invader e Dark Side, separadas ou juntas, com Operários, Tanques e Corredores Xeno (Driller em Dark Side), Abominações Destruidoras e Driller, cartas de Entrada no Mofo e no Pit e Ativações Extras. Ative nas Variantes a metade fácil ou a difícil das cartas. Expansões de Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 e os Comic Book Extras, com Abominações nomeadas.
 
 O universo Western. Zombicide: Undead or Alive: a caixa básica com cartas de Lerdos, Corredores, Brutos, Abominação e Ativação Extra, os Long-Dead Walkers e um baralho de Abominações nomeadas com suas regras, compradas uma de cada vez. Expansões Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, os promos e Iron Maiden.
 
@@ -299,7 +299,7 @@ O universo Clássico. Zombicide 1ª edição: Temporada 1, Prison Outbreak e Rue
 
 O universo Night of the Living Dead: as 46 cartas de Night of the Living Dead: Um Jogo Zombicide, Lerdos, Destruidores, Balofos, Parentes e Abertura de Barricadas & Portas, como as impressas.
 
-O universo Army of the Dead: as 18 cartas de Zumbi de Army of the Dead: Um Jogo Zombicide, Shamblers, Alphas, Valentine e The Queen, e o baralho de Ordens de Zeus da Zona de Geração de Zeus, como as impressas.
+O universo Army of the Dead: as 18 cartas de Zumbi de Army of the Dead: Um Jogo Zombicide, Shamblers, Alphas, Valentine e The Queen, e o baralho de Ordens de Zeus da Zona de Geração de Zeus.
 
 Disponível em 10 idiomas. No iPhone ou iPad, jogue a versão web: zombiedeck.pages.dev
 
@@ -329,11 +329,11 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 • Работает офлайн, без рекламы, без аккаунта и без сбора данных
 
 Дополнения и промо (включаются в меню «Дополнения и промо»):
-Форт Хендрикс, Токсичный центр, Prison Outbreak, Rue Morgue, Злобные соседи, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, дополнительные карты отродий, Дэнни Трехо, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden и эксклюзивы Kickstarter.
+Форт Хендрикс, PariZ (гильотина), Токсичный центр, Prison Outbreak, Rue Morgue, Злобные соседи, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, дополнительные карты отродий, Дэнни Трехо, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden и эксклюзивы Kickstarter.
 
 Мир фэнтези. При запуске выберите свой мир: «Зомбицид. Вторая редакция» или «Чёрная чума», «Зелёная орда» и White Death, по отдельности или вместе. Все карты появления из базовых коробок, с двойным появлением, картами «Орда идёт!», символом орды и осадой зомби из White Death; у каждого мира свои дополнения. Дополнения фэнтези: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, коробки Warlords и ещё около двадцати, с именными отродьями и некромантами.
 
-Научно-фантастический мир. Invader: базовые коробки Invader и Dark Side, по отдельности или вместе, с Xeno Workers, Tanks и Hunters (Drillers в Dark Side), Отродья Spoiler и Driller, картами появления Mold и Pit и дополнительными ходами. В настройках включается лёгкая или сложная половина карт. Дополнения Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 и Comic Book Extras, с именными отродьями.
+Научно-фантастический мир. Invader: базовые коробки Invader и Dark Side, по отдельности или вместе, с Xeno Workers, Tanks и Hunters (Drillers в Dark Side), Отродья Spoiler и Driller, картами появления Mold и Pit и дополнительными ходами. В «Вариантах» включается лёгкая или сложная половина карт. Дополнения Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 и Comic Book Extras, с именными отродьями.
 
 Мир Western. Zombicide: Undead or Alive: базовая коробка с картами ходоков, бегунов, громил, отродий и дополнительного хода, Long-Dead Walkers и колода именных отродий с их правилами, берутся по одному. Дополнения Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, промо и Iron Maiden.
 
@@ -343,7 +343,7 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 
 Мир Night of the Living Dead: 46 карт Night of the Living Dead: игра Zombicide, Walkers, Breakers, Fatties, Relatives и «Вскрытие баррикады и двери», как печатные.
 
-Мир Army of the Dead: 18 карт зомби из Army of the Dead: игра Zombicide, Shamblers, Alphas, Valentine и The Queen, и колода приказов Зевса для зоны появления Зевса, как печатные.
+Мир Army of the Dead: 18 карт зомби из Army of the Dead: игра Zombicide, Shamblers, Alphas, Valentine и The Queen, и колода приказов Зевса для зоны появления Зевса.
 
 Доступно на 10 языках. На iPhone или iPad играйте в веб-версию: zombiedeck.pages.dev
 
@@ -372,11 +372,11 @@ Zombie Deck замінює колоду зомбі з «Зомбіцид. Дру
 • Працює офлайн, без реклами, без облікового запису й без збору даних
 
 Доповнення та промо (вмикаються в меню «Доповнення та промо»):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, додаткові карти потвор, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden і ексклюзиви Kickstarter.
+Fort Hendrix, PariZ (гільйотина), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, додаткові карти потвор, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden і ексклюзиви Kickstarter.
 
 Світ фентезі. Під час запуску оберіть свій світ: «Зомбіцид. Друга редакція» або «Чорна чума», «Зелена орда», «Біла смерть» і «Нескорена Імперія», окремо чи разом. Усі карти появи з базових коробок, із подвійною появою, картами «Орда надходить!», символом орди та облогою зомбі з «Білої смерті»; кожен світ має свої доповнення. Доповнення фентезі: Вульфсбург, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, коробки Warlords і ще близько двадцяти, з іменними потворами й некромантами.
 
-Науково-фантастичний світ. Invader: базові коробки Invader і Dark Side, окремо чи разом, з Xeno Workers, Tanks і Hunters (Drillers у Dark Side), Потвори Spoiler і Driller, картами появи Mold і Pit та додатковими активаціями. У налаштуваннях вмикається легка або складна половина карт. Доповнення Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 і Comic Book Extras, з іменними потворами.
+Науково-фантастичний світ. Invader: базові коробки Invader і Dark Side, окремо чи разом, з Xeno Workers, Tanks і Hunters (Drillers у Dark Side), Потвори Spoiler і Driller, картами появи Mold і Pit та додатковими активаціями. У «Варіантах» вмикається легка або складна половина карт. Доповнення Invader: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 і Comic Book Extras, з іменними потворами.
 
 Світ Western. Zombicide: Undead or Alive: базова коробка з картами блукачів, бігунів, виродків, потвор і додаткової активації, Long-Dead Walkers та колода іменних потвор з їхніми правилами, беруться по одній. Доповнення Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, промо та Iron Maiden.
 
@@ -386,7 +386,7 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 
 Світ Night of the Living Dead: 46 карт Night of the Living Dead: гра Zombicide, Walkers, Breakers, Fatties, Relatives і «Злам барикади та дверей», як друковані.
 
-Світ Army of the Dead: 18 карт зомбі з Army of the Dead: гра Zombicide, Shamblers, Alphas, Valentine і The Queen, та колода наказів Зевса для зони появи Зевса, як друковані.
+Світ Army of the Dead: 18 карт зомбі з Army of the Dead: гра Zombicide, Shamblers, Alphas, Valentine і The Queen, та колода наказів Зевса для зони появи Зевса.
 
 Доступно 10 мовами. На iPhone чи iPad грайте у вебверсію: zombiedeck.pages.dev
 
@@ -415,11 +415,11 @@ Zombie Deck nahrazuje balíček karet zombií ze hry Zombicide 2. edice ve vaše
 • Funguje offline, bez reklam, bez účtu a bez sběru dat
 
 Rozšíření a promo (zapínají se v nabídce Rozšíření a promo):
-Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, další karty zrůd, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden a exkluzivity Kickstarter.
+Fort Hendrix, PariZ (gilotina), Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zombie Dogz, Murder of Crowz, VIP: Very Infected People, Lost Zombivors, další karty zrůd, Danny Trejo, Monty Python's Flying Circus, The Boys, Supernatural, Ghostbusters, Urban Legends, Dark Nights: Metal, Iron Maiden a exkluzivity Kickstarter.
 
 Středověký fantasy svět. Po spuštění aplikace si vyberete svůj svět: Zombicide 2. edice, nebo Černý mor, Zelená horda, Bílá smrt a Věčné císařství, samostatně či smíchané. Všechny karty oživení ze základních krabic, s dvojitým oživením, kartami Příchod hordy, symbolem hordy a Obléháním zombií z Bílé smrti; každý svět má vlastní rozšíření. Fantasy rozšíření: Wulfsburg, Friends and Foes, No Rest for the Wicked, Massive Darkness 2 Crossover, Iron Maiden, Timecrash, Divine Beasts, krabice Warlords a zhruba dvacet dalších, s pojmenovanými zrůdami a nekromanty.
 
-Sci-fi svět. Invader: základní krabice Invader a Dark Side, samostatně či spolu, s Xeno Workers, Tanks a Hunters (Drillers v Dark Side), Zrůdy Spoiler a Driller, kartami oživení Mold a Pit a Extra aktivacemi. V nastavení zapnete lehčí nebo těžší polovinu karet. Rozšíření Invaderu: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 a Comic Book Extras, s pojmenovanými zrůdami.
+Sci-fi svět. Invader: základní krabice Invader a Dark Side, samostatně či spolu, s Xeno Workers, Tanks a Hunters (Drillers v Dark Side), Zrůdy Spoiler a Driller, kartami oživení Mold a Pit a Extra aktivacemi. Ve Variantách zapnete lehčí nebo těžší polovinu karet. Rozšíření Invaderu: Black Ops, Dark Side Extras, Civilian Extras, Soldier Extras, Promo Xenos, Project: ELITE Crossover, Iron Maiden Packs 1–2 a Comic Book Extras, s pojmenovanými zrůdami.
 
 Western svět. Zombicide: Undead or Alive: základní krabice s kartami chodců, běžců, ranařů, zrůd a Extra aktivace, Long-Dead Walkers a balíček pojmenovaných zrůd s pravidly, tažených jednotlivě. Rozšíření Western: Long-Dead Walkers, Running Wild, Gears & Guns, Abominape vs Crocosaur, Deadstock Abominations, Dead West Abominations, promo a Iron Maiden.
 
@@ -429,7 +429,7 @@ Svět Klasika. Zombicide 1. edice: 1. série, Prison Outbreak a Rue Morgue s roz
 
 Svět Night of the Living Dead: 46 karet z Night of the Living Dead: hra Zombicide, Walkers, Breakers, Fatties, Relatives a Otevření barikády a dveří, jako ty tištěné.
 
-Svět Army of the Dead: 18 karet zombií z Army of the Dead: hra Zombicide, Shamblers, Alphas, Valentine a The Queen, a balíček Diových rozkazů pro zónu zjevení Dia, jako ty tištěné.
+Svět Army of the Dead: 18 karet zombií z Army of the Dead: hra Zombicide, Shamblers, Alphas, Valentine a The Queen, a balíček Diových rozkazů pro zónu zjevení Dia.
 
 Dostupné v 10 jazycích. Na iPhonu nebo iPadu hrajte webovou verzi: zombiedeck.pages.dev
 
@@ -441,74 +441,84 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language. Release name: `1.7.2` (the next store build; an OTA shows no release notes).
+Play Console, 500 characters per language. Release name: `1.8.0` (the next store build; an OTA shows no release notes).
 
 <en-US>
-New: Zombie Deck also plays in a browser! Friends on iPhone or iPad can add it to their home screen: zombiedeck.pages.dev
-• Sci-Fi: the Xenos show their own colours on the cards, and the Tank stands on the ship wall on the universe tile
-• Army of the Dead: the Queen takes the centre of the universe tile
-• Cards of the deck: no more column running off the screen as it opens
+New: the PariZ Guillotine!
+• Modern: switch on the Guillotine token in the new Variants. While Marie Antoinette is on the board, the Guillotine draws its own card after the Spawn Zones, with its activation reminder
+• Options and About now sit on the universe grid; each universe’s own rules are in its Variants
+• A bigger “Change universe” button
+• Web app: a back arrow on every screen
 </en-US>
 
 <fr-FR>
-Nouveau : Zombie Deck se joue aussi dans un navigateur ! Vos amis sur iPhone ou iPad peuvent l’ajouter à leur écran d’accueil : zombiedeck.pages.dev
-• Science-fiction : les Xénos gardent leurs vraies couleurs sur les cartes, et le Tank se tient devant le mur du vaisseau sur la tuile de l’univers
-• Army of the Dead : la Reine prend le centre de la tuile de l’univers
-• Cartes du paquet : plus de colonne qui déborde de l’écran à l’ouverture
+Nouveau : la Guillotine de PariZ !
+• Moderne : activez le jeton Guillotine dans les nouvelles Variantes. Tant que Marie-Antoinette est en jeu, la Guillotine pioche sa propre carte après les zones d’invasion, avec son rappel d’activation
+• Options et À propos sont maintenant sur la grille des univers ; les règles propres à chaque univers sont dans ses Variantes
+• Un bouton « Changer d’univers » plus visible
+• Web app : une flèche retour sur chaque écran
 </fr-FR>
 
 <de-DE>
-Neu: Zombie Deck läuft auch im Browser! Freunde mit iPhone oder iPad können es zum Home-Bildschirm hinzufügen: zombiedeck.pages.dev
-• Sci-Fi: Die Xenos zeigen auf den Karten ihre eigenen Farben, und der Tank steht auf der Universumskachel vor der Schiffswand
-• Army of the Dead: The Queen steht in der Mitte der Universumskachel
-• Karten des Stapels: Beim Öffnen ragt keine Spalte mehr über den Bildschirm hinaus
+Neu: die Guillotine aus PariZ!
+• Moderne: Schaltet den Guillotine-Marker in den neuen Varianten ein. Solange Marie Antoinette im Spiel ist, zieht die Guillotine nach den Spawnzonen eine eigene Karte, mit Hinweis zur Aktivierung
+• Optionen und Über die App sind jetzt auf der Universumsauswahl; die eigenen Regeln jedes Universums stehen in seinen Varianten
+• Ein größerer Button „Universum wechseln“
+• Web-App: ein Zurück-Pfeil auf jedem Bildschirm
 </de-DE>
 
 <es-ES>
-Novedad: ¡Zombie Deck también funciona en el navegador! Tus amigos con iPhone o iPad pueden añadirlo a su pantalla de inicio: zombiedeck.pages.dev
-• Ciencia ficción: los Xenos muestran sus propios colores en las cartas, y el Tanque está ante el muro de la nave en la ficha del universo
-• Army of the Dead: la Reina ocupa el centro de la ficha del universo
-• Cartas del mazo: ya no se sale ninguna columna de la pantalla al abrirla
+Novedad: ¡la Guillotina de PariZ!
+• Moderno: activa la ficha de Guillotina en las nuevas Variantes. Mientras María Antonieta está en juego, la Guillotina roba su propia carta después de las zonas de aparición, con su recordatorio de activación
+• Opciones y Acerca de están ahora en la cuadrícula de universos; las reglas propias de cada universo están en sus Variantes
+• Un botón «Cambiar de universo» más grande
+• App web: una flecha para volver en cada pantalla
 </es-ES>
 
 <it-IT>
-Novità: Zombie Deck funziona anche nel browser! Gli amici con iPhone o iPad possono aggiungerlo alla schermata Home: zombiedeck.pages.dev
-• Fantascienza: gli Xeno mostrano i loro colori sulle carte, e il Tank sta davanti alla parete della nave nel riquadro dell’universo
-• Army of the Dead: la Regina prende il centro del riquadro dell’universo
-• Carte del mazzo: nessuna colonna esce più dallo schermo all’apertura
+Novità: la Ghigliottina di PariZ!
+• Moderno: attiva il segnalino Ghigliottina nelle nuove Varianti. Finché Maria Antonietta è in gioco, la Ghigliottina pesca una sua carta dopo le zone di generazione, con il promemoria di attivazione
+• Opzioni e Informazioni sono ora nella griglia degli universi; le regole di ogni universo sono nelle sue Varianti
+• Un pulsante «Cambia universo» più grande
+• App web: una freccia indietro in ogni schermata
 </it-IT>
 
 <pl-PL>
-Nowość: Zombie Deck działa też w przeglądarce! Znajomi z iPhone’em lub iPadem mogą dodać go do ekranu początkowego: zombiedeck.pages.dev
-• Sci-fi: Ksenomorfy mają na kartach własne kolory, a Czołg stoi przed ścianą statku na kafelku świata
-• Army of the Dead: Królowa stoi na środku kafelka świata
-• Karty talii: przy otwieraniu żadna kolumna nie wychodzi już poza ekran
+Nowość: Gilotyna z PariZ!
+• Współczesność: włącz żeton Gilotyny w nowych Wariantach. Dopóki Maria Antonina jest w grze, Gilotyna dobiera własną kartę po strefach namnażania, z przypomnieniem o aktywacji
+• Opcje i O aplikacji są teraz na siatce światów; zasady każdego świata są w jego Wariantach
+• Większy przycisk „Zmień uniwersum”
+• Aplikacja webowa: strzałka powrotu na każdym ekranie
 </pl-PL>
 
 <pt-BR>
-Novidade: o Zombie Deck também roda no navegador! Amigos com iPhone ou iPad podem adicioná-lo à tela de início: zombiedeck.pages.dev
-• Ficção científica: os Xenos mostram as próprias cores nas cartas, e o Tanque fica diante da parede da nave no quadro do universo
-• Army of the Dead: The Queen fica no centro do quadro do universo
-• Cartas do baralho: nenhuma coluna sai mais da tela ao abrir
+Novidade: a Guilhotina de PariZ!
+• Moderno: ative o marcador de Guilhotina nas novas Variantes. Enquanto Maria Antonieta está em jogo, a Guilhotina compra a própria carta depois das zonas de entrada, com o lembrete de ativação
+• Opções e Sobre agora ficam na grade de universos; as regras de cada universo estão nas Variantes dele
+• Um botão “Trocar de universo” maior
+• App web: uma seta de voltar em cada tela
 </pt-BR>
 
 <ru-RU>
-Новое: Zombie Deck работает и в браузере! Друзья с iPhone или iPad могут добавить его на экран «Домой»: zombiedeck.pages.dev
-• Научная фантастика: ксеноморфы на картах в своих настоящих цветах, а Танк стоит у стены корабля на плитке мира
-• Army of the Dead: The Queen в центре плитки мира
-• Карты колоды: при открытии ни один столбец больше не выходит за экран
+Новое: гильотина из PariZ!
+• «Современность»: включите жетон гильотины в новых «Вариантах». Пока Мария-Антуанетта в игре, гильотина берёт свою карту после зон появления, с напоминанием об активации
+• Настройки и «О приложении» теперь на сетке вселенных; правила каждой вселенной — в её «Вариантах»
+• Кнопка «Сменить вселенную» стала больше
+• Веб-приложение: стрелка «назад» на каждом экране
 </ru-RU>
 
 <uk>
-Нове: Zombie Deck працює і в браузері! Друзі з iPhone або iPad можуть додати його на початковий екран: zombiedeck.pages.dev
-• Наукова фантастика: ксеноморфи на картах у своїх справжніх кольорах, а Танк стоїть біля стіни корабля на плитці світу
-• Army of the Dead: The Queen у центрі плитки світу
-• Карти колоди: під час відкриття жоден стовпець більше не виходить за екран
+Нове: гільйотина з PariZ!
+• «Сучасність»: увімкніть жетон гільйотини в нових «Варіантах». Доки Марія-Антуанетта в грі, гільйотина бере власну карту після зон появи, з нагадуванням про активацію
+• Параметри та «Про застосунок» тепер на сітці світів; правила кожного світу — в його «Варіантах»
+• Більша кнопка «Змінити світ»
+• Вебзастосунок: стрілка «назад» на кожному екрані
 </uk>
 
 <cs-CZ>
-Novinka: Zombie Deck běží i v prohlížeči! Přátelé s iPhonem nebo iPadem si ho můžou přidat na plochu: zombiedeck.pages.dev
-• Sci-fi: Xenové mají na kartách své skutečné barvy a Tank stojí na dlaždici světa před stěnou lodi
-• Army of the Dead: The Queen je uprostřed dlaždice světa
-• Karty balíčku: při otevření už žádný sloupec nepřesahuje obrazovku
+Novinka: gilotina z PariZ!
+• Moderní svět: zapněte žeton gilotiny v nových Variantách. Dokud je Marie Antoinetta ve hře, gilotina si po zónách pro oživení táhne vlastní kartu, s připomínkou aktivace
+• Nastavení a O aplikaci jsou teď na mřížce světů; pravidla každého světa najdete v jeho Variantách
+• Větší tlačítko „Změnit svět“
+• Webová aplikace: šipka zpět na každé obrazovce
 </cs-CZ>

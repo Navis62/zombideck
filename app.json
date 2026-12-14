@@ -3,7 +3,7 @@
     "name": "Zombie Deck",
     "slug": "zombie-deck",
     "scheme": "zombiedeck",
-    "version": "1.7.2",
+    "version": "1.8.0",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
