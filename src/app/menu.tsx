@@ -8,9 +8,9 @@ import { Hazard } from '@/components/hazard';
 import { UNIVERSE_PORTRAITS } from '@/components/universe-portrait';
 import { ZombieFigure } from '@/components/zombie-art';
 import { AOTD_RULES } from '@/data/aotd';
-import { abominationShare, switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
+import { abominationShare, hasVariants, switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
 import { startAotd } from '@/game/aotd';
-import { activeSetIds, ALL_PARTS, newGame, selectCards, withoutCards } from '@/game/engine';
+import { activeSetIds, ALL_PARTS, newGame, numberedZones, selectCards, withoutCards } from '@/game/engine';
 import { askForReviewIfDue } from '@/game/review';
 import { useApp } from '@/game/store';
 import { CARD_COLORS, COLORS, PRESSED } from '@/theme';
@@ -25,11 +25,17 @@ const ART_RATIO = 0.5;
 const REVIEW_DELAY_MS = 1000;
 
 export default function MenuScreen() {
-  const { game, setGame, universe, expansions, threat, deckParts, classicMix, removedCards, t } = useApp();
+  const { game, setGame, universe, expansions, threat, deckParts, classicMix, guillotine, removedCards, t } = useApp();
   const { sets, deckParts: hasDeckParts, tagline, heroes } = UNIVERSES[universe];
   const portrait = UNIVERSE_PORTRAITS[universe];
   const resumable = game;
   const parts = hasDeckParts ? deckParts : ALL_PARTS;
+  // What the Variants button says is in play: part of the deck left out, a Classic mix, the PariZ Guillotine.
+  const variants = [
+    ...(hasDeckParts && !(deckParts.easy && deckParts.hard && deckParts.extra) ? [t('variants.trimmed')] : []),
+    ...(universe === 'classic' && classicMix !== 'full' ? [t(`classic.mix.${classicMix}`)] : []),
+    ...(universe === 'modern' && guillotine ? [t('guillotine.zone')] : []),
+  ];
   const [confirming, setConfirming] = useState(false);
   const [horde, setHorde] = useState({ width: 0, height: 0 });
   const zombieWidth = Math.max(0, Math.min((horde.width - HORDE_GAP * 2) / 3, horde.height * ART_RATIO));
@@ -64,7 +70,7 @@ export default function MenuScreen() {
       setConfirming(true);
       return;
     }
-    const fresh = newGame(sets, setIds, parts, Math.random, game?.zones, universe, tailor);
+    const fresh = newGame(sets, setIds, parts, Math.random, game ? numberedZones(game) : undefined, universe, tailor);
     // Army of the Dead: a new mission has its Zeus Spawn Zone, and so its Zeus Orders deck.
     setGame(() => (universe === 'aotd' ? startAotd(fresh, AOTD_RULES) : fresh));
     setConfirming(false);
@@ -161,30 +167,28 @@ export default function MenuScreen() {
                 </Pressable>
               </View>
             )}
-            <Pressable
-              style={({ pressed }) => [styles.secondary, pressed && PRESSED]}
-              onPress={() => (confirming ? setConfirming(false) : router.push('/options'))}
-              accessibilityRole="button"
-            >
-              <Text style={styles.secondaryText}>{t(confirming ? 'menu.cancel' : 'options.title')}</Text>
-            </Pressable>
+            {confirming ? (
+              <Pressable style={({ pressed }) => [styles.secondary, pressed && PRESSED]} onPress={() => setConfirming(false)} accessibilityRole="button">
+                <Text style={styles.secondaryText}>{t('menu.cancel')}</Text>
+              </Pressable>
+            ) : (
+              hasVariants(universe) && (
+                <Pressable style={({ pressed }) => [styles.secondary, pressed && PRESSED]} onPress={() => router.push('/variants')} accessibilityRole="button">
+                  <Text style={styles.secondaryText}>{t('variants.title')}</Text>
+                  <Text style={[styles.secondaryDetail, variants.length > 0 && styles.customised]}>
+                    {variants.length > 0 ? variants.join(' · ') : t('variants.none')}
+                  </Text>
+                </Pressable>
+              )
+            )}
           </ScrollView>
-          <View style={styles.links}>
-            <Pressable
-              style={({ pressed }) => [styles.link, pressed && PRESSED]}
-              onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-              accessibilityRole="button"
-            >
-              <Text style={styles.linkText}>‹ {t('menu.changeUniverse')}</Text>
-            </Pressable>
-            <Pressable
-              style={({ pressed }) => [styles.link, pressed && PRESSED]}
-              onPress={() => router.push('/about')}
-              accessibilityRole="button"
-            >
-              <Text style={styles.linkText}>{t('about.title')}</Text>
-            </Pressable>
-          </View>
+          <Pressable
+            style={({ pressed }) => [styles.back, pressed && PRESSED]}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+            accessibilityRole="button"
+          >
+            <Text style={styles.backText}>‹ {t('menu.changeUniverse')}</Text>
+          </Pressable>
         </View>
       </SafeAreaView>
       <Hazard universe={universe} stripes={48} />
@@ -225,8 +229,8 @@ const styles = StyleSheet.create({
   half: { flex: 1, paddingHorizontal: 8, justifyContent: 'center' },
   halfText: { fontSize: 14 },
   customised: { color: COLORS.warning, fontWeight: '700' },
-  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
-  link: { paddingVertical: 6, paddingHorizontal: 10 },
-  linkText: { color: '#fff0ce', fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
+  // Below the buttons that scroll, always in sight: an outlined button, set apart from the menu's own.
+  back: { marginTop: BUTTON_GAP, borderColor: COLORS.text, borderWidth: 2, borderRadius: 8, paddingVertical: BUTTON_PADDING, alignItems: 'center', backgroundColor: COLORS.background },
+  backText: { color: COLORS.text, fontSize: 16, fontWeight: '800', textTransform: 'uppercase' },
   confirm: { backgroundColor: CARD_COLORS.extra.background, borderColor: CARD_COLORS.extra.background },
 });

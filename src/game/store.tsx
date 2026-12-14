@@ -26,6 +26,8 @@ const EXPANSIONS_KEY = 'zombideck.expansions';
 const CARD_DISPLAY_KEY = 'zombideck.cardDisplay';
 const DECK_PARTS_KEY = 'zombideck.deckParts';
 const HAPTICS_KEY = 'zombideck.haptics';
+/** PariZ variant of Modern games: the in-game Guillotine switch is offered. */
+const GUILLOTINE_KEY = 'zombideck.guillotine';
 const ABOMINATION_SHARE_KEY = 'zombideck.abominationShare';
 const ZONE_DISPLAY_KEY = 'zombideck.zoneDisplay';
 const UNIVERSE_KEY = 'zombideck.universe';
@@ -96,6 +98,9 @@ type AppContextValue = {
   setDeckParts: (deckParts: DeckParts) => void;
   haptics: boolean;
   setHaptics: (haptics: boolean) => void;
+  /** PariZ: Modern games offer the Guillotine Spawn token. */
+  guillotine: boolean;
+  setGuillotine: (guillotine: boolean) => void;
   /** Show on the deck how many of the cards left call an Abomination at the current Danger Level. */
   abominationShare: boolean;
   setAbominationShare: (abominationShare: boolean) => void;
@@ -156,12 +161,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [cardDisplay, setCardDisplay] = useState<CardDisplay>('current');
   const [deckParts, setDeckParts] = useState<DeckParts>(ALL_PARTS);
   const [haptics, setHaptics] = useState(true);
+  const [guillotine, setGuillotine] = useState(false);
   const [abominationShare, setAbominationShare] = useState(true);
   const [zoneDisplay, setZoneDisplay] = useState<ZoneDisplay>('row');
   const [classicMix, setClassicMix] = useState<ClassicMix>('full');
 
   useEffect(() => {
-    const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, ABOMINATION_SHARE_KEY, ZONE_DISPLAY_KEY, CLASSIC_MIX_KEY];
+    const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, GUILLOTINE_KEY, ABOMINATION_SHARE_KEY, ZONE_DISPLAY_KEY, CLASSIC_MIX_KEY];
     AsyncStorage.multiGet([...keys, ...UNIVERSE_IDS.map(gameKey), ...UNIVERSE_IDS.map(expansionsKey), ...UNIVERSE_IDS.map(threatKey), ...UNIVERSE_IDS.map(removedCardsKey)])
       .then((entries) => {
         const stored = new Map(entries);
@@ -192,6 +198,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (isCardDisplay(savedCardDisplay)) setCardDisplay(savedCardDisplay);
         setDeckParts(parseDeckParts(savedDeckParts));
         setHaptics(savedHaptics !== 'off');
+        setGuillotine(read(GUILLOTINE_KEY) === 'on');
         setAbominationShare(read(ABOMINATION_SHARE_KEY) !== 'off');
         if (isZoneDisplay(savedZoneDisplay)) setZoneDisplay(savedZoneDisplay);
         setClassicMix(parseClassicMix(read(CLASSIC_MIX_KEY)));
@@ -298,6 +305,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     save(HAPTICS_KEY, next ? 'on' : 'off', 'vibration');
   }, []);
 
+  const chooseGuillotine = useCallback((next: boolean) => {
+    setGuillotine(next);
+    save(GUILLOTINE_KEY, next ? 'on' : 'off', 'Guillotine');
+  }, []);
+
   const chooseAbominationShare = useCallback((next: boolean) => {
     setAbominationShare(next);
     save(ABOMINATION_SHARE_KEY, next ? 'on' : 'off', 'Abomination share');
@@ -340,6 +352,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setDeckParts: chooseDeckParts,
       haptics,
       setHaptics: chooseHaptics,
+      guillotine,
+      setGuillotine: chooseGuillotine,
       abominationShare,
       setAbominationShare: chooseAbominationShare,
       zoneDisplay,
@@ -374,6 +388,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       chooseDeckParts,
       haptics,
       chooseHaptics,
+      guillotine,
+      chooseGuillotine,
       abominationShare,
       chooseAbominationShare,
       zoneDisplay,

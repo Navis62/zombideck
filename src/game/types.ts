@@ -668,5 +668,11 @@ export type GameState = {
   /** Piles before each recent draw or shuffle, oldest first, for undo: a whole Spawn step undoes at once. */
   history: Piles[];
   danger: DangerLevel;
+  /** Spawn zones dealt each step, the Guillotine one included. */
   zones: number;
+  /**
+   * PariZ (Modern): Zombie Marie Antoinette is on the board, so the Guillotine Spawn token draws a card too, as the
+   * last of the `zones`. Missing in a game without it, and in a save from before the Guillotine.
+   */
+  guillotine?: true;
 };

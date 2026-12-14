@@ -596,7 +596,21 @@ const clampZones = (zones: number) => Math.min(MAX_ZONES, Math.max(1, Math.round
 
 /** Takes effect on the next draw; not something to undo. */
 export function setZones(state: GameState, zones: number): GameState {
-  return { ...state, zones: clampZones(zones) };
+  return { ...state, zones: clampZones(Math.max(zones, state.guillotine ? 2 : 1)) };
+}
+
+/** The numbered Spawn zones, without the Guillotine one. */
+export const numberedZones = (state: GameState) => state.zones - (state.guillotine ? 1 : 0);
+
+/**
+ * PariZ: Zombie Marie Antoinette arrives on the board (the Guillotine Spawn token draws again, after the numbered
+ * zones) or leaves it (no card for the Guillotine any more). The numbered zones stay as they were.
+ */
+export function setGuillotine(state: GameState, on: boolean): GameState {
+  if (on === !!state.guillotine) return state;
+  if (on) return state.zones >= MAX_ZONES ? state : { ...state, guillotine: true, zones: state.zones + 1 };
+  const { guillotine: _, ...rest } = state;
+  return { ...rest, zones: state.zones - 1 };
 }
 
 // The bosses on the board go back into their decks too.
@@ -821,6 +835,7 @@ export function isValidSave(
   if (state?.version !== 9 || !DANGER_LEVELS.includes(state.danger) || !UNIVERSE_IDS.includes(state.universe)) return false;
   if (state.bossRule !== null && state.bossRule !== 'oneAtATime' && state.bossRule !== 'fest') return false;
   if (!Number.isInteger(state.zones) || state.zones !== clampZones(state.zones)) return false;
+  if (state.guillotine !== undefined && (state.guillotine !== true || state.universe !== 'modern' || state.zones < 2)) return false;
   if (!Array.isArray(state.setIds) || !state.setIds.every((id) => typeof id === 'string')) return false;
   if (!Array.isArray(state.history)) return false;
   const knownCardIds = cardIdsOf(state.universe);

@@ -113,6 +113,15 @@ export default function UniverseScreen() {
           <Text style={styles.subtitle} accessibilityRole="header">
             {t('universe.title')}
           </Text>
+          {/* What every universe shares: its own ways to play are the Variants in its menu. */}
+          <View style={styles.tools}>
+            <Pressable style={({ pressed }) => [styles.tool, pressed && PRESSED]} onPress={() => router.push('/options')} accessibilityRole="button">
+              <Text style={styles.toolText}>{t('options.title')}</Text>
+            </Pressable>
+            <Pressable style={({ pressed }) => [styles.tool, pressed && PRESSED]} onPress={() => router.push('/about')} accessibilityRole="button">
+              <Text style={styles.toolText}>{t('about.title')}</Text>
+            </Pressable>
+          </View>
         </View>
 
         <ScrollView
@@ -198,6 +207,9 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { flex: 1, paddingVertical: 8, paddingHorizontal: 16, gap: 8 },
   header: { alignItems: 'center' },
+  tools: { position: 'absolute', top: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  tool: { backgroundColor: COLORS.surface, borderColor: COLORS.border, borderWidth: 1, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8 },
+  toolText: { color: COLORS.text, fontSize: 14, fontWeight: '700' },
   titleRow: { flexDirection: 'row' },
   title: { color: '#fff0ce', fontSize: 28, lineHeight: 32, fontWeight: '900', textShadowColor: '#171b19', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 8 },
   titleAccent: { color: '#ffbf69' },

@@ -33,7 +33,9 @@ import {
   reshuffleAll,
   selectCards,
   setDanger,
+  setGuillotine,
   setZones,
+  numberedZones,
   shuffleDeck,
   type SpawnEffect,
   startsNewStep,
@@ -182,6 +184,34 @@ test('save validation', () => {
   assert.equal(isValidSave({ ...state, zones: MAX_ZONES + 1 }, () => known), false);
   assert.equal(isValidSave({ ...state, danger: 'purple' }, () => known), false);
   assert.equal(isValidSave({ ...state, universe: 'steampunk' }, () => known), false);
+});
+
+test('the Guillotine adds a last zone while Marie Antoinette is on the board, the numbered zones unchanged', () => {
+  const state = setZones(newGame(sets, ['a']), 2);
+  const on = setGuillotine(state, true);
+  assert.equal(on.guillotine, true);
+  assert.equal(on.zones, 3);
+  assert.equal(numberedZones(on), 2);
+  // Three cards a step: the third is the Guillotine's.
+  assert.equal(drawCards(on).piles.drawn.length, 3);
+  // The numbered zones change on their own, never below one beside the Guillotine.
+  assert.equal(numberedZones(setZones(on, on.zones + 1)), 3);
+  assert.equal(setZones(on, 1).zones, 2);
+  const off = setGuillotine(on, false);
+  assert.equal(off.guillotine, undefined);
+  assert.equal(off.zones, 2);
+  assert.equal(setGuillotine(state, false), state);
+  assert.equal(setGuillotine(setZones(state, MAX_ZONES), true).guillotine, undefined);
+});
+
+test('a save keeps the Guillotine of a Modern game and refuses it anywhere else', () => {
+  const known = new Set(['a1', 'a2', 'a3']);
+  const on = setGuillotine(newGame(sets, ['a']), true);
+  assert.equal(on.universe, 'modern');
+  assert.equal(isValidSave(JSON.parse(JSON.stringify(on)), () => known), true);
+  assert.equal(isValidSave({ ...on, guillotine: false }, () => known), false);
+  assert.equal(isValidSave({ ...on, universe: 'fantasy' }, () => known), false);
+  assert.equal(isValidSave({ ...on, zones: 1 }, () => known), false);
 });
 
 test('save validation also checks the set ids and the undo history', () => {

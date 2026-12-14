@@ -11,6 +11,10 @@ import { deviceLanguage } from '@/i18n/device-language';
 import { translator } from '@/i18n/translations';
 import { COLORS, FANTASY_FONT_FILES, INVADER_FONT_FILES, MARVEL_FONT_FILES, WESTERN_FONT_FILES } from '@/theme';
 
+// A screen opened straight from its address (a reload of the web app, a deep link) keeps the universe grid under it,
+// so its header has a back arrow: a home screen web app has no browser back button.
+export const unstable_settings = { anchor: 'index' };
+
 // Splash stays up until the card fonts load, so no card flashes in a fallback face.
 SplashScreen.preventAutoHideAsync();
 
@@ -37,6 +41,7 @@ function Navigator() {
       <Stack.Screen name="expansions" options={{ title: t('expansions.title') }} />
       <Stack.Screen name="cards" options={{ title: t('cards.title') }} />
       <Stack.Screen name="options" options={{ title: t('options.title') }} />
+      <Stack.Screen name="variants" options={{ title: t('variants.title') }} />
       <Stack.Screen name="about" options={{ title: t('about.title') }} />
     </Stack>
   );

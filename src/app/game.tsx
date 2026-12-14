@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   Animated,
+  Image,
   Modal,
   Platform,
   Pressable,
@@ -42,11 +43,13 @@ import {
   newGame,
   newGroups,
   noPowers,
+  numberedZones,
   pendingChoice,
   pendingZones,
   removeFromBoard,
   reshuffleAll,
   setDanger,
+  setGuillotine,
   setZones,
   shuffleDeck,
   startsNewStep,
@@ -70,6 +73,7 @@ const DEAL_FLIP_MS = 260;
 const SHAKE_MS = 450;
 /** Height of the "Zone 2" line above each card (more than one Spawn Zone). */
 const ZONE_LABEL = 22;
+const ZONE_TOKEN_GAP = 4;
 /** Height of the zone line when zones are dealt one at a time. */
 const SEQUENCE_HEADER = 48;
 /** Below this width, cards go on several rows or the row scrolls. */
@@ -95,7 +99,7 @@ const BOARD_NAME_SIZE = 17;
 const KIND_BAR_WIDTH = 6;
 
 export default function GameScreen() {
-  const { game, games, setGame, setGameOf, setUniverse, haptics, abominationShare: showAbominations, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard, removedCardsOf } = useApp();
+  const { game, games, setGame, setGameOf, setUniverse, haptics, abominationShare: showAbominations, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard, removedCardsOf, guillotine: guillotineVariant } = useApp();
   const drawnKey = game?.piles.drawn.join('|') ?? '';
   useKeepAwake();
 
@@ -153,6 +157,7 @@ export default function GameScreen() {
   const previousBossesRef = useRef(bossPiles);
   const currentDanger = game?.danger;
   const zoneCount = game?.zones;
+  const guillotineOn = !!game?.guillotine;
   const revealed = game?.piles.bosses?.revealed;
   const bossRule = game?.bossRule;
   const idleCards = game?.piles.aotd?.idle;
@@ -192,8 +197,8 @@ export default function GameScreen() {
     const before = dealt?.fresh && previousBossesRef.current ? { ...previousBossesRef.current, manual: [] } : previousBossesRef.current;
     const escorts = dealt && bossRule ? newGroups(before, bossPiles, 'manual').map((group) => groupLabel(group, bossRule, t)) : [];
     const spamCount = (cardId: string) => revealed?.[cardId]?.spam?.length ?? 0;
-    AccessibilityInfo.announceForAccessibility([announcement(drawnCards, currentDanger, zoneCount, sequence, t, reveal, trejoChoice, spamCount, (id) => !!idleCards?.includes(id)), ...escorts].join(' '));
-  }, [drawnCards, currentDanger, zoneCount, sequence, t, revealed, bossRule, bossPiles, trejoChoice, trejoOnBoard, idleCards]);
+    AccessibilityInfo.announceForAccessibility([announcement(drawnCards, currentDanger, zoneCount, guillotineOn, sequence, t, reveal, trejoChoice, spamCount, (id) => !!idleCards?.includes(id)), ...escorts].join(' '));
+  }, [drawnCards, currentDanger, zoneCount, guillotineOn, sequence, t, revealed, bossRule, bossPiles, trejoChoice, trejoOnBoard, idleCards]);
   useEffect(() => {
     previousBossesRef.current = bossPiles;
   });
@@ -209,7 +214,7 @@ export default function GameScreen() {
 
   const { danger, zones } = game;
   const { drawn } = game.piles;
-  const cardZones = tableZones(drawn, zones);
+  const cardZones = tableZones(drawn, zones, !!game.guillotine);
   const rotateY = flip.interpolate({ inputRange: [0, 1], outputRange: ['90deg', '0deg'] });
   const shakeSteps = [0, 0.2, 0.4, 0.6, 0.8, 1];
   const deckShake = {
@@ -416,9 +421,12 @@ export default function GameScreen() {
     return (
       <View key={`${id}-${index}`} style={{ width: column, alignItems: 'center' }}>
         {label > 0 && (
-          <Text style={[styles.zone, styles.zoneLine]} numberOfLines={1} importantForAccessibility={asButton ? 'no' : 'auto'}>
-            {zoneName(cardZones[index], t)}
-          </Text>
+          <View style={[styles.zoneLine, styles.zoneTitle]} importantForAccessibility={asButton ? 'no-hide-descendants' : 'auto'}>
+            {cardZones[index] === GUILLOTINE_ZONE && <Image source={GUILLOTINE_TOKEN} style={styles.zoneToken} accessible={false} />}
+            <Text style={styles.zone} numberOfLines={1}>
+              {zoneName(cardZones[index], t)}
+            </Text>
+          </View>
         )}
         <View style={slot}>
           <CardButton
@@ -531,8 +539,8 @@ export default function GameScreen() {
               slots={slots}
               drawn={drawn}
               cardZones={cardZones}
-              zones={zones}
-              pending={[...pendingZones(zombieStep(game), cardEffect), ...(zeusDue || (aotd?.zeus && pendingZones(zombieStep(game), cardEffect).length > 0) ? [ZEUS_ZONE] : [])]}
+              zones={numberedZones(game)}
+              pending={[...pendingZones(zombieStep(game), cardEffect).map((zone) => placeOf(zone, zones, !!game.guillotine)), ...(zeusDue || (aotd?.zeus && pendingZones(zombieStep(game), cardEffect).length > 0) ? [ZEUS_ZONE] : [])]}
               extraLabel={t('game.manualBoss')}
               viewedIndex={viewedIndex}
               onView={(index) => setViewed({ step: viewKey, ref: slots[index] })}
@@ -652,11 +660,12 @@ export default function GameScreen() {
               compact
               label="−"
               accessibilityLabel={t('game.zonesLess')}
-              disabled={zones <= 1}
+              disabled={numberedZones(game) <= 1}
               onPress={() => update((state) => setZones(state, state.zones - 1))}
             />
-            <Text style={styles.zonesValue} accessibilityLabel={`${t('game.zones')}: ${zones}`}>
-              {zones}
+            {/* The numbered zones: the Guillotine has its own switch below. */}
+            <Text style={styles.zonesValue} accessibilityLabel={`${t('game.zones')}: ${numberedZones(game)}`}>
+              {numberedZones(game)}
             </Text>
             <Button
               compact
@@ -674,6 +683,20 @@ export default function GameScreen() {
               accessibilityHint={t('aotd.zeusZoneHint')}
               onPress={() => update((state) => setZeusZone(state, !state.piles.aotd?.zeus, AOTD_RULES))}
             />
+          )}
+
+          {/* PariZ: switched on in the Variants, or still on in a game from before they were switched off. */}
+          {game.universe === 'modern' && (guillotineVariant || game.guillotine) && (
+            <>
+              <Button
+                compact
+                label={t(game.guillotine ? 'guillotine.on' : 'guillotine.off')}
+                accessibilityHint={t('guillotine.hint')}
+                disabled={!game.guillotine && zones >= MAX_ZONES}
+                onPress={() => update((state) => setGuillotine(state, !state.guillotine))}
+              />
+              {game.guillotine && <Text style={styles.notice}>{t('guillotine.rule')}</Text>}
+            </>
           )}
 
           <View style={styles.spacer}>
@@ -879,18 +902,24 @@ type BoardEntry =
 
 /** The Zeus Spawn Zone of Army of the Dead, after the numbered zones: its card is the Zeus Orders card. */
 const ZEUS_ZONE = 0;
-const zoneName = (zone: number, t: Translate) => (zone === ZEUS_ZONE ? t('aotd.zeusZone') : t('game.zone', { n: zone }));
-const zoneChip = (zone: number, t: Translate) => (zone === ZEUS_ZONE ? t('aotd.zeusChip') : String(zone));
+/** PariZ: the Guillotine Spawn token, the last of the zones while Zombie Marie Antoinette is on the board. */
+const GUILLOTINE_ZONE = -1;
+const GUILLOTINE_TOKEN = require('../../assets/modern/icons/guillotine-token.png');
+const placeOf = (zone: number, zones: number, guillotine: boolean) => (guillotine && zone === zones ? GUILLOTINE_ZONE : zone);
+const zoneName = (zone: number, t: Translate) =>
+  zone === ZEUS_ZONE ? t('aotd.zeusZone') : zone === GUILLOTINE_ZONE ? t('guillotine.zone') : t('game.zone', { n: zone });
+const zoneChip = (zone: number, t: Translate) =>
+  zone === ZEUS_ZONE ? t('aotd.zeusChip') : zone === GUILLOTINE_ZONE ? t('guillotine.chip') : String(zone);
 
 /** The step as the zones see it, without the Zeus Orders card. */
 const zombieStep = (game: GameState): GameState =>
   game.piles.aotd ? { ...game, piles: { ...game.piles, drawn: game.piles.drawn.filter((id) => !AOTD_RULES.isZeusOrder(id)) } } : game;
 
-/** Each card's zone, numbered from 1; the Zeus Orders card is in the Zeus Spawn Zone. */
-function tableZones(drawn: readonly string[], zones: number): number[] {
+/** Each card's zone, numbered from 1; the Zeus Orders card is in the Zeus Spawn Zone, the last zone's card the Guillotine's. */
+function tableZones(drawn: readonly string[], zones: number, guillotine = false): number[] {
   const numbered = zonesOf(drawn.filter((id) => !AOTD_RULES.isZeusOrder(id)), cardEffect, zones);
   let at = 0;
-  return drawn.map((id) => (AOTD_RULES.isZeusOrder(id) ? ZEUS_ZONE : numbered[at++]));
+  return drawn.map((id) => (AOTD_RULES.isZeusOrder(id) ? ZEUS_ZONE : placeOf(numbered[at++], zones, guillotine)));
 }
 
 /** One zone at a time: every zone has its card and the Zeus Orders card is the next one. */
@@ -994,6 +1023,7 @@ function announcement(
   drawn: readonly string[],
   danger: DangerLevel,
   zones: number,
+  guillotine: boolean,
   sequence: boolean,
   t: Translate,
   reveal: (cardId: string) => Reveal | undefined,
@@ -1001,7 +1031,7 @@ function announcement(
   spamCount: (cardId: string) => number,
   idle: (cardId: string) => boolean,
 ): string {
-  const cardZones = tableZones(drawn, zones);
+  const cardZones = tableZones(drawn, zones, guillotine);
   const withZones = zones > 1 || drawn.length > 1;
   const indexes = sequence ? [drawn.length - 1] : drawn.map((_, index) => index);
   return indexes
@@ -1051,8 +1081,11 @@ function OneAtATime(props: {
       {props.header > 0 && (
         <View style={[styles.sequenceHeader, { height: props.header, width: props.width }]}>
           <View style={styles.sequenceRow}>
+            {viewed?.kind === 'card' && cardZones[viewed.index] === GUILLOTINE_ZONE && (
+              <Image source={GUILLOTINE_TOKEN} style={styles.zoneToken} accessible={false} />
+            )}
             <Text style={[styles.zone, styles.sequenceTitle]} numberOfLines={1}>
-              {(viewed?.kind === 'card' && cardZones[viewed.index] === ZEUS_ZONE) ? zoneName(ZEUS_ZONE, t) : viewed?.kind === 'card' || !viewed ? t('game.zoneOf', { n: viewed ? cardZones[viewed.index] : 1, total: zones }) : viewed.kind === 'manual' ? nameOf(viewed) : props.spamChip}
+              {(viewed?.kind === 'card' && cardZones[viewed.index] < 1) ? zoneName(cardZones[viewed.index], t) : viewed?.kind === 'card' || !viewed ? t('game.zoneOf', { n: viewed ? cardZones[viewed.index] : 1, total: zones }) : viewed.kind === 'manual' ? nameOf(viewed) : props.spamChip}
             </Text>
             {slots.map((place, position) => (
               <Pressable
@@ -1071,7 +1104,7 @@ function OneAtATime(props: {
                 key={`pending-${index}`}
                 style={[styles.chip, styles.chipPending]}
                 accessible
-                accessibilityLabel={zone === ZEUS_ZONE ? t('aotd.zeusPending') : t('game.zonePending', { n: zone })}
+                accessibilityLabel={zone === ZEUS_ZONE ? t('aotd.zeusPending') : zone === GUILLOTINE_ZONE ? t('guillotine.pending') : t('game.zonePending', { n: zone })}
               >
                 <Text style={styles.chipText}>{zoneChip(zone, t)}</Text>
               </View>
@@ -1111,6 +1144,8 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: TABLE_GAP },
   zone: { height: ZONE_LABEL, color: COLORS.text, fontSize: 13, fontWeight: '800', textAlign: 'center', textTransform: 'uppercase' },
   zoneLine: { alignSelf: 'stretch' },
+  zoneTitle: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-start', gap: ZONE_TOKEN_GAP },
+  zoneToken: { width: ZONE_LABEL, height: ZONE_LABEL, resizeMode: 'contain' },
   drawn: { flex: 1 },
   gone: { flex: 1, opacity: GONE_OPACITY },
   close: {

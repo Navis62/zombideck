@@ -390,3 +390,6 @@ export function noExpansions(universe: Universe, expansions: readonly string[]):
     : cores.filter((id) => expansions.includes(id)).slice(0, 1);
   return withCoreBox(universe, inUse);
 }
+
+/** A universe with Variants of its own: part of its deck left out, a Classic difficulty mix, the PariZ Guillotine. */
+export const hasVariants = (universe: UniverseId) => UNIVERSES[universe].deckParts || universe === 'classic' || universe === 'modern';
