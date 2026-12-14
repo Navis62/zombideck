@@ -19,11 +19,11 @@ Images: `feature-graphic.png` (Play Store banner, 1024×500) and `screenshots/` 
 Zombie Deck replaces the zombie spawn deck of Zombicide 2nd Edition on your phone or tablet. No more shuffling a big pile of cards between turns: tap the deck, read the card, place your zombies.
 
 • Every spawn card of the core box, with the zombie count for your Danger Level
-• Rush, Extra Activation and Abomination cards, just like the real ones
 • Modern Abomination deck: named Abominations with their rules, drawn when a Zombie card spawns one, plus special cards (SPAM, Gozer, Batman-Who-Laughs)
 • Official art on the Modern cards, drawn like the printed ones
 • A “Draw an Abomination” button, in Modern, Western and Fantasy (when named bosses are picked)
 • Choose the Danger Level in one tap; show only the current level or all four
+• Cards of the deck: take single cards out of the next deck, set by set
 • Your game is saved automatically: close the app and pick up where you left off; each universe keeps its own game
 • Works offline, no ads, no account, no data collected
 
@@ -63,11 +63,11 @@ Fan-made and unofficial. Zombicide is a trademark of CMON Global Limited; this a
 Zombie Deck remplace la pioche zombie de Zombicide 2e édition sur votre téléphone ou votre tablette. Fini de mélanger un gros paquet de cartes entre deux tours : touchez la pioche, lisez la carte, placez vos zombies.
 
 • Toutes les cartes d'apparition de la boîte de base, avec le nombre de zombies de votre niveau de danger
-• Les cartes Ruée, Activation supplémentaire et Abomination, comme les vraies
 • Paquet d'Abominations en Moderne : Abominations nommées avec leur règle, piochées quand une carte Zombie en fait apparaître une, et cartes spéciales (SPAM, Gozer, Batman-qui-rit)
 • Art officiel sur les cartes Moderne
 • Bouton « Piocher une Abomination », en Moderne, en Western et en Médiéval-fantastique (avec des boss nommés)
 • Niveau de danger en un geste ; affichez le niveau en cours ou les quatre
+• Cartes du paquet : retirez des cartes une à une du prochain paquet
 • La partie est sauvegardée automatiquement : reprenez où vous en étiez ; chaque univers garde la sienne
 • Fonctionne hors ligne, sans publicité, sans compte, sans collecte de données
 
@@ -107,11 +107,11 @@ Application de fan, non officielle. Zombicide est une marque de CMON Global Limi
 Zombie Deck ersetzt den Zombie-Stapel von Zombicide Zweite Edition auf deinem Handy oder Tablet. Kein Mischen dicker Kartenstapel mehr zwischen den Runden: Stapel antippen, Karte lesen, Zombies aufstellen.
 
 • Alle Zombiekarten des Grundspiels, mit der Zombieanzahl für deine Gefahrenstufe
-• Ansturm-, Zusätzliche-Aktivierung- und Monstrum-Karten wie im echten Spiel
 • Monstrum-Stapel in Moderne: benannte Monstren mit ihren Regeln, gezogen, wenn eine Zombiekarte eines erscheinen lässt, dazu Spezialkarten (SPAM, Gozer, Batman-Who-Laughs)
 • Offizielle Bilder auf den Moderne-Karten
 • Button „Monstrum ziehen“, in Moderne, Western und Fantasy (bei benannten Bossen)
 • Gefahrenstufe mit einem Tippen; nur die aktuelle Stufe oder alle vier anzeigen
+• Karten des Stapels: einzelne Karten aus dem nächsten Stapel nehmen, Set für Set
 • Die Partie wird automatisch gespeichert: App schließen und später weiterspielen; jedes Universum behält seine eigene Partie
 • Funktioniert offline, ohne Werbung, ohne Konto, ohne Datensammlung
 
@@ -151,11 +151,11 @@ Fan-Projekt, inoffiziell. Zombicide ist eine Marke von CMON Global Limited; dies
 Zombie Deck sustituye el mazo de zombis de Zombicide Segunda Edición en tu móvil o tableta. Se acabó barajar un montón de cartas entre turnos: toca el mazo, lee la carta y coloca tus zombis.
 
 • Todas las cartas de aparición de la caja básica, con el número de zombis de tu nivel de peligro
-• Cartas de Avance impetuoso, Activación adicional y Abominación, como las de verdad
 • Mazo de Abominaciones en Moderno: Abominaciones con nombre y su regla, que se roban cuando una carta de Zombi hace aparecer una, y cartas especiales (SPAM, Gozer, El Batman que Ríe)
 • Arte oficial en las cartas Moderno
 • Botón «Robar una Abominación», en Moderno, en Western y en Fantasía (con jefes con nombre)
 • Nivel de peligro en un toque; muestra solo el nivel actual o los cuatro
+• Cartas del mazo: quita cartas una a una del próximo mazo, expansión por expansión
 • La partida se guarda sola: continúa donde lo dejaste; cada universo conserva la suya
 • Funciona sin conexión, sin anuncios, sin cuenta y sin recoger datos
 
@@ -195,11 +195,11 @@ Creada por fans, no oficial. Zombicide es una marca de CMON Global Limited; esta
 Zombie Deck sostituisce il mazzo Zombie di Zombicide 2a Edizione sul tuo telefono o tablet. Basta mescolare un mucchio di carte tra un turno e l'altro: tocca il mazzo, leggi la carta, piazza i tuoi zombie.
 
 • Tutte le carte Zombie della scatola base, con il numero di zombie del tuo Livello di Pericolo
-• Carte Assalto, Attivazione Extra e Abominio, come quelle vere
 • Mazzo Abomini in Moderno: Abomini con nome e la loro regola, pescati quando una carta Zombie ne genera uno, più carte speciali (SPAM, Gozer, Batman Che Ride)
 • Illustrazioni ufficiali sulle carte Moderno
 • Pulsante «Pesca un Abominio», in Moderno, in Western e in Fantasy (con boss con nome)
 • Scegli il Livello di Pericolo con un tocco; mostra solo il livello attuale o tutti e quattro
+• Carte del mazzo: togli singole carte dal prossimo mazzo, espansione per espansione
 • La partita si salva da sola: chiudi l'app e riprendi da dove eri rimasto; ogni universo conserva la sua partita
 • Funziona offline, senza pubblicità, senza account, senza raccolta di dati
 
@@ -239,11 +239,11 @@ Creata da fan, non ufficiale. Zombicide è un marchio di CMON Global Limited; qu
 Zombie Deck zastępuje talię Zombie z Zombicide 2. edycja na twoim telefonie lub tablecie. Koniec z tasowaniem grubej talii między turami: dotknij talii, przeczytaj kartę i rozstaw zombie.
 
 • Wszystkie karty Zombie z podstawowego pudełka, z liczbą zombie dla twojego poziomu zagrożenia
-• Karty Zrywu, Dodatkowej Aktywacji i Abominacji, jak prawdziwe
 • Talia Abominacji we Współczesności: nazwane Abominacje wraz z zasadami, dobierane, gdy karta Zombie je namnaża, oraz karty specjalne (SPAM, Gozer, Batman-Who-Laughs)
 • Oficjalne ilustracje na kartach Współczesności, jak drukowane
 • Przycisk „Dobierz Abominację” we Współczesności, w Westernie i w Fantasy (przy nazwanych bossach)
 • Wybierz poziom zagrożenia jednym dotknięciem; pokaż tylko bieżący poziom lub wszystkie cztery
+• Karty talii: wyjmuj pojedyncze karty z następnej talii, zestaw po zestawie
 • Gra zapisuje się automatycznie: zamknij aplikację i wróć do rozgrywki później; każdy świat ma własną zapisaną grę
 • Działa offline, bez reklam, bez konta, bez zbierania danych
 
@@ -283,11 +283,11 @@ Projekt fanowski, nieoficjalny. Zombicide jest znakiem towarowym CMON Global Lim
 Zombie Deck substitui o baralho de zumbis de Zombicide 2ª Edição no seu celular ou tablet. Chega de embaralhar uma pilha enorme de cartas entre os turnos: toque no baralho, leia a carta e coloque seus zumbis.
 
 • Todas as cartas de entrada da caixa básica, com o número de zumbis do seu Nível de Perigo
-• Cartas de Investida, Ativação Extra e Abominação, iguais às de verdade
 • Baralho de Abominações no Moderno: Abominações nomeadas com suas regras, compradas quando uma carta de Zumbi gera uma, e cartas especiais (SPAM, Gozer, Batman-Who-Laughs)
 • Arte oficial nas cartas do Moderno
 • Botão “Comprar uma Abominação”, no Moderno, no Western e na Fantasia (com chefes nomeados)
 • Escolha o Nível de Perigo com um toque; mostre só o nível atual ou os quatro
+• Cartas do baralho: retire cartas uma a uma do próximo baralho, expansão por expansão
 • A partida é salva automaticamente: feche o app e continue de onde parou; cada universo guarda a sua própria partida
 • Funciona offline, sem anúncios, sem conta e sem coleta de dados
 
@@ -327,12 +327,12 @@ Feito por fãs, não oficial. Zombicide é uma marca da CMON Global Limited; est
 Zombie Deck заменяет колоду зомби из «Зомбицид. Вторая редакция» на вашем телефоне или планшете. Больше не нужно перемешивать толстую стопку карт между ходами: коснитесь колоды, прочитайте карту и выставьте зомби.
 
 • Все карты зомби из базовой коробки с количеством зомби для вашего уровня опасности
-• Карты натиска, дополнительного хода и отродий — как настоящие
 • Колода отродий в «Современности»: именные отродья с их правилами, берутся, когда карта зомби их порождает, и особые карты (SPAM, Gozer, Batman-Who-Laughs)
 • Официальные иллюстрации на картах «Современности», как печатные
 • Дэнни Трехо отслеживается: карта выделяет подходящий выбор; Треходок и Трехотродье остаются в «На поле»
 • Кнопка «Взять отродье» в «Современности», в Western и в фэнтези (при именных боссах)
 • Выбирайте уровень опасности одним касанием; показывайте только текущий уровень или все четыре
+• Карты колоды: убирайте отдельные карты из следующей колоды, набор за набором
 • Партия сохраняется автоматически: закройте приложение и продолжите позже; в каждом мире своя партия
 • Работает офлайн, без рекламы, без аккаунта и без сбора данных
 
@@ -372,11 +372,11 @@ Zombie Deck заменяет колоду зомби из «Зомбицид. В
 Zombie Deck замінює колоду зомбі з «Зомбіцид. Друга редакція» на вашому телефоні чи планшеті. Більше не треба тасувати товсту стопку карт між ходами: торкніться колоди, прочитайте карту й розмістіть зомбі.
 
 • Усі карти зомбі з базової коробки з кількістю зомбі для вашого рівня небезпеки
-• Карти натиску, додаткової активації та потвор — як справжні
 • Колода потвор у «Сучасності»: іменні потвори з їхніми правилами, беруться, коли карта зомбі їх породжує, та особливі карти (SPAM, Gozer, Batman-Who-Laughs)
 • Офіційні ілюстрації на картах «Сучасності», як друковані
 • Кнопка «Взяти потвору» в «Сучасності», у Western і у фентезі (з іменними босами)
 • Обирайте рівень небезпеки одним дотиком; показуйте лише поточний рівень або всі чотири
+• Карти колоди: прибирайте окремі карти з наступної колоди, набір за набором
 • Гру збережено автоматично: закрийте застосунок і продовжте пізніше; у кожному світі своя гра
 • Працює офлайн, без реклами, без облікового запису й без збору даних
 
@@ -416,11 +416,11 @@ Fort Hendrix, Toxic City Mall, Prison Outbreak, Rue Morgue, Angry Neighbors, Zom
 Zombie Deck nahrazuje balíček karet zombií ze hry Zombicide 2. edice ve vašem telefonu nebo tabletu. Už žádné míchání tlusté hromady karet mezi tahy: klepněte na balíček, přečtěte kartu a rozmístěte zombie.
 
 • Všechny karty zombií ze základní krabice s počtem zombií pro vaši úroveň nebezpečí
-• Karty Horda, Extra aktivace a zrůd, přesně jako ty skutečné
 • Balíček zrůd v Moderním světě: pojmenované zrůdy s pravidly, tažené, když je karta zombie oživí, a zvláštní karty (SPAM, Gozer, Batman-Who-Laughs)
 • Oficiální ilustrace na kartách Moderního světa, jako tištěné
 • Tlačítko „Vytáhnout zrůdu“ v Moderním světě, ve Westernu i ve Fantasy (s pojmenovanými bossy)
 • Úroveň nebezpečí vyberete jedním klepnutím; zobrazte jen aktuální úroveň, nebo všechny čtyři
+• Karty balíčku: odeberte jednotlivé karty z příštího balíčku, sadu po sadě
 • Hra se ukládá automaticky: zavřete aplikaci a pokračujte později; každý svět si drží vlastní hru
 • Funguje offline, bez reklam, bez účtu a bez sběru dat
 
@@ -451,13 +451,14 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language. Release name: `1.7.0` (the next store build; an OTA shows no release notes).
+Play Console, 500 characters per language. Release name: `1.7.1` (the next store build; an OTA shows no release notes).
 
 <en-US>
 New: the Army of the Dead universe!
 • The 18 Zombie cards of Army of the Dead: A Zombicide Game: Shamblers, Alphas, Valentine and the Queen, drawn like the printed ones
 • The Zeus Orders deck, dealt after the spawn zones
 • Abominations stay on the board until you kill them; killing the Queen brings Zeus
+• New “Cards of the deck” screen in each universe’s menu: take single cards out of the deck
 </en-US>
 
 <fr-FR>
@@ -465,6 +466,7 @@ Nouveau : l’univers Army of the Dead !
 • Les 18 cartes Zombie de Army of the Dead : un jeu Zombicide : Boiteux, Alphas, Valentine et la Reine, dessinées comme les imprimées
 • Le paquet des Ordres de Zeus, distribué après les zones d’invasion
 • Les Abominations restent sur le plateau jusqu’à ce que vous les tuiez ; tuer la Reine fait venir Zeus
+• Nouvel écran « Cartes du paquet » dans le menu de chaque univers : retirez des cartes une à une du paquet
 </fr-FR>
 
 <de-DE>
@@ -472,6 +474,7 @@ Neu: das Universum Army of the Dead!
 • Die 18 Zombiekarten von Army of the Dead: Ein Zombicide-Spiel: Shamblers, Alphas, Valentine und The Queen, wie die gedruckten
 • Der Stapel der Zeus-Befehle, nach den Spawnzonen gezogen
 • Monstren bleiben auf dem Spielplan, bis ihr sie tötet; wer The Queen tötet, holt Zeus
+• Neuer Bildschirm „Karten des Stapels“ im Menü jedes Universums: einzelne Karten aus dem Stapel nehmen
 </de-DE>
 
 <es-ES>
@@ -479,6 +482,7 @@ Novedad: ¡el universo Army of the Dead!
 • Las 18 cartas de Zombi de Army of the Dead: un juego de Zombicide: Renqueantes, Alfas, Valentine y la Reina, como las impresas
 • El mazo de Órdenes de Zeus, que se roba después de las zonas de aparición
 • Las Abominaciones siguen en el tablero hasta que las matáis; matar a la Reina trae a Zeus
+• Nueva pantalla «Cartas del mazo» en el menú de cada universo: quita cartas una a una del mazo
 </es-ES>
 
 <it-IT>
@@ -486,6 +490,7 @@ Novità: l’universo Army of the Dead!
 • Le 18 carte Zombie di Army of the Dead: un gioco di Zombicide: Shambler, Alpha, Valentine e la Regina, come quelle stampate
 • Il mazzo Ordini di Zeus, pescato dopo le zone di generazione
 • Gli Abomini restano sul tabellone finché non li uccidete; uccidere la Regina fa arrivare Zeus
+• Nuova schermata «Carte del mazzo» nel menu di ogni universo: togli singole carte dal mazzo
 </it-IT>
 
 <pl-PL>
@@ -493,6 +498,7 @@ Nowość: świat Army of the Dead!
 • 18 kart Zombie z Army of the Dead: gra z serii Zombicide: Szuracze, Alfy, Valentine i Królowa, jak drukowane
 • Talia Rozkazów Zeusa, dobierana po strefach namnażania
 • Abominacje zostają na planszy, dopóki ich nie zabijecie; zabicie Królowej sprowadza Zeusa
+• Nowy ekran „Karty talii” w menu każdego świata: wyjmuj pojedyncze karty z talii
 </pl-PL>
 
 <pt-BR>
@@ -500,6 +506,7 @@ Novidade: o universo Army of the Dead!
 • As 18 cartas de Zumbi de Army of the Dead: Um Jogo Zombicide: Shamblers, Alphas, Valentine e The Queen, como as impressas
 • O baralho de Ordens de Zeus, comprado depois das zonas de geração
 • As Abominações ficam no tabuleiro até vocês as matarem; matar The Queen traz Zeus
+• Nova tela “Cartas do baralho” no menu de cada universo: retire cartas uma a uma do baralho
 </pt-BR>
 
 <ru-RU>
@@ -507,6 +514,7 @@ Novidade: o universo Army of the Dead!
 • 18 карт зомби из Army of the Dead: игра Zombicide: Shamblers, Alphas, Valentine и The Queen, как печатные
 • Колода приказов Зевса, берётся после зон появления
 • Отродья остаются на поле, пока вы их не убьёте; убийство The Queen приводит Зевса
+• Новый экран «Карты колоды» в меню каждого мира: убирайте отдельные карты из колоды
 </ru-RU>
 
 <uk>
@@ -514,6 +522,7 @@ Novidade: o universo Army of the Dead!
 • 18 карт зомбі з Army of the Dead: гра Zombicide: Shamblers, Alphas, Valentine і The Queen, як друковані
 • Колода наказів Зевса, береться після зон появи
 • Потвори лишаються на полі, доки ви їх не вб’єте; убивство The Queen приводить Зевса
+• Новий екран «Карти колоди» в меню кожного світу: прибирайте окремі карти з колоди
 </uk>
 
 <cs-CZ>
@@ -521,4 +530,5 @@ Novinka: svět Army of the Dead!
 • 18 karet zombií z Army of the Dead: hra Zombicide: Shamblers, Alphas, Valentine a The Queen, jako ty tištěné
 • Balíček Diových rozkazů, tažený po zónách zjevení
 • Zrůdy zůstávají na herním plánu, dokud je nezabijete; zabití The Queen přivede Dia
+• Nová obrazovka „Karty balíčku“ v nabídce každého světa: odeberte jednotlivé karty z balíčku
 </cs-CZ>
