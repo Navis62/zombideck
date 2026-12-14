@@ -16,7 +16,8 @@ Fichiers modifiés : !`git status --short`
 5. Si le diff touche `src/app/` ou `src/components/` : propose de vérifier dans l'aperçu web (configuration `web` de
    `.claude/launch.json`), en paysage.
 6. README : si le diff ajoute ou change une fonctionnalité visible, une extension, une langue ou une commande,
-   vérifie que le README le dit (« Features », « Adding content », liste des langues). Même chose pour
+   vérifie que le README le dit (« Features » en bref, « Adding content », liste des langues) et que `docs/features.md`
+   donne le détail. Même chose pour
    `store/listing.md` (liste des extensions et des langues).
 
 Rends compte en quelques lignes : résultat exact de chaque étape (passés / échoués / sautés), et pour un échec la

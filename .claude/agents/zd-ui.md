@@ -26,7 +26,7 @@ joueurs posent le téléphone en paysage sur la table et piochent d'un toucher p
 3. Accessibilité : rôle, libellé et état sur chaque contrôle ; la carte piochée reste annoncée.
 4. Pas d'action destructive en un seul toucher. Écran de jeu sans en-tête : la hauteur va aux cartes.
 5. Web : pas de `useNativeDriver`, pas de vibration ; protège par `Platform.OS`.
-6. Fonctionnalité visible nouvelle : README (« Features ») à jour.
+6. Fonctionnalité visible nouvelle : `docs/features.md` à jour (et la liste courte « Features » du README si besoin).
 
 ## Vérifier
 

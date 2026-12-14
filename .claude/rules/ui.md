@@ -19,9 +19,9 @@ paths:
 - Les tailles et délais sont des constantes nommées en tête de fichier (`MIN_CARD_WIDTH`, `CONFIRM_MS`…) dont le
   nom dit le rôle ; un commentaire d'une ligne seulement pour une origine que le nom ne dit pas (mesure sur un scan,
   contournement de plateforme).
-- Le web (react-native-web) sert d'aperçu : `useNativeDriver` est désactivé sur web, les vibrations n'existent pas
+- Le web (react-native-web) sert d'aperçu et est publié comme web app (`npm run build:web`) : `useNativeDriver` est désactivé sur web, les vibrations n'existent pas
   (`feedback.ts` l'ignore). Une API absente sur web se protège par `Platform.OS`.
 - Vérifier une modification visible dans l'aperçu web (`.claude/launch.json`, configuration `web`, port 8081), en
   paysage et à plusieurs largeurs, puis dire à l'utilisateur ce qui reste à voir sur un vrai téléphone (vibration,
   lecteur d'écran, encoche).
-- Une fonctionnalité visible ajoutée ou changée : mets à jour la liste « Features » du `README.md`.
+- Une fonctionnalité visible ajoutée ou changée : mets-la à jour dans `docs/features.md` (le détail) et, si elle compte pour un joueur qui découvre l'app, dans la liste courte « Features » du `README.md`.
