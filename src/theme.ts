@@ -9,6 +9,8 @@ export const COLORS = {
   muted: '#a7a292',
   accent: '#c8372d',
   warning: '#e8b23a',
+  /** Over a card taken out of the deck. */
+  removedVeil: 'rgba(9, 14, 12, 0.72)',
 };
 
 export const CARD_COLORS = {

@@ -122,6 +122,13 @@ export type Deck = { cards: ZombieCard[]; bosses?: BossSetup };
 export type Tailor = (cards: ZombieCard[], rng: Rng) => Deck;
 const keepAll: Tailor = (cards) => ({ cards });
 
+/** Leaves out the cards the players took out of the deck one by one (by id), then lets `tailor` finish the deck. */
+export function withoutCards(removed: readonly string[], tailor: Tailor = keepAll): Tailor {
+  if (removed.length === 0) return tailor;
+  const out = new Set(removed);
+  return (cards, rng) => tailor(cards.filter((card) => !out.has(card.id)), rng);
+}
+
 export function newGame(
   sets: readonly CardSet[],
   setIds: string[],

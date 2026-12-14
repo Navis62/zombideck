@@ -10,18 +10,22 @@ import { ZombieFigure } from '@/components/zombie-art';
 import { AOTD_RULES } from '@/data/aotd';
 import { abominationShare, switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
 import { startAotd } from '@/game/aotd';
-import { activeSetIds, ALL_PARTS, newGame, selectCards } from '@/game/engine';
+import { activeSetIds, ALL_PARTS, newGame, selectCards, withoutCards } from '@/game/engine';
 import { askForReviewIfDue } from '@/game/review';
 import { useApp } from '@/game/store';
 import { CARD_COLORS, COLORS, PRESSED } from '@/theme';
 
 const HORDE_GAP = 8;
+/** Five buttons and the links fit a phone's landscape height without scrolling. */
+const BUTTON_PADDING = 8;
+const BUTTON_GAP = 8;
+const MENU_WIDTH = 300;
 const ART_RATIO = 0.5;
 /** Lets the screen settle before the store's rating prompt shows. */
 const REVIEW_DELAY_MS = 1000;
 
 export default function MenuScreen() {
-  const { game, setGame, universe, expansions, threat, deckParts, classicMix, t } = useApp();
+  const { game, setGame, universe, expansions, threat, deckParts, classicMix, removedCards, t } = useApp();
   const { sets, deckParts: hasDeckParts, tagline, heroes } = UNIVERSES[universe];
   const portrait = UNIVERSE_PORTRAITS[universe];
   const resumable = game;
@@ -39,17 +43,23 @@ export default function MenuScreen() {
   );
 
   const setIds = useMemo(() => activeSetIds(sets, expansions), [sets, expansions]);
-  const tailor = tailorDeck(universe, threat, setIds, classicMix);
+  const tailor = withoutCards(removedCards, tailorDeck(universe, threat, setIds, classicMix));
+  const candidates = useMemo(() => selectCards(sets, setIds, parts), [sets, setIds, parts]);
   const deck = useMemo(
-    () => tailorDeck(universe, threat, setIds, classicMix)(selectCards(sets, setIds, parts), Math.random).cards,
-    [universe, threat, sets, setIds, parts, classicMix],
+    () => withoutCards(removedCards, tailorDeck(universe, threat, setIds, classicMix))(candidates, Math.random).cards,
+    [universe, threat, setIds, candidates, classicMix, removedCards],
   );
+  const taken = useMemo(() => {
+    const out = new Set(removedCards);
+    return candidates.filter((card) => out.has(card.id)).length;
+  }, [candidates, removedCards]);
   // At any Danger Level: the deck as it is printed, before the game picks one.
   const abominations = useMemo(() => abominationShare(deck.map((card) => card.id)), [deck]);
   const expansionSets = switchableSets(UNIVERSES[universe]);
   const enabledExpansions = expansionSets.filter((set) => setIds.includes(set.id)).length;
 
   const start = () => {
+    if (deck.length === 0) return;
     if (game && !confirming) {
       setConfirming(true);
       return;
@@ -89,57 +99,76 @@ export default function MenuScreen() {
           </View>
         </View>
 
-        <ScrollView style={styles.menu} contentContainerStyle={styles.menuContent}>
-          {resumable && (
-            <Pressable
-              style={({ pressed }) => [styles.primary, pressed && PRESSED]}
-              onPress={() => {
-                setConfirming(false);
-                router.push('/game');
-              }}
-              accessibilityRole="button"
-            >
-              <Text style={styles.primaryText}>{t('menu.resume')}</Text>
-              <Text style={styles.primaryDetail}>
-                {t('menu.resumeDetail', { n: resumable.piles.draw.length, level: t(`danger.${resumable.danger}`) })}
-              </Text>
-            </Pressable>
-          )}
-          <Pressable
-            style={({ pressed }) => [resumable ? styles.secondary : styles.primary, confirming && styles.confirm, pressed && PRESSED]}
-            onPress={start}
-            accessibilityRole="button"
-          >
-            <Text style={resumable && !confirming ? styles.secondaryText : styles.primaryText}>
-              {t(confirming ? 'menu.confirmStart' : 'menu.start')}
-            </Text>
-            {!confirming && (
-              <Text style={resumable ? styles.secondaryDetail : styles.primaryDetail}>
-                {t('menu.startDetail', { n: deck.length })}
-                {abominations.count > 0 && ` · ${t('deck.abominationShare', { n: abominations.count, percent: abominations.percent })}`}
-              </Text>
+        {/* Only the buttons scroll: the links below stay in sight on a short screen. */}
+        <View style={styles.menu}>
+          <ScrollView style={styles.menuScroll} contentContainerStyle={styles.menuContent}>
+            {resumable && (
+              <Pressable
+                style={({ pressed }) => [styles.primary, pressed && PRESSED]}
+                onPress={() => {
+                  setConfirming(false);
+                  router.push('/game');
+                }}
+                accessibilityRole="button"
+              >
+                <Text style={styles.primaryText}>{t('menu.resume')}</Text>
+                <Text style={styles.primaryDetail}>
+                  {t('menu.resumeDetail', { n: resumable.piles.draw.length, level: t(`danger.${resumable.danger}`) })}
+                </Text>
+              </Pressable>
             )}
-          </Pressable>
-          {/* A universe with a single box has nothing to switch on or off. */}
-          {!confirming && expansionSets.length > 1 && (
+            <Pressable
+              style={({ pressed }) => [resumable ? styles.secondary : styles.primary, confirming && styles.confirm, pressed && PRESSED]}
+              onPress={start}
+              disabled={deck.length === 0}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: deck.length === 0 }}
+            >
+              <Text style={resumable && !confirming ? styles.secondaryText : styles.primaryText}>
+                {t(confirming ? 'menu.confirmStart' : 'menu.start')}
+              </Text>
+              {!confirming && (
+                <Text style={resumable ? styles.secondaryDetail : styles.primaryDetail}>
+                  {deck.length === 0 ? t('cards.empty') : t('menu.startDetail', { n: deck.length })}
+                  {abominations.count > 0 && ` · ${t('deck.abominationShare', { n: abominations.count, percent: abominations.percent })}`}
+                </Text>
+              )}
+            </Pressable>
+            {/* Side by side, so the menu keeps four rows of buttons; a universe with a single box has no expansions to switch. */}
+            {!confirming && (
+              <View style={styles.pair}>
+                {expansionSets.length > 1 && (
+                  <Pressable
+                    style={({ pressed }) => [styles.secondary, styles.half, pressed && PRESSED]}
+                    onPress={() => router.push('/expansions')}
+                    accessibilityRole="button"
+                  >
+                    <Text style={[styles.secondaryText, styles.halfText]}>{t('expansions.title')}</Text>
+                    <Text style={styles.secondaryDetail}>
+                      {t('menu.expansionsDetail', { n: enabledExpansions, total: expansionSets.length })}
+                    </Text>
+                  </Pressable>
+                )}
+                <Pressable
+                  style={({ pressed }) => [styles.secondary, styles.half, pressed && PRESSED]}
+                  onPress={() => router.push('/cards')}
+                  accessibilityRole="button"
+                >
+                  <Text style={[styles.secondaryText, styles.halfText]}>{t('cards.title')}</Text>
+                  <Text style={[styles.secondaryDetail, taken > 0 && styles.customised]}>
+                    {taken > 0 ? t('cards.removedCount', { n: taken }) : t('cards.allIn')}
+                  </Text>
+                </Pressable>
+              </View>
+            )}
             <Pressable
               style={({ pressed }) => [styles.secondary, pressed && PRESSED]}
-              onPress={() => router.push('/expansions')}
+              onPress={() => (confirming ? setConfirming(false) : router.push('/options'))}
               accessibilityRole="button"
             >
-              <Text style={styles.secondaryText}>{t('expansions.title')}</Text>
-              <Text style={styles.secondaryDetail}>
-                {t('menu.expansionsDetail', { n: enabledExpansions, total: expansionSets.length })}
-              </Text>
+              <Text style={styles.secondaryText}>{t(confirming ? 'menu.cancel' : 'options.title')}</Text>
             </Pressable>
-          )}
-          <Pressable
-            style={({ pressed }) => [styles.secondary, pressed && PRESSED]}
-            onPress={() => (confirming ? setConfirming(false) : router.push('/options'))}
-            accessibilityRole="button"
-          >
-            <Text style={styles.secondaryText}>{t(confirming ? 'menu.cancel' : 'options.title')}</Text>
-          </Pressable>
+          </ScrollView>
           <View style={styles.links}>
             <Pressable
               style={({ pressed }) => [styles.link, pressed && PRESSED]}
@@ -156,7 +185,7 @@ export default function MenuScreen() {
               <Text style={styles.linkText}>{t('about.title')}</Text>
             </Pressable>
           </View>
-        </ScrollView>
+        </View>
       </SafeAreaView>
       <Hazard universe={universe} stripes={48} />
     </View>
@@ -175,9 +204,10 @@ const styles = StyleSheet.create({
   portrait: { alignSelf: 'stretch', flex: 1 },
   portraitImage: { width: '100%', height: '100%' },
   // flexGrow 0: a ScrollView would otherwise take the width of the illustrations.
-  menu: { width: 260, flexGrow: 0, alignSelf: 'stretch' },
-  menuContent: { flexGrow: 1, justifyContent: 'center', gap: 10, paddingVertical: 12 },
-  primary: { backgroundColor: '#a51f22', borderColor: CARD_COLORS.ink, borderWidth: 2, borderRadius: 8, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' },
+  menu: { width: MENU_WIDTH, alignSelf: 'stretch', justifyContent: 'center', paddingVertical: 12 },
+  menuScroll: { flexGrow: 0, flexShrink: 1 },
+  menuContent: { gap: BUTTON_GAP },
+  primary: { backgroundColor: '#a51f22', borderColor: CARD_COLORS.ink, borderWidth: 2, borderRadius: 8, paddingVertical: BUTTON_PADDING, paddingHorizontal: 16, alignItems: 'center' },
   primaryText: { color: '#ffffff', fontSize: 18, fontWeight: '900', textTransform: 'uppercase', textAlign: 'center' },
   primaryDetail: { color: '#ffffff', fontSize: 12, fontWeight: '600', marginTop: 2 },
   secondary: {
@@ -185,12 +215,16 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderWidth: 1,
     borderRadius: 8,
-    paddingVertical: 12,
+    paddingVertical: BUTTON_PADDING,
     paddingHorizontal: 16,
     alignItems: 'center',
   },
   secondaryText: { color: COLORS.text, fontSize: 16, fontWeight: '800', textTransform: 'uppercase', textAlign: 'center' },
   secondaryDetail: { color: COLORS.muted, fontSize: 12, marginTop: 2 },
+  pair: { flexDirection: 'row', gap: BUTTON_GAP },
+  half: { flex: 1, paddingHorizontal: 8, justifyContent: 'center' },
+  halfText: { fontSize: 14 },
+  customised: { color: COLORS.warning, fontWeight: '700' },
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   link: { paddingVertical: 6, paddingHorizontal: 10 },
   linkText: { color: '#fff0ce', fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },

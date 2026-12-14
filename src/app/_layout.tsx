@@ -28,6 +28,7 @@ function Navigator() {
       {/* No header in game: the height goes to the cards. */}
       <Stack.Screen name="game" options={{ title: t('game.title'), headerShown: false }} />
       <Stack.Screen name="expansions" options={{ title: t('expansions.title') }} />
+      <Stack.Screen name="cards" options={{ title: t('cards.title') }} />
       <Stack.Screen name="options" options={{ title: t('options.title') }} />
       <Stack.Screen name="about" options={{ title: t('about.title') }} />
     </Stack>

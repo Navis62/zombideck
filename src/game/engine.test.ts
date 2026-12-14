@@ -41,6 +41,7 @@ import {
   undo,
   UNIVERSE_IDS,
   upgradeSave,
+  withoutCards,
   zonesOf,
   type BossPower,
   type BossPowers,
@@ -989,6 +990,32 @@ test('a new game deals the tailored deck', () => {
   assert.equal(game.piles.draw.length, fantasyDeck(setIds).cards.length);
   // Frozen Fortress prints no spawn card, yet its bosses are in the boss decks.
   assert.ok(game.piles.bosses?.abomination.draw.includes('yeti'));
+});
+
+test('cards taken out one by one stay out of a new game', () => {
+  const game = newGame(sets, ['a', 'b'], ALL_PARTS, () => 0, 1, 'modern', withoutCards(['a2', 'b1']));
+  assert.deepEqual(allIds(game), ['a1', 'a3']);
+});
+
+test('a card taken out of a set that is switched off changes nothing', () => {
+  const game = newGame(sets, ['a'], ALL_PARTS, () => 0, 1, 'modern', withoutCards(['b1']));
+  assert.deepEqual(allIds(game), ['a1', 'a2', 'a3']);
+});
+
+test('the universe tailors the deck after the cards taken out are gone', () => {
+  const seen: string[][] = [];
+  const tailor = (cards: ZombieCard[]) => {
+    seen.push(cards.map((card) => card.id));
+    return { cards: cards.slice(0, 1) };
+  };
+  const game = newGame(sets, ['a', 'b'], ALL_PARTS, () => 0, 1, 'modern', withoutCards(['a1'], tailor));
+  assert.deepEqual(seen, [['a2', 'a3', 'b1']]);
+  assert.deepEqual(allIds(game), ['a2']);
+});
+
+test('with no card taken out the deck is tailored as before', () => {
+  const tailor = (cards: ZombieCard[]) => ({ cards });
+  assert.equal(withoutCards([], tailor), tailor);
 });
 
 test('a Western game never plays the Abomination Fest, even from a saved choice', () => {

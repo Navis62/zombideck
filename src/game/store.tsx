@@ -31,6 +31,7 @@ const ZONE_DISPLAY_KEY = 'zombideck.zoneDisplay';
 const UNIVERSE_KEY = 'zombideck.universe';
 const CLASSIC_MIX_KEY = 'zombideck.classicMix';
 const threatKey = (universe: UniverseId) => `zombideck.threat.${universe}`;
+const removedCardsKey = (universe: UniverseId) => `zombideck.removedCards.${universe}`;
 
 /** Each universe has its own list; the modern one keeps the key it had before there were universes. */
 const expansionsKey = (universe: UniverseId) =>
@@ -42,6 +43,9 @@ const defaultExpansions = (): ByUniverse<string[]> =>
   Object.fromEntries(
     UNIVERSE_IDS.map((universe) => [universe, [...UNIVERSES[universe].defaultExpansions]]),
   ) as unknown as ByUniverse<string[]>;
+
+const noRemovedCards = (): ByUniverse<string[]> =>
+  Object.fromEntries(UNIVERSE_IDS.map((universe) => [universe, []])) as unknown as ByUniverse<string[]>;
 
 const noGames = (): ByUniverse<GameState | null> =>
   Object.fromEntries(UNIVERSE_IDS.map((universe) => [universe, null])) as unknown as ByUniverse<GameState | null>;
@@ -81,6 +85,11 @@ type AppContextValue = {
   /** Bosses left out and Threat of the current universe, for the next game. */
   threat: Threat;
   setThreat: Dispatch<SetStateAction<Threat>>;
+  /** Cards of the current universe the players took out of the deck one by one (ids), for the next game. */
+  removedCards: string[];
+  setRemovedCards: Dispatch<SetStateAction<string[]>>;
+  /** The cards taken out of another universe's deck (the other team of Team vs Team). */
+  removedCardsOf: (universe: UniverseId) => string[];
   cardDisplay: CardDisplay;
   setCardDisplay: (cardDisplay: CardDisplay) => void;
   deckParts: DeckParts;
@@ -143,6 +152,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [universe, setUniverse] = useState<UniverseId>('modern');
   const [allExpansions, setAllExpansions] = useState<ByUniverse<string[]>>(defaultExpansions);
   const [allThreats, setAllThreats] = useState<ByUniverse<Threat>>(defaultThreats);
+  const [allRemovedCards, setAllRemovedCards] = useState<ByUniverse<string[]>>(noRemovedCards);
   const [cardDisplay, setCardDisplay] = useState<CardDisplay>('current');
   const [deckParts, setDeckParts] = useState<DeckParts>(ALL_PARTS);
   const [haptics, setHaptics] = useState(true);
@@ -152,7 +162,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const keys = [LANGUAGE_KEY, UNIVERSE_KEY, CARD_DISPLAY_KEY, DECK_PARTS_KEY, HAPTICS_KEY, ABOMINATION_SHARE_KEY, ZONE_DISPLAY_KEY, CLASSIC_MIX_KEY];
-    AsyncStorage.multiGet([...keys, ...UNIVERSE_IDS.map(gameKey), ...UNIVERSE_IDS.map(expansionsKey), ...UNIVERSE_IDS.map(threatKey)])
+    AsyncStorage.multiGet([...keys, ...UNIVERSE_IDS.map(gameKey), ...UNIVERSE_IDS.map(expansionsKey), ...UNIVERSE_IDS.map(threatKey), ...UNIVERSE_IDS.map(removedCardsKey)])
       .then((entries) => {
         const stored = new Map(entries);
         const read = (key: string) => stored.get(key) ?? null;
@@ -171,6 +181,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         );
         setAllThreats(
           Object.fromEntries(UNIVERSE_IDS.map((id) => [id, parseThreat(read(threatKey(id)), UNIVERSES[id].bosses?.rules)])) as unknown as ByUniverse<Threat>,
+        );
+        setAllRemovedCards(
+          Object.fromEntries(UNIVERSE_IDS.map((id) => [id, parseExpansions(read(removedCardsKey(id)), [])])) as unknown as ByUniverse<string[]>,
         );
         const savedCardDisplay = read(CARD_DISPLAY_KEY);
         const savedZoneDisplay = read(ZONE_DISPLAY_KEY);
@@ -254,6 +267,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
     for (const id of UNIVERSE_IDS) save(threatKey(id), JSON.stringify(allThreats[id]), 'threat');
   }, [allThreats, loaded]);
 
+  const removedCards = allRemovedCards[universe];
+  const setRemovedCards = useCallback<Dispatch<SetStateAction<string[]>>>(
+    (update) =>
+      setAllRemovedCards((all) => ({
+        ...all,
+        [universe]: typeof update === 'function' ? update(all[universe]) : update,
+      })),
+    [universe],
+  );
+  const removedCardsOf = useCallback((id: UniverseId) => allRemovedCards[id], [allRemovedCards]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    for (const id of UNIVERSE_IDS) save(removedCardsKey(id), JSON.stringify(allRemovedCards[id]), 'cards taken out');
+  }, [allRemovedCards, loaded]);
+
   const chooseCardDisplay = useCallback((next: CardDisplay) => {
     setCardDisplay(next);
     save(CARD_DISPLAY_KEY, next, 'card display');
@@ -302,6 +331,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setExpansions,
       threat,
       setThreat,
+      removedCards,
+      setRemovedCards,
+      removedCardsOf,
       cardDisplay,
       setCardDisplay: chooseCardDisplay,
       deckParts,
@@ -333,6 +365,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setExpansions,
       threat,
       setThreat,
+      removedCards,
+      setRemovedCards,
+      removedCardsOf,
       cardDisplay,
       chooseCardDisplay,
       deckParts,
@@ -352,8 +387,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
+/** Cards drawn inside it show all four Danger Levels, whatever the option says (the list of the deck's cards). */
+const ForcedCardDisplay = createContext<CardDisplay | null>(null);
+export const AllLevels = ({ children }: { children: ReactNode }) => (
+  <ForcedCardDisplay.Provider value="all">{children}</ForcedCardDisplay.Provider>
+);
+
 export function useApp(): AppContextValue {
   const value = useContext(AppContext);
+  const forced = useContext(ForcedCardDisplay);
   if (!value) throw new Error('useApp must be used inside AppProvider');
-  return value;
+  return forced && forced !== value.cardDisplay ? { ...value, cardDisplay: forced } : value;
 }

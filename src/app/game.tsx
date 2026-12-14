@@ -51,6 +51,7 @@ import {
   shuffleDeck,
   startsNewStep,
   undo,
+  withoutCards,
   zonesOf,
 } from '@/game/engine';
 import type { BossTarget } from '@/game/engine';
@@ -94,7 +95,7 @@ const BOARD_NAME_SIZE = 17;
 const KIND_BAR_WIDTH = 6;
 
 export default function GameScreen() {
-  const { game, games, setGame, setGameOf, setUniverse, haptics, abominationShare: showAbominations, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard } = useApp();
+  const { game, games, setGame, setGameOf, setUniverse, haptics, abominationShare: showAbominations, zoneDisplay, t, trejoChoice, removeTrejo, trejoOnBoard, removedCardsOf } = useApp();
   const drawnKey = game?.piles.drawn.join('|') ?? '';
   useKeepAwake();
 
@@ -372,7 +373,7 @@ export default function GameScreen() {
     if (!other) {
       const { sets } = UNIVERSES[side.other];
       const setIds = activeSetIds(sets, [otherSide.core, otherSide.set]);
-      setGameOf(side.other, newGame(sets, setIds, ALL_PARTS, Math.random, game.zones, side.other, tailorDeck(side.other, DEFAULT_THREAT, setIds)));
+      setGameOf(side.other, newGame(sets, setIds, ALL_PARTS, Math.random, game.zones, side.other, withoutCards(removedCardsOf(side.other), tailorDeck(side.other, DEFAULT_THREAT, setIds))));
     }
     setUniverse(side.other);
     if (other && !other.setIds.includes(otherSide.set)) router.replace('/menu');
