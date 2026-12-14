@@ -26,7 +26,9 @@ import { scrolledRecently } from '@/components/scroll-guard';
 import { ZoomButton } from '@/components/zoom-button';
 import { TEAM_VS_TEAM_SIDES } from '@/data/marvel';
 import { DEFAULT_THREAT } from '@/data/threat';
+import { AOTD_RULES } from '@/data/aotd';
 import { abominationShare, bossTrigger, CARDS_BY_ID, cardEffect, isTrejoCard, tailorDeck, UNIVERSES } from '@/data/universes';
+import { drawAotd, killAotd, reshuffleAotd, setAotdDanger, setZeusZone } from '@/game/aotd';
 import {
   activeSetIds,
   ALL_PARTS,
@@ -57,7 +59,7 @@ import { countDraw } from '@/game/review';
 import { useApp } from '@/game/store';
 import { type SlotRef, entryPosition, slotPosition, type TableSlot, tableSlots } from '@/game/table';
 import { NO_BOSS } from '@/game/types';
-import type { BossKind, BossRule, DangerLevel, GameState, Revealed, TrejoChoice, ZombieCard } from '@/game/types';
+import type { AotdAbomination, BossKind, BossRule, DangerLevel, GameState, Revealed, TrejoChoice, ZombieCard } from '@/game/types';
 import type { Translate } from '@/i18n/translations';
 import { COLORS, DANGER_COLORS, PRESSED } from '@/theme';
 
@@ -152,6 +154,7 @@ export default function GameScreen() {
   const zoneCount = game?.zones;
   const revealed = game?.piles.bosses?.revealed;
   const bossRule = game?.bossRule;
+  const idleCards = game?.piles.aotd?.idle;
   const pending = game ? pendingChoice(game) : undefined;
   // Keyed by the choice itself, so unrelated draws or undos leave a closed sheet closed.
   const pendingKey = pending && game ? `${pendingPlace(game)}|${pending.boss}|${pending.offered.join('|')}` : '';
@@ -188,8 +191,8 @@ export default function GameScreen() {
     const before = dealt?.fresh && previousBossesRef.current ? { ...previousBossesRef.current, manual: [] } : previousBossesRef.current;
     const escorts = dealt && bossRule ? newGroups(before, bossPiles, 'manual').map((group) => groupLabel(group, bossRule, t)) : [];
     const spamCount = (cardId: string) => revealed?.[cardId]?.spam?.length ?? 0;
-    AccessibilityInfo.announceForAccessibility([announcement(drawnCards, currentDanger, zoneCount, sequence, t, reveal, trejoChoice, spamCount), ...escorts].join(' '));
-  }, [drawnCards, currentDanger, zoneCount, sequence, t, revealed, bossRule, bossPiles, trejoChoice, trejoOnBoard]);
+    AccessibilityInfo.announceForAccessibility([announcement(drawnCards, currentDanger, zoneCount, sequence, t, reveal, trejoChoice, spamCount, (id) => !!idleCards?.includes(id)), ...escorts].join(' '));
+  }, [drawnCards, currentDanger, zoneCount, sequence, t, revealed, bossRule, bossPiles, trejoChoice, trejoOnBoard, idleCards]);
   useEffect(() => {
     previousBossesRef.current = bossPiles;
   });
@@ -205,7 +208,7 @@ export default function GameScreen() {
 
   const { danger, zones } = game;
   const { drawn } = game.piles;
-  const cardZones = zonesOf(drawn, cardEffect, zones);
+  const cardZones = tableZones(drawn, zones);
   const rotateY = flip.interpolate({ inputRange: [0, 1], outputRange: ['90deg', '0deg'] });
   const shakeSteps = [0, 0.2, 0.4, 0.6, 0.8, 1];
   const deckShake = {
@@ -227,10 +230,15 @@ export default function GameScreen() {
   const extra = manualGroups.length;
   // Every place of the table in draw order: each SPAM set aside is a card before the one that called the Abomination.
   const slots = slotsOf(game);
-  const deal = (state: GameState) =>
+  const dealZombies = (state: GameState) =>
     sequence
       ? drawNextCard(state, cardEffect, Math.random, bossTrigger, bossPowers, isTrejoCard)
       : drawCards(state, cardEffect, Math.random, bossTrigger, bossPowers, isTrejoCard);
+  // Army of the Dead deals the Zeus Orders card of its Zeus Spawn Zone after the zones.
+  const aotd = game.piles.aotd;
+  const deal = (state: GameState) => (aotd ? drawAotd(state, dealZombies, sequence, AOTD_RULES) : dealZombies(state));
+  const zeusDue = !!aotd?.zeus && sequence && zeusIsNext(game);
+  const isIdle = (cardId: string) => !!aotd?.idle.includes(cardId);
   const reopenChoice = () => setDismissed('');
   const abominationDeck = game.piles.bosses?.abomination;
   const board = bossesInPlay(game);
@@ -240,6 +248,12 @@ export default function GameScreen() {
       return;
     }
     setConfirmingRemove('');
+    if (entry.kind === 'aotd') {
+      if (haptics) drawFeedback();
+      update((state) => killAotd(state, entry.card, AOTD_RULES));
+      say([t('boss.removed', { name: t(`aotd.title.${entry.zombie as AotdAbomination}`) })]);
+      return;
+    }
     if (entry.kind === 'trejo') {
       if (haptics) drawFeedback();
       removeTrejo();
@@ -275,7 +289,7 @@ export default function GameScreen() {
   };
   const changeDanger = (level: DangerLevel) => {
     if (level === game.danger) return;
-    const next = setDanger(game, level, bossTrigger, Math.random, bossPowers);
+    const next = aotd ? setAotdDanger(game, level, AOTD_RULES) : setDanger(game, level, bossTrigger, Math.random, bossPowers);
     update(() => next);
     // A card that now calls on a boss deck reveals its boss, a bringer its escorts: `drawn` does not change, so say it.
     say(arrivedAfter(game, next, 'all'));
@@ -300,7 +314,7 @@ export default function GameScreen() {
   // `onTap`: what a tap on the face does (turn it, or reopen Gozer's choice); the faces take it themselves.
   const cardFace = (card: ZombieCard, index: number, faceWidth: number, onTap: () => void, zoomButton?: boolean) => {
     const shownReveal = reveal(card.id);
-    const front = <CardFace card={card} danger={danger} width={faceWidth} reveal={shownReveal} zoomButton={zoomButton} trejoOutcome={trejoChoice(card.id)} />;
+    const front = <CardFace card={card} danger={danger} width={faceWidth} reveal={shownReveal} zoomButton={zoomButton} trejoOutcome={trejoChoice(card.id)} idle={isIdle(card.id)} />;
     if (!cardHasBack(card, danger, t, shownReveal)) return fade(front, shownReveal);
     return fade(
       <FlipCard
@@ -329,9 +343,10 @@ export default function GameScreen() {
   const draw = () => {
     const next = deal(game);
     if (next === game) return;
-    if (!sequence || startsNewStep(game, cardEffect)) countDraw();
+    const fresh = !sequence || (startsNewStep(zombieStep(game), cardEffect) && !zeusDue);
+    if (fresh) countDraw();
     // The announcement (cards, then the escorts a bringer brought) is made once the state is applied, by the effect on `drawn`.
-    dealtRef.current = { fresh: !sequence || startsNewStep(game, cardEffect) };
+    dealtRef.current = { fresh };
     update(deal);
     if (haptics) drawFeedback();
   };
@@ -341,7 +356,8 @@ export default function GameScreen() {
       return;
     }
     setConfirmingShuffle(false);
-    shuffleWith((state) => reshuffleAll(state, Math.random, bossPowers));
+    const everything = (state: GameState) => reshuffleAll(state, Math.random, bossPowers);
+    shuffleWith((state) => (state.piles.aotd ? reshuffleAotd(state, everything, AOTD_RULES) : everything(state)));
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/menu'));
   // Team vs Team: each team draws from its own universe's game. The other team's game opens in place, started with its
@@ -400,7 +416,7 @@ export default function GameScreen() {
       <View key={`${id}-${index}`} style={{ width: column, alignItems: 'center' }}>
         {label > 0 && (
           <Text style={[styles.zone, styles.zoneLine]} numberOfLines={1} importantForAccessibility={asButton ? 'no' : 'auto'}>
-            {t('game.zone', { n: cardZones[index] })}
+            {zoneName(cardZones[index], t)}
           </Text>
         )}
         <View style={slot}>
@@ -414,7 +430,7 @@ export default function GameScreen() {
             button={asButton}
             label={
               asButton && card
-                ? `${label > 0 ? `${t('game.zone', { n: cardZones[index] })}: ` : ''}${cardLabel(card, danger, t, reveal(id), trejoChoice(id))}`
+                ? `${label > 0 ? `${zoneName(cardZones[index], t)}: ` : ''}${cardLabel(card, danger, t, reveal(id), trejoChoice(id), isIdle(id))}`
                 : undefined
             }
             hint={waiting ? t('boss.tapToChoose') : flippable ? flipHint(flipped) : zoomable ? t('game.zoom') : undefined}
@@ -468,7 +484,7 @@ export default function GameScreen() {
   // A SPAM set aside, as its own printed card before the one that called the Abomination; it has no back, only to enlarge.
   const spamCard = (place: Extract<TableSlot, { kind: 'spam' }>, position: number) => {
     const owner = place.of;
-    const zoneText = owner.kind === 'card' ? t('game.zone', { n: cardZones[owner.index] }) : t('game.manualBoss');
+    const zoneText = owner.kind === 'card' ? zoneName(cardZones[owner.index], t) : t('game.manualBoss');
     const zoomable = shown > 1;
     return (
       <View key={`spam-${position}`} style={{ width: column, alignItems: 'center' }}>
@@ -515,7 +531,7 @@ export default function GameScreen() {
               drawn={drawn}
               cardZones={cardZones}
               zones={zones}
-              pending={pendingZones(game, cardEffect)}
+              pending={[...pendingZones(zombieStep(game), cardEffect), ...(zeusDue || (aotd?.zeus && pendingZones(zombieStep(game), cardEffect).length > 0) ? [ZEUS_ZONE] : [])]}
               extraLabel={t('game.manualBoss')}
               viewedIndex={viewedIndex}
               onView={(index) => setViewed({ step: viewKey, ref: slots[index] })}
@@ -557,7 +573,7 @@ export default function GameScreen() {
                     faces={flippable}
                     onPress={waiting ? reopenChoice : () => toggleFlip(index)}
                     button
-                    label={cardLabel(card, danger, t, reveal(id), trejoChoice(id))}
+                    label={cardLabel(card, danger, t, reveal(id), trejoChoice(id), isIdle(id))}
                     hint={waiting ? t('boss.tapToChoose') : flipHint(flipped)}
                     expanded={waiting ? undefined : flipped}
                   >
@@ -650,6 +666,15 @@ export default function GameScreen() {
             />
           </View>
 
+          {aotd && (
+            <Button
+              compact
+              label={t(aotd.zeus ? 'aotd.zeusZoneOn' : 'aotd.zeusZoneOff')}
+              accessibilityHint={t('aotd.zeusZoneHint')}
+              onPress={() => update((state) => setZeusZone(state, !state.piles.aotd?.zeus, AOTD_RULES))}
+            />
+          )}
+
           <View style={styles.spacer}>
             {game.piles.reshuffled && <Text style={styles.notice}>{t('game.reshuffled')}</Text>}
           </View>
@@ -659,7 +684,7 @@ export default function GameScreen() {
               <Text style={styles.boardHeading}>{t('boss.onBoard')}</Text>
               {board.map((entry) => {
                 const confirming = confirmingRemove === entry.key;
-                const name = entry.kind === 'trejo' ? t(`trejo.${entry.stage}`) : abominationName(entry.boss, t);
+                const name = entry.kind === 'trejo' ? t(`trejo.${entry.stage}`) : entry.kind === 'aotd' ? t(`aotd.title.${entry.zombie as AotdAbomination}`) : abominationName(entry.boss, t);
                 return (
                   <Pressable
                     key={entry.key}
@@ -732,7 +757,7 @@ export default function GameScreen() {
             />
             {label > 0 && (
               <Text style={styles.zone}>
-                {zoomedGroup ? t('game.manualBoss') : zoomedSpam ? (zoomedSpam.of.kind === 'card' ? t('game.zone', { n: cardZones[zoomedSpam.of.index] }) : t('game.manualBoss')) : zoomedSlot?.kind === 'card' ? t('game.zone', { n: cardZones[zoomedSlot.index] }) : ''}
+                {zoomedGroup ? t('game.manualBoss') : zoomedSpam ? (zoomedSpam.of.kind === 'card' ? zoneName(cardZones[zoomedSpam.of.index], t) : t('game.manualBoss')) : zoomedSlot?.kind === 'card' ? zoneName(cardZones[zoomedSlot.index], t) : ''}
               </Text>
             )}
             <CardButton
@@ -742,7 +767,7 @@ export default function GameScreen() {
               faces={zoomFlippable}
               onPress={zoomFlippable ? () => toggleFlip(flipIndex) : () => setZoomed(null)}
               button
-              label={zoomedSpam ? spamLabel(t) : zoomedGroup ? bossLabel(zoomedGroup.reveal, t) : zoomedCard ? cardLabel(zoomedCard, danger, t, reveal(zoomedCard.id), trejoChoice(zoomedCard.id)) : undefined}
+              label={zoomedSpam ? spamLabel(t) : zoomedGroup ? bossLabel(zoomedGroup.reveal, t) : zoomedCard ? cardLabel(zoomedCard, danger, t, reveal(zoomedCard.id), trejoChoice(zoomedCard.id), isIdle(zoomedCard.id)) : undefined}
               hint={zoomFlippable ? flipHint(isFlipped(flipIndex)) : undefined}
               expanded={zoomFlippable ? isFlipped(flipIndex) : undefined}
             >
@@ -846,9 +871,40 @@ const revealOf =
     return undefined;
   };
 
-type BoardEntry = { key: string; kind: BossKind; boss: string; target: BossTarget } | { key: string; kind: 'trejo'; stage: 'walker' | 'abomination' };
+type BoardEntry =
+  | { key: string; kind: BossKind; boss: string; target: BossTarget }
+  | { key: string; kind: 'trejo'; stage: 'walker' | 'abomination' }
+  | { key: string; kind: 'aotd'; card: string; zombie: string };
+
+/** The Zeus Spawn Zone of Army of the Dead, after the numbered zones: its card is the Zeus Orders card. */
+const ZEUS_ZONE = 0;
+const zoneName = (zone: number, t: Translate) => (zone === ZEUS_ZONE ? t('aotd.zeusZone') : t('game.zone', { n: zone }));
+const zoneChip = (zone: number, t: Translate) => (zone === ZEUS_ZONE ? t('aotd.zeusChip') : String(zone));
+
+/** The step as the zones see it, without the Zeus Orders card. */
+const zombieStep = (game: GameState): GameState =>
+  game.piles.aotd ? { ...game, piles: { ...game.piles, drawn: game.piles.drawn.filter((id) => !AOTD_RULES.isZeusOrder(id)) } } : game;
+
+/** Each card's zone, numbered from 1; the Zeus Orders card is in the Zeus Spawn Zone. */
+function tableZones(drawn: readonly string[], zones: number): number[] {
+  const numbered = zonesOf(drawn.filter((id) => !AOTD_RULES.isZeusOrder(id)), cardEffect, zones);
+  let at = 0;
+  return drawn.map((id) => (AOTD_RULES.isZeusOrder(id) ? ZEUS_ZONE : numbered[at++]));
+}
+
+/** One zone at a time: every zone has its card and the Zeus Orders card is the next one. */
+function zeusIsNext(game: GameState): boolean {
+  const step = zombieStep(game);
+  return step.piles.drawn.length > 0 && startsNewStep(step, cardEffect) && step.piles.drawn.length === game.piles.drawn.length;
+}
 
 function bossesInPlay(game: GameState): BoardEntry[] {
+  // The Abominations of Army of the Dead are cards of the Zombie deck, each once on the board at most.
+  const aotd = (game.piles.aotd?.onBoard ?? []).flatMap((card): BoardEntry[] => {
+    const printed = CARDS_BY_ID.get(card);
+    return printed && 'zombie' in printed ? [{ key: `aotd:${card}`, kind: 'aotd', card, zombie: printed.zombie }] : [];
+  });
+  if (game.piles.aotd) return aotd;
   const { stage } = game.piles.trejo;
   // The Trejo of the board is not a boss of `Piles.bosses`: it comes after them and exists without any boss deck.
   const trejo: BoardEntry[] = stage === 'none' ? [] : [{ key: `trejo:${stage}`, kind: 'trejo', stage }];
@@ -942,8 +998,9 @@ function announcement(
   reveal: (cardId: string) => Reveal | undefined,
   trejoOutcome: (cardId: string) => TrejoChoice | undefined,
   spamCount: (cardId: string) => number,
+  idle: (cardId: string) => boolean,
 ): string {
-  const cardZones = zonesOf(drawn, cardEffect, zones);
+  const cardZones = tableZones(drawn, zones);
   const withZones = zones > 1 || drawn.length > 1;
   const indexes = sequence ? [drawn.length - 1] : drawn.map((_, index) => index);
   return indexes
@@ -951,8 +1008,8 @@ function announcement(
       const card = CARDS_BY_ID.get(drawn[index]);
       if (!card) return '';
       // The SPAMs set aside were drawn before the card: read first, each as its own card.
-      const labels = [...Array.from({ length: spamCount(card.id) }, () => spamLabel(t)), cardLabel(card, danger, t, reveal(card.id), trejoOutcome(card.id))];
-      return labels.map((label) => (withZones ? `${t('game.zone', { n: cardZones[index] })}: ${label}` : label)).join(' ');
+      const labels = [...Array.from({ length: spamCount(card.id) }, () => spamLabel(t)), cardLabel(card, danger, t, reveal(card.id), trejoOutcome(card.id), idle(card.id))];
+      return labels.map((label) => (withZones ? `${zoneName(cardZones[index], t)}: ${label}` : label)).join(' ');
     })
     .filter(Boolean)
     .join(' ');
@@ -986,15 +1043,15 @@ function OneAtATime(props: {
   const isLast = viewed?.kind === 'card' && viewed.index === drawn.length - 1;
   const slot = { width: props.width, aspectRatio: CARD_RATIO };
   // What each place is called: its zone, "Abomination" for one drawn by hand, "SPAM".
-  const nameOf = (place: TableSlot) => (place.kind === 'card' ? t('game.zone', { n: cardZones[place.index] }) : place.kind === 'manual' ? props.extraLabel : props.spamLabel);
-  const chipOf = (place: TableSlot) => (place.kind === 'card' ? String(cardZones[place.index]) : place.kind === 'manual' ? props.chipLabel : props.spamChip);
+  const nameOf = (place: TableSlot) => (place.kind === 'card' ? zoneName(cardZones[place.index], t) : place.kind === 'manual' ? props.extraLabel : props.spamLabel);
+  const chipOf = (place: TableSlot) => (place.kind === 'card' ? zoneChip(cardZones[place.index], t) : place.kind === 'manual' ? props.chipLabel : props.spamChip);
   return (
     <View style={{ width: props.column, alignItems: 'center' }}>
       {props.header > 0 && (
         <View style={[styles.sequenceHeader, { height: props.header, width: props.width }]}>
           <View style={styles.sequenceRow}>
             <Text style={[styles.zone, styles.sequenceTitle]} numberOfLines={1}>
-              {viewed?.kind === 'card' || !viewed ? t('game.zoneOf', { n: viewed ? cardZones[viewed.index] : 1, total: zones }) : viewed.kind === 'manual' ? nameOf(viewed) : props.spamChip}
+              {(viewed?.kind === 'card' && cardZones[viewed.index] === ZEUS_ZONE) ? zoneName(ZEUS_ZONE, t) : viewed?.kind === 'card' || !viewed ? t('game.zoneOf', { n: viewed ? cardZones[viewed.index] : 1, total: zones }) : viewed.kind === 'manual' ? nameOf(viewed) : props.spamChip}
             </Text>
             {slots.map((place, position) => (
               <Pressable
@@ -1013,9 +1070,9 @@ function OneAtATime(props: {
                 key={`pending-${index}`}
                 style={[styles.chip, styles.chipPending]}
                 accessible
-                accessibilityLabel={t('game.zonePending', { n: zone })}
+                accessibilityLabel={zone === ZEUS_ZONE ? t('aotd.zeusPending') : t('game.zonePending', { n: zone })}
               >
-                <Text style={styles.chipText}>{zone}</Text>
+                <Text style={styles.chipText}>{zoneChip(zone, t)}</Text>
               </View>
             ))}
           </View>

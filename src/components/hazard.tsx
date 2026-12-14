@@ -1,7 +1,7 @@
 import { memo, type ReactElement } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { CARD_COLORS, CLASSIC_COLORS, INVADER_COLORS, MARVEL_COLORS, NOLD_COLORS, WESTERN_COLORS } from '@/theme';
+import { AOTD_COLORS, CARD_COLORS, CLASSIC_COLORS, INVADER_COLORS, MARVEL_COLORS, NOLD_COLORS, WESTERN_COLORS } from '@/theme';
 import type { UniverseId } from '@/game/types';
 
 export const Hazard = memo(function Hazard({ universe, stripes }: { universe: UniverseId; stripes: number }) {
@@ -54,6 +54,13 @@ const BORDERS: Record<UniverseId, (stripes: number) => ReactElement> = {
       ))}
     </View>
   ),
+  aotd: (stripes) => (
+    <View style={styles.aotd} pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {Array.from({ length: stripes }, (_, index) => (
+        <View key={index} style={[styles.stripe, { backgroundColor: index % ALERT_EVERY === ALERT_EVERY - 1 ? AOTD_COLORS.hazardAlert : AOTD_COLORS.hazardStripe }]} />
+      ))}
+    </View>
+  ),
   modern: (stripes) => (
     <View style={styles.hazard}>
       {Array.from({ length: stripes }, (_, index) => <View key={index} style={styles.stripe} />)}
@@ -67,6 +74,7 @@ const styles = StyleSheet.create({
   western: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: WESTERN_COLORS.hazardBase },
   classic: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: CLASSIC_COLORS.hazardBase },
   nold: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: NOLD_COLORS.hazardBase },
+  aotd: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: AOTD_COLORS.hazardBase },
   comic: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: MARVEL_COLORS.hazardBase },
   scifi: { height: 18, flexDirection: 'row', overflow: 'hidden', backgroundColor: INVADER_COLORS.hazardBase },
   medieval: {

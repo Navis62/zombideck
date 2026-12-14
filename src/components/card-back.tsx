@@ -12,6 +12,7 @@ const CARD_BACKS: Record<UniverseId, number> = {
   marvelHero: require('../../assets/marvel/hero-mode/cards/back.jpg'),
   classic: require('../../assets/classic/cards/back-classic.jpg'),
   nold: require('../../assets/nold/cards/back.jpg'),
+  aotd: require('../../assets/aotd/cards/back.jpg'),
 };
 
 /** Card width the badge was drawn for; it scales with the card. */

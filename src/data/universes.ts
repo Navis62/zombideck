@@ -13,6 +13,7 @@ import type { BossRule, CardSet, ClassicZombie, DangerLevel, UniverseId, ZombieC
 import type { TranslationKey } from '../i18n/fr.ts';
 import { CLASSIC_SEASON_1, CLASSIC_SETS, type ClassicMix, mixClassicDeck } from './classic.ts';
 import { CARD_SETS } from './decks.ts';
+import { AOTD_SETS, ARMY_OF_THE_DEAD, ZEUS_ORDERS } from './aotd.ts';
 import { ABOMINATIONS, FANTASY_SETS } from './fantasy.ts';
 import { INVADER_SETS } from './invader.ts';
 import { MARVEL_HERO_SETS, MARVEL_ZOMBIE_SETS, MARVEL_ZOMBIES, X_MEN_RESISTANCE, trimTeamVsTeam } from './marvel.ts';
@@ -239,13 +240,28 @@ export const UNIVERSES: Readonly<Record<UniverseId, Universe>> = {
     heroes: ['noldFatty', 'noldBreaker', 'noldWalker'],
     bosses: null,
   },
+  aotd: {
+    id: 'aotd',
+    sets: AOTD_SETS,
+    optionalSets: AOTD_SETS.filter((set) => set.optional),
+    exclusiveCores: false,
+    defaultExpansions: [ARMY_OF_THE_DEAD],
+    deckParts: false,
+    tagline: 'menu.taglineAotd',
+    heroes: ['aotdAlpha', 'valentine', 'aotdShambler'],
+    bosses: null,
+  },
 };
 
 export type UpcomingUniverse = never;
 export const UPCOMING_UNIVERSES: readonly UpcomingUniverse[] = [];
 
 export const CARDS_BY_ID: ReadonlyMap<string, ZombieCard> = new Map(
-  Object.values(UNIVERSES).flatMap((universe) => universe.sets.flatMap((set) => set.cards.map((card) => [card.id, card] as const))),
+  [
+    ...Object.values(UNIVERSES).flatMap((universe) => universe.sets.flatMap((set) => set.cards.map((card) => [card.id, card] as const))),
+    // The Zeus Orders deck of Army of the Dead is no set: it is never switched off and never mixed with the Zombie deck.
+    ...ZEUS_ORDERS.map((card) => [card.id, card] as const),
+  ],
 );
 
 const idsOf = (universe: Universe): ReadonlySet<string> => new Set(universe.sets.flatMap((set) => set.cards.map((card) => card.id)));
@@ -258,6 +274,7 @@ const CARD_IDS: Readonly<Record<UniverseId, ReadonlySet<string>>> = {
   marvelHero: idsOf(UNIVERSES.marvelHero),
   classic: idsOf(UNIVERSES.classic),
   nold: idsOf(UNIVERSES.nold),
+  aotd: new Set([...idsOf(UNIVERSES.aotd), ...ZEUS_ORDERS.map((card) => card.id)]),
 };
 export const cardIdsOf = (universe: UniverseId): ReadonlySet<string> => CARD_IDS[universe];
 export const bossIdsOf = (universe: UniverseId): ReadonlySet<string> => UNIVERSES[universe].bosses?.ids ?? new Set();
@@ -301,6 +318,7 @@ export const bossTrigger: BossTrigger = (cardId, danger) => {
 export function callsAbomination(cardId: string, danger: DangerLevel): boolean {
   const card = CARDS_BY_ID.get(cardId);
   if (card?.kind === 'xenoAbomination') return true;
+  if (card?.kind === 'aotdAbomination') return card.counts[DANGER_LEVELS.indexOf(danger)] > 0;
   if (card?.kind === 'classicSpawn') {
     const level = card.levels[DANGER_LEVELS.indexOf(danger)];
     return !!level && CLASSIC_ABOMINATIONS.has(level.zombie);

@@ -200,6 +200,33 @@ export const NOLD_COLORS = {
   hazardAlert: '#c8202b',
 };
 
+/** Army of the Dead, as printed: neon tubes (pink titles, a tube per Danger Level) on black, over Las Vegas bokeh. */
+export const AOTD_COLORS = {
+  neon: '#ff3aa8',
+  zeusNeon: '#ff4a3a',
+  ink: '#ffffff',
+  box: 'rgba(8, 4, 14, 0.86)',
+  number: '#f3d4ea',
+  veil: 'rgba(8, 4, 14, 0.6)',
+  glow: 'rgba(255, 58, 168, 0.75)',
+  zeusGlow: 'rgba(255, 74, 58, 0.75)',
+  levels: { red: '#ff3b3b', orange: '#ff8a1e', yellow: '#ffe14a', blue: '#3fb8ff' } satisfies Record<DangerLevel, string>,
+  header: { background: '#1a0a24', text: '#ff3aa8' },
+  face: '#1a0a24',
+  panel: '#12071a',
+  idle: 'rgba(8, 4, 14, 0.82)',
+  hazardBase: '#0c0612',
+  hazardStripe: '#ff3aa8',
+  hazardAlert: '#2fe0e8',
+};
+
+export type AotdFonts = { title: string; count: string; text: string };
+
+export const aotdFonts = (language: Language): AotdFonts =>
+  CYRILLIC.includes(language)
+    ? { title: 'Play-Bold', count: 'Play-Bold', text: 'Play-Bold' }
+    : { title: 'Anton', count: 'Anton', text: 'BarlowCondensed-Bold' };
+
 export type NoldFonts = { title: string; count: string; text: string; bold: string };
 
 export const noldFonts = (language: Language): NoldFonts =>

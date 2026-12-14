@@ -10,6 +10,7 @@ import { modernTextSize } from '@/components/modern-text';
 import { SCROLL_TRACKING } from '@/components/scroll-guard';
 import { COUNT_LABEL_STRIP, WESTERN_PARTS } from '@/components/western-parts';
 import { ClassicFace, classicRule, classicSpoken, classicTitle } from '@/components/classic-face';
+import { AotdFace, aotdSpoken, aotdTitle } from '@/components/aotd-face';
 import { NoldFace, noldSpoken, noldTitle } from '@/components/nold-face';
 import { MarvelFace, marvelHasRuleBox, MarvelSidearmReminder, SIDEARM } from '@/components/marvel-face';
 import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
@@ -30,6 +31,7 @@ import {
   type InvaderCard,
   type InvaderXeno,
   type ClassicCard,
+  type AotdCard,
   type NoldCard,
   type MarvelCard,
   type NamedModernAbomination,
@@ -42,6 +44,7 @@ import {
   isFantasyCard,
   isInvaderCard,
   isClassicCard,
+  isAotdCard,
   isNoldCard,
   isMarvelCard,
   isWesternCard,
@@ -52,7 +55,7 @@ import {
   type ZombieType,
 } from '@/game/types';
 import type { Translate, TranslationKey } from '@/i18n/translations';
-import { CARD_COLORS, CLASSIC_COLORS, NOLD_COLORS, DANGER_COLORS, FANTASY_COLORS, INVADER_COLORS, MARVEL_COLORS, MODERN_COLORS, PRESSED, WESTERN_COLORS, fantasyFonts, invaderFonts, westernFonts } from '@/theme';
+import { AOTD_COLORS, CARD_COLORS, CLASSIC_COLORS, NOLD_COLORS, DANGER_COLORS, FANTASY_COLORS, INVADER_COLORS, MARVEL_COLORS, MODERN_COLORS, PRESSED, WESTERN_COLORS, fantasyFonts, invaderFonts, westernFonts } from '@/theme';
 
 // Printed top-down on the cards, red first.
 const PRINTED_LEVELS = [...DANGER_LEVELS].reverse();
@@ -302,11 +305,14 @@ export function CardFace({
   onFlip,
   zoomButton,
   trejoOutcome,
+  idle = false,
 }: {
   card: ZombieCard;
   danger: DangerLevel;
   width: number;
   reveal?: Reveal;
+  /** An Army of the Dead Abomination card drawn while its Abomination is on the board: nothing happens. */
+  idle?: boolean;
   /** A Trejo card on display: which of its three printed lines applies (unknown in the discard: all three read the same). */
   trejoOutcome?: TrejoChoice;
   side?: CardSide;
@@ -318,7 +324,7 @@ export function CardFace({
   const style = useMemo(() => ({ styles: makeStyles(scale), scale }), [scale]);
   return (
     <CardStyle.Provider value={style}>
-      <Card card={card} danger={danger} reveal={reveal} side={side} onFlip={onFlip} zoomButton={zoomButton} trejoOutcome={trejoOutcome} />
+      <Card card={card} danger={danger} reveal={reveal} side={side} onFlip={onFlip} zoomButton={zoomButton} trejoOutcome={trejoOutcome} idle={idle} />
     </CardStyle.Provider>
   );
 }
@@ -397,13 +403,14 @@ function withPowers(text: CardText, reveal: Reveal | undefined, t: Translate): C
 }
 
 /** Title, footer and what a screen reader says about the body of a card, at the given Danger Level. */
-function cardText(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: Reveal, trejoOutcome?: TrejoChoice): CardText {
+function cardText(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: Reveal, trejoOutcome?: TrejoChoice, idle = false): CardText {
   if (isFantasyCard(card)) return withReveal(fantasyText(card, danger, t), reveal, t, card.kind !== 'necromancer');
   if (isInvaderCard(card)) return invaderText(card, danger, t);
   if (isWesternCard(card)) return westernText(card, danger, t, reveal);
   if (isMarvelCard(card)) return marvelText(card, danger, t);
   if (isClassicCard(card)) return { title: classicTitle(card, t), footer: classicRule(card, t), spoken: classicSpoken(card, danger, t) };
   if (isNoldCard(card)) return { title: noldTitle(card, t), spoken: noldSpoken(card, danger, t) };
+  if (isAotdCard(card)) return { title: aotdTitle(card, t), spoken: aotdSpoken(card, danger, t, idle) };
   const level = t(`danger.${danger}`);
   switch (card.kind) {
     case 'trejo':
@@ -531,8 +538,8 @@ export const bossHasBack = (reveal: Reveal, t: Translate): boolean => {
 };
 
 /** The whole card as a screen reader says it, to announce a card as it is drawn. */
-export function cardLabel(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: Reveal, trejoOutcome?: TrejoChoice): string {
-  const { title, spoken, footer } = cardText(asRevealed(card, reveal), danger, t, reveal, trejoOutcome);
+export function cardLabel(card: ZombieCard, danger: DangerLevel, t: Translate, reveal?: Reveal, trejoOutcome?: TrejoChoice, idle = false): string {
+  const { title, spoken, footer } = cardText(asRevealed(card, reveal), danger, t, reveal, trejoOutcome, idle);
   return sentences([title, spoken, footer]);
 }
 
@@ -634,13 +641,19 @@ function NoldCardFace({ card, danger, text, zoomButton }: { card: NoldCard; dang
   return <NoldFace card={card} danger={danger} title={text.title} scale={scale} reader={readerProps(text, announced)} zoomButton={zoomButton} />;
 }
 
+function AotdCardFace({ card, danger, text, idle }: { card: AotdCard; danger: DangerLevel; text: CardText; idle: boolean }) {
+  const { scale } = useContext(CardStyle);
+  const announced = useContext(CardAnnounced);
+  return <AotdFace card={card} danger={danger} title={text.title} scale={scale} reader={readerProps(text, announced)} idle={idle} />;
+}
+
 const extraLine = (zombie: ExtraZombie | InvaderXeno | WesternActivated, at: DangerLevel, t: Translate) =>
   at === 'blue' ? t('card.extraNobody') : t(`zombie.${zombie}.all`);
 
-function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOutcome }: { card: ZombieCard; danger: DangerLevel; reveal?: Reveal; side: CardSide; onFlip?: () => void; zoomButton?: boolean; trejoOutcome?: TrejoChoice }) {
+function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOutcome, idle }: { card: ZombieCard; danger: DangerLevel; reveal?: Reveal; side: CardSide; onFlip?: () => void; zoomButton?: boolean; trejoOutcome?: TrejoChoice; idle: boolean }) {
   const { t } = useApp();
   const card = asRevealed(printed, reveal);
-  const text = cardText(card, danger, t, reveal, trejoOutcome);
+  const text = cardText(card, danger, t, reveal, trejoOutcome, idle);
   const footerOnFront = !cardHasBack(printed, danger, t, reveal);
 
   if (side === 'back') {
@@ -653,6 +666,7 @@ function Card({ card: printed, danger, reveal, side, onFlip, zoomButton, trejoOu
   if (isWesternCard(card)) return <WesternFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} />;
   if (isClassicCard(card)) return <ClassicCardFace card={card} danger={danger} text={text} ruleOnBack={!footerOnFront} />;
   if (isNoldCard(card)) return <NoldCardFace card={card} danger={danger} text={text} zoomButton={zoomButton} />;
+  if (isAotdCard(card)) return <AotdCardFace card={card} danger={danger} text={text} idle={idle} />;
 
   return <ModernCardFace card={card} danger={danger} text={text} reveal={reveal} footerOnFront={footerOnFront} zoomButton={zoomButton} trejoOutcome={trejoOutcome} />;
 }
@@ -1463,11 +1477,12 @@ function headerFor(card: ZombieCard): Colors {
   if (isWesternCard(card)) return WESTERN_COLORS.header;
   if (isClassicCard(card)) return CLASSIC_COLORS.header;
   if (isNoldCard(card)) return NOLD_COLORS.header;
+  if (isAotdCard(card)) return AOTD_COLORS.header;
   if (card.kind === 'extra') return MODERN_COLORS.extra;
   return card.kind === 'rush' || card.kind === 'trejoRush' ? MODERN_COLORS.rush : MODERN_COLORS.spawn;
 }
 
-const universeOf = (card: ZombieCard): UniverseId => (isFantasyCard(card) ? 'fantasy' : isInvaderCard(card) ? 'invader' : isWesternCard(card) ? 'western' : isClassicCard(card) ? 'classic' : isNoldCard(card) ? 'nold' : isMarvelCard(card) ? MARVEL_UNIVERSE[marvelModeOf(card)] : 'modern');
+const universeOf = (card: ZombieCard): UniverseId => (isFantasyCard(card) ? 'fantasy' : isInvaderCard(card) ? 'invader' : isWesternCard(card) ? 'western' : isClassicCard(card) ? 'classic' : isNoldCard(card) ? 'nold' : isAotdCard(card) ? 'aotd' : isMarvelCard(card) ? MARVEL_UNIVERSE[marvelModeOf(card)] : 'modern');
 const MARVEL_UNIVERSE = { zombie: 'marvelZombie', hero: 'marvelHero' } as const;
 
 const SIDE_PANEL: Record<UniverseId, { frame: string; box: string; ink: string }> = {
@@ -1479,6 +1494,7 @@ const SIDE_PANEL: Record<UniverseId, { frame: string; box: string; ink: string }
   marvelHero: { frame: MARVEL_COLORS.hero.header.background, box: MARVEL_COLORS.ruleBox, ink: MARVEL_COLORS.ruleInk },
   classic: { frame: CLASSIC_COLORS.panel, box: CLASSIC_COLORS.label, ink: CLASSIC_COLORS.ink },
   nold: { frame: NOLD_COLORS.panel, box: NOLD_COLORS.box, ink: NOLD_COLORS.ink },
+  aotd: { frame: AOTD_COLORS.panel, box: AOTD_COLORS.box, ink: AOTD_COLORS.ink },
 };
 
 // When a printed Abomination or Necromancer was swapped for a named boss, says why: "Tainted Abomination → Siege Breaker".
@@ -1558,6 +1574,7 @@ const BOSS_LOOK: Record<UniverseId, { header: { background: string; text: string
   marvelHero: { header: MARVEL_COLORS.hero.header, face: MARVEL_COLORS.hero.face },
   classic: { header: CLASSIC_COLORS.header, face: CLASSIC_COLORS.face },
   nold: { header: NOLD_COLORS.header, face: NOLD_COLORS.face },
+  aotd: { header: AOTD_COLORS.header, face: AOTD_COLORS.face },
 };
 
 const feedsHorde = (card: FantasyCard, level: FantasyLevel) =>

@@ -33,7 +33,7 @@ export type RushZombie =
 export type ExtraZombie = 'walker' | 'runner' | 'fatty' | 'skinnerWalker' | 'skinnerRunner' | 'skinnerFatty';
 export type DangerLevel = 'blue' | 'yellow' | 'orange' | 'red';
 
-export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero' | 'classic' | 'nold';
+export type UniverseId = 'modern' | 'fantasy' | 'invader' | 'western' | 'marvelZombie' | 'marvelHero' | 'classic' | 'nold' | 'aotd';
 
 export type NamedModernAbomination =
   | 'hobomination'
@@ -501,7 +501,23 @@ export type NoldCard =
   /** No Ghoul spawns: Barricades and Doors open in every Zone with Ghouls of this type on Red, Orange and Yellow; nothing on Blue. */
   | (NoldBase & { kind: 'noldBarricade'; zombie: NoldGhoul });
 
-export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard | ClassicCard | NoldCard;
+/** The zombies of Army of the Dead that spawn by count. */
+export type AotdZombie = 'aotdShambler' | 'aotdAlpha';
+/** The Abominations of Army of the Dead with a card in the Zombie deck (Zeus comes from the Zeus Spawn Zone). */
+export type AotdAbomination = 'valentine' | 'queen';
+/** What a Zeus Orders card makes its zombies do once spawned. */
+export type ZeusOrder = { kind: 'activate'; times: 1 | 2 | 3 } | { kind: 'besideNoise' } | { kind: 'atSleepers' } | { kind: 'none' };
+
+type AotdBase = { id: string; setId: string };
+/** Zombie card ids are `<setId>-<printed number on 3 digits>`, #001 to #018; Zeus Orders are not numbered (see `aotd.ts`). */
+export type AotdCard =
+  | (AotdBase & { kind: 'aotdSpawn'; zombie: AotdZombie; counts: SpawnCounts })
+  /** Spawns its Abomination, which no other card brings: a 0 at the current Danger Level spawns nothing. */
+  | (AotdBase & { kind: 'aotdAbomination'; zombie: AotdAbomination; counts: SpawnCounts })
+  /** Drawn for the Zeus Spawn Zone while Zeus is not on the board; the same at every Danger Level. */
+  | (AotdBase & { kind: 'zeusOrder'; zombie: AotdZombie; count: number; order: ZeusOrder });
+
+export type ZombieCard = ModernCard | FantasyCard | InvaderCard | WesternCard | MarvelCard | ClassicCard | NoldCard | AotdCard;
 
 const FANTASY_KINDS: ReadonlySet<ZombieCard['kind']> = new Set([
   'levels',
@@ -534,6 +550,9 @@ export const isClassicCard = (card: ZombieCard): card is ClassicCard => card.kin
 
 const NOLD_KINDS: ReadonlySet<ZombieCard['kind']> = new Set(['noldSpawn', 'noldRelative', 'noldBarricade']);
 export const isNoldCard = (card: ZombieCard): card is NoldCard => NOLD_KINDS.has(card.kind);
+
+const AOTD_KINDS: ReadonlySet<ZombieCard['kind']> = new Set(['aotdSpawn', 'aotdAbomination', 'zeusOrder']);
+export const isAotdCard = (card: ZombieCard): card is AotdCard => AOTD_KINDS.has(card.kind);
 
 export type CardSet = {
   id: string;
@@ -620,6 +639,23 @@ export type Piles = {
   bosses: BossPiles | null;
   /** Trejo of the board and what each Trejo card on display resolved to. */
   trejo: TrejoPiles;
+  /** Army of the Dead only: absent in the other universes, so their saves keep their shape. */
+  aotd?: AotdPiles;
+};
+
+/**
+ * Army of the Dead: the Zeus Orders deck of the Zeus Spawn Zone and the Abominations of the Zombie deck. A killed
+ * Abomination's card leaves the game (rulebook p.17); no Abomination spawns twice in a mission.
+ */
+export type AotdPiles = {
+  /** The Zeus Orders deck while the mission's Zeus Spawn Zone is on the board; `null` without one, or once Zeus is placed. */
+  zeus: { draw: string[]; discard: string[] } | null;
+  /** Abomination cards whose Abomination is on the board, by card id. */
+  onBoard: string[];
+  /** Abomination cards of `drawn` that found their Abomination already on the board: nothing happens. */
+  idle: string[];
+  /** Abomination cards whose Abomination was killed: out of every pile. */
+  gone: string[];
 };
 
 export type GameState = {

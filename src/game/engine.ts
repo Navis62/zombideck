@@ -1,4 +1,5 @@
 import type {
+  AotdPiles,
   BoardBoss,
   BossDeck,
   BossKind,
@@ -21,7 +22,7 @@ export type Rng = () => number;
 
 export const DANGER_LEVELS: readonly DangerLevel[] = ['blue', 'yellow', 'orange', 'red'];
 // In the order of the carousel: the 1st edition, then the 2nd edition universes.
-export const UNIVERSE_IDS: readonly UniverseId[] = ['classic', 'modern', 'fantasy', 'invader', 'western', 'marvelZombie', 'marvelHero', 'nold'];
+export const UNIVERSE_IDS: readonly UniverseId[] = ['classic', 'modern', 'fantasy', 'invader', 'western', 'marvelZombie', 'marvelHero', 'nold', 'aotd'];
 
 export const gameKey = (universe: UniverseId) => `zombideck.game.${universe}`;
 export const MAX_UNDO = 20;
@@ -829,7 +830,17 @@ export function isValidSave(
 function isValidPiles(piles: Piles | null | undefined, knownCardIds: ReadonlySet<string>): boolean {
   if (!piles || !Array.isArray(piles.draw) || !Array.isArray(piles.discard) || !Array.isArray(piles.drawn)) return false;
   if (!isValidTrejo(piles.trejo, piles.drawn)) return false;
+  if (piles.aotd !== undefined && !isValidAotd(piles.aotd, knownCardIds)) return false;
   return [...piles.draw, ...piles.discard, ...piles.drawn].every((id) => knownCardIds.has(id));
+}
+
+/** Army of the Dead: the Zeus Orders deck (none without a Zeus Spawn Zone) and its Abominations, all known cards. */
+function isValidAotd(aotd: AotdPiles, knownCardIds: ReadonlySet<string>): boolean {
+  if (!aotd || typeof aotd !== 'object' || !isStrings(aotd.onBoard) || !isStrings(aotd.idle) || !isStrings(aotd.gone)) return false;
+  if (aotd.zeus !== null && !isBossDeck(aotd.zeus)) return false;
+  const ids = [...aotd.onBoard, ...aotd.idle, ...aotd.gone, ...(aotd.zeus ? [...aotd.zeus.draw, ...aotd.zeus.discard] : [])];
+  // A killed Abomination is no longer on the board.
+  return ids.every((id) => knownCardIds.has(id)) && !aotd.gone.some((id) => aotd.onBoard.includes(id));
 }
 
 const TREJO_STAGES: readonly string[] = ['none', 'walker', 'abomination'];

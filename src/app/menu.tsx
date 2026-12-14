@@ -7,7 +7,9 @@ import { AppBackground } from '@/components/app-background';
 import { Hazard } from '@/components/hazard';
 import { UNIVERSE_PORTRAITS } from '@/components/universe-portrait';
 import { ZombieFigure } from '@/components/zombie-art';
+import { AOTD_RULES } from '@/data/aotd';
 import { abominationShare, switchableSets, tailorDeck, UNIVERSES } from '@/data/universes';
+import { startAotd } from '@/game/aotd';
 import { activeSetIds, ALL_PARTS, newGame, selectCards } from '@/game/engine';
 import { askForReviewIfDue } from '@/game/review';
 import { useApp } from '@/game/store';
@@ -52,7 +54,9 @@ export default function MenuScreen() {
       setConfirming(true);
       return;
     }
-    setGame(() => newGame(sets, setIds, parts, Math.random, game?.zones, universe, tailor));
+    const fresh = newGame(sets, setIds, parts, Math.random, game?.zones, universe, tailor);
+    // Army of the Dead: a new mission has its Zeus Spawn Zone, and so its Zeus Orders deck.
+    setGame(() => (universe === 'aotd' ? startAotd(fresh, AOTD_RULES) : fresh));
     setConfirming(false);
     router.push('/game');
   };

@@ -11,6 +11,7 @@ const SHIELD_SQUAD = require('../../assets/marvel/backgrounds/zombie-mode.jpg');
 const INFECTED_STREET = require('../../assets/marvel/backgrounds/hero-mode.jpg');
 const RED_CITY = require('../../assets/classic/backgrounds/red-city.jpg');
 const NIGHT_FIELD = require('../../assets/nold/backgrounds/night-field.jpg');
+const NEON_STRIP = require('../../assets/aotd/backgrounds/neon-strip.jpg');
 
 const SCENERY: Record<UniverseId, number> = {
   modern: RUINED_CITY,
@@ -21,6 +22,7 @@ const SCENERY: Record<UniverseId, number> = {
   marvelHero: INFECTED_STREET,
   classic: RED_CITY,
   nold: NIGHT_FIELD,
+  aotd: NEON_STRIP,
 };
 
 /** Crossfade between sceneries: long enough to read as a dissolve, short enough not to lag behind the swipe. */

@@ -72,6 +72,11 @@ const PLAYABLE: Record<UniverseId, Omit<Extract<Slide, { kind: 'playable' }>, 'k
     detail: 'universe.noldGame',
     art: require('../../assets/nold/backgrounds/night-field.jpg'),
   },
+  aotd: {
+    name: 'universe.aotd',
+    detail: 'universe.aotdGame',
+    art: require('../../assets/aotd/backgrounds/neon-strip.jpg'),
+  },
 };
 
 const UPCOMING: Record<UpcomingUniverse, TranslationKey> = {};

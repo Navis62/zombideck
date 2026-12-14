@@ -7,10 +7,12 @@ import { CLASSIC_MIXES, type ClassicMix, parseClassicMix } from '../data/classic
 import { variantFor } from '../data/card-number.ts';
 import { CARD_SETS, OPTIONAL_SETS } from '../data/decks.ts';
 import { BOSS_RULE_IDS, BOSSES_WITHOUT_RULE, FANTASY_SETS } from '../data/fantasy.ts';
+import { AOTD_RULES, AOTD_SETS, ZEUS_ORDERS } from '../data/aotd.ts';
 import { NOLD_SETS } from '../data/nold.ts';
 import { MARVEL_HERO_SETS, MARVEL_ZOMBIE_SETS, marvelModeOf } from '../data/marvel.ts';
 import { WESTERN_SETS } from '../data/western.ts';
 import { en } from '../i18n/en.ts';
+import { drawAotd, killAotd, reshuffleAotd, setAotdDanger, setZeusZone, startAotd } from './aotd.ts';
 import { entryPosition, slotOf, slotPosition, tableSlots } from './table.ts';
 import { type Boss, DEFAULT_THREAT, FANTASY_BOSS_IDS, MODERN_ABOMINATIONS, MODERN_BOSS_IDS, parseThreat, WESTERN_ABOMINATIONS, WESTERN_BOSS_IDS, WESTERN_BOSS_RULES, presentSetIds, tailorFantasyDeck, tailorModernDeck, tailorWesternDeck, type Threat } from '../data/threat.ts';
 import { abominationShare, allExpansions, tailorDeck, bossCopiesOf, bossIdsOf, bossTrigger as fantasyBossTrigger, CARDS_BY_ID, cardEffect, cardIdsOf, isTrejoCard, noExpansions, switchableSets, UNIVERSES, withCoreBox, withExclusiveMode } from '../data/universes.ts';
@@ -814,7 +816,8 @@ test('Invader expansion counts are listed Blue, Yellow, Orange, Red, and only th
 });
 
 test('card ids are unique across every universe', () => {
-  const ids = Object.values(UNIVERSES).flatMap((universe) => universe.sets.flatMap((set) => set.cards.map((card) => card.id)));
+  // The Zeus Orders of Army of the Dead are cards of no set.
+  const ids = [...Object.values(UNIVERSES).flatMap((universe) => universe.sets.flatMap((set) => set.cards.map((card) => card.id))), ...ZEUS_ORDERS.map((card) => card.id)];
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(CARDS_BY_ID.size, ids.length);
 });
@@ -3549,4 +3552,129 @@ test('the ratio of every Night of the Living Dead figure is that of its PNG', ()
     const header = readFileSync(new URL(path, file));
     assert.ok(Math.abs(header.readUInt32BE(16) / header.readUInt32BE(20) - Number(ratio)) < 0.002, `${path}: ratio ${ratio}`);
   }
+});
+
+// Army of the Dead: A Zombicide Game, read on the printed cards (unboxing videos; rulebook p.15, 17, 22 and 23).
+test('the Army of the Dead deck holds its 18 printed Zombie cards, numbered without a gap', () => {
+  const cards = AOTD_SETS.flatMap((set) => set.cards);
+  assert.deepEqual(cards.map((card) => card.id), Array.from({ length: 18 }, (_, i) => `aotd-${String(i + 1).padStart(3, '0')}`));
+  const count = (kind: string, zombie: string) => cards.filter((card) => card.kind === kind && 'zombie' in card && card.zombie === zombie).length;
+  // 10 Shambler and 6 Alpha cards, then Valentine (#017) and the Queen (#018).
+  assert.deepEqual([count('aotdSpawn', 'aotdShambler'), count('aotdSpawn', 'aotdAlpha'), count('aotdAbomination', 'valentine'), count('aotdAbomination', 'queen')], [10, 6, 1, 1]);
+  // Valentine spawns from Yellow, the Queen from Orange.
+  assert.deepEqual(DANGER_LEVELS.map((danger) => abominationShare(cards.map((card) => card.id), danger).count), [0, 1, 2, 2]);
+});
+
+test('the Zeus Orders deck holds its 10 cards, kept out of the Zombie deck', () => {
+  assert.deepEqual(ZEUS_ORDERS.map((card) => (card.kind === 'zeusOrder' ? `${card.zombie}:${card.count}:${card.order.kind}` : '')), [
+    'aotdShambler:4:activate', 'aotdShambler:4:activate', 'aotdShambler:2:activate', 'aotdShambler:2:activate',
+    'aotdAlpha:2:activate', 'aotdAlpha:2:activate', 'aotdAlpha:1:besideNoise', 'aotdAlpha:2:besideNoise',
+    'aotdAlpha:2:atSleepers', 'aotdAlpha:4:none',
+  ]);
+  const aotd = UNIVERSES.aotd;
+  assert.equal(selectCards(aotd.sets, aotd.defaultExpansions).length, 18);
+  for (const card of ZEUS_ORDERS) {
+    assert.equal(CARDS_BY_ID.get(card.id), card);
+    assert.ok(cardIdsOf('aotd').has(card.id));
+  }
+});
+
+// A small Army of the Dead game: the 18 cards in print order (rng 0.999 keeps the order), with its Zeus Orders deck.
+const keepOrder = () => 0.999;
+const aotdGame = (zones = 1, zeusZone = true) => startAotd(newGame(AOTD_SETS, ['aotd'], ALL_PARTS, keepOrder, zones, 'aotd'), AOTD_RULES, zeusZone, keepOrder);
+const allZones = (state: GameState) => drawCards(state, cardEffect, keepOrder);
+const nextZone = (state: GameState) => drawNextCard(state, cardEffect, keepOrder);
+const withDraw = (state: GameState, draw: string[]): GameState => ({ ...state, piles: { ...state.piles, draw } });
+
+test('an Army of the Dead step deals the Zeus Orders card after the zones, then sends it to its own discard', () => {
+  let state = aotdGame(2);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-001', 'aotd-002', 'aotdZeus-001']);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-003', 'aotd-004', 'aotdZeus-002']);
+  assert.deepEqual(state.piles.discard, ['aotd-001', 'aotd-002']);
+  assert.deepEqual(state.piles.aotd?.zeus, { draw: ZEUS_ORDERS.slice(2).map((card) => card.id), discard: ['aotdZeus-001'] });
+  // Undone in one go, the Zeus card with the zones.
+  assert.deepEqual(undo(state).piles.drawn, ['aotd-001', 'aotd-002', 'aotdZeus-001']);
+});
+
+test('one zone at a time, the Zeus Orders card comes on its own tap once every zone has its card', () => {
+  let state = aotdGame(2);
+  state = drawAotd(state, nextZone, true, AOTD_RULES, keepOrder);
+  state = drawAotd(state, nextZone, true, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-001', 'aotd-002']);
+  state = drawAotd(state, nextZone, true, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-001', 'aotd-002', 'aotdZeus-001']);
+  state = drawAotd(state, nextZone, true, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-003']);
+  assert.deepEqual(state.piles.discard, ['aotd-001', 'aotd-002']);
+  assert.deepEqual(state.piles.aotd?.zeus?.discard, ['aotdZeus-001']);
+});
+
+test('without a Zeus Spawn Zone, no Zeus Orders card is dealt', () => {
+  let state = aotdGame(1, false);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-001']);
+  state = setZeusZone(state, true, AOTD_RULES, keepOrder);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-002', 'aotdZeus-001']);
+  state = setZeusZone(state, false, AOTD_RULES, keepOrder);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-003']);
+});
+
+test('an Army of the Dead Abomination spawns once; drawn again while on the board, nothing happens', () => {
+  let state: GameState = { ...withDraw(aotdGame(1, false), ['aotd-017', 'aotd-001', 'aotd-017']), danger: 'yellow' };
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.aotd?.onBoard, ['aotd-017']);
+  assert.deepEqual(state.piles.aotd?.idle, []);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-017']);
+  assert.deepEqual(state.piles.aotd?.onBoard, ['aotd-017']);
+  assert.deepEqual(state.piles.aotd?.idle, ['aotd-017']);
+});
+
+test('an Army of the Dead Abomination card printing 0 at the Danger Level spawns nothing, until the level rises', () => {
+  let state = withDraw(aotdGame(1, false), ['aotd-018']);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.aotd?.onBoard, []);
+  state = setAotdDanger(state, 'orange', AOTD_RULES);
+  assert.deepEqual(state.piles.aotd?.onBoard, ['aotd-018']);
+  state = setAotdDanger(state, 'yellow', AOTD_RULES);
+  assert.deepEqual(state.piles.aotd?.onBoard, []);
+});
+
+test('a killed Army of the Dead Abomination leaves the game; killing the Queen ends the Zeus Spawn Zone', () => {
+  let state: GameState = { ...withDraw(aotdGame(1), ['aotd-018', 'aotd-001', 'aotd-002']), danger: 'red' };
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.aotd?.onBoard, ['aotd-018']);
+  state = killAotd(state, 'aotd-018', AOTD_RULES);
+  assert.deepEqual(state.piles.aotd?.onBoard, []);
+  assert.deepEqual(state.piles.aotd?.gone, ['aotd-018']);
+  assert.equal(state.piles.aotd?.zeus, null);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  state = drawAotd(state, allZones, false, AOTD_RULES, keepOrder);
+  assert.deepEqual(state.piles.drawn, ['aotd-002']);
+  assert.ok(![...state.piles.draw, ...state.piles.discard].includes('aotd-018'));
+  assert.ok(isValidSave(state, cardIdsOf));
+  // Undo brings the Queen and the Zeus Spawn Zone back.
+  assert.notEqual(undo(undo(undo(state))).piles.aotd?.zeus, null);
+  // Reshuffling everything brings the killed Abominations back into the deck.
+  state = reshuffleAotd(state, (from) => reshuffleAll(from, keepOrder), AOTD_RULES, keepOrder);
+  assert.equal(state.piles.draw.length, 3);
+  assert.ok(state.piles.draw.includes('aotd-018'));
+  assert.deepEqual(state.piles.aotd?.gone, []);
+});
+
+test('an Army of the Dead save is rejected when its Zeus Orders or Abominations are not right', () => {
+  const state = drawAotd(aotdGame(2), allZones, false, AOTD_RULES, keepOrder);
+  assert.ok(isValidSave(state, cardIdsOf));
+  assert.ok(isValidSave(JSON.parse(JSON.stringify(state)), cardIdsOf));
+  const broken = (aotd: unknown) => ({ ...state, piles: { ...state.piles, aotd } });
+  assert.equal(isValidSave(broken({ ...state.piles.aotd, zeus: { draw: ['nold-001'], discard: [] } }), cardIdsOf), false);
+  assert.equal(isValidSave(broken({ ...state.piles.aotd, onBoard: 'aotd-017' }), cardIdsOf), false);
+  assert.equal(isValidSave(broken({ ...state.piles.aotd, onBoard: ['aotd-017'], gone: ['aotd-017'] }), cardIdsOf), false);
+  // A Zeus card only belongs to an Army of the Dead game.
+  assert.equal(isValidSave({ ...state, universe: 'nold' }, cardIdsOf), false);
 });
