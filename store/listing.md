@@ -441,84 +441,74 @@ Fanouškovský, neoficiální projekt. Zombicide je ochranná známka společnos
 
 ## Release notes (What's new)
 
-Play Console, 500 characters per language. Release name: `1.7.1` (the next store build; an OTA shows no release notes).
+Play Console, 500 characters per language. Release name: `1.7.2` (the next store build; an OTA shows no release notes).
 
 <en-US>
-New: the Army of the Dead universe!
-• The 18 Zombie cards of Army of the Dead: A Zombicide Game: Shamblers, Alphas, Valentine and the Queen, drawn like the printed ones
-• The Zeus Orders deck, dealt after the spawn zones
-• Abominations stay on the board until you kill them; killing the Queen brings Zeus
-• New “Cards of the deck” screen in each universe’s menu: take single cards out of the deck
+New: Zombie Deck also plays in a browser! Friends on iPhone or iPad can add it to their home screen: zombiedeck.pages.dev
+• Sci-Fi: the Xenos show their own colours on the cards, and the Tank stands on the ship wall on the universe tile
+• Army of the Dead: the Queen takes the centre of the universe tile
+• Cards of the deck: no more column running off the screen as it opens
 </en-US>
 
 <fr-FR>
-Nouveau : l’univers Army of the Dead !
-• Les 18 cartes Zombie de Army of the Dead : un jeu Zombicide : Boiteux, Alphas, Valentine et la Reine, dessinées comme les imprimées
-• Le paquet des Ordres de Zeus, distribué après les zones d’invasion
-• Les Abominations restent sur le plateau jusqu’à ce que vous les tuiez ; tuer la Reine fait venir Zeus
-• Nouvel écran « Cartes du paquet » dans le menu de chaque univers : retirez des cartes une à une du paquet
+Nouveau : Zombie Deck se joue aussi dans un navigateur ! Vos amis sur iPhone ou iPad peuvent l’ajouter à leur écran d’accueil : zombiedeck.pages.dev
+• Science-fiction : les Xénos gardent leurs vraies couleurs sur les cartes, et le Tank se tient devant le mur du vaisseau sur la tuile de l’univers
+• Army of the Dead : la Reine prend le centre de la tuile de l’univers
+• Cartes du paquet : plus de colonne qui déborde de l’écran à l’ouverture
 </fr-FR>
 
 <de-DE>
-Neu: das Universum Army of the Dead!
-• Die 18 Zombiekarten von Army of the Dead: Ein Zombicide-Spiel: Shamblers, Alphas, Valentine und The Queen, wie die gedruckten
-• Der Stapel der Zeus-Befehle, nach den Spawnzonen gezogen
-• Monstren bleiben auf dem Spielplan, bis ihr sie tötet; wer The Queen tötet, holt Zeus
-• Neuer Bildschirm „Karten des Stapels“ im Menü jedes Universums: einzelne Karten aus dem Stapel nehmen
+Neu: Zombie Deck läuft auch im Browser! Freunde mit iPhone oder iPad können es zum Home-Bildschirm hinzufügen: zombiedeck.pages.dev
+• Sci-Fi: Die Xenos zeigen auf den Karten ihre eigenen Farben, und der Tank steht auf der Universumskachel vor der Schiffswand
+• Army of the Dead: The Queen steht in der Mitte der Universumskachel
+• Karten des Stapels: Beim Öffnen ragt keine Spalte mehr über den Bildschirm hinaus
 </de-DE>
 
 <es-ES>
-Novedad: ¡el universo Army of the Dead!
-• Las 18 cartas de Zombi de Army of the Dead: un juego de Zombicide: Renqueantes, Alfas, Valentine y la Reina, como las impresas
-• El mazo de Órdenes de Zeus, que se roba después de las zonas de aparición
-• Las Abominaciones siguen en el tablero hasta que las matáis; matar a la Reina trae a Zeus
-• Nueva pantalla «Cartas del mazo» en el menú de cada universo: quita cartas una a una del mazo
+Novedad: ¡Zombie Deck también funciona en el navegador! Tus amigos con iPhone o iPad pueden añadirlo a su pantalla de inicio: zombiedeck.pages.dev
+• Ciencia ficción: los Xenos muestran sus propios colores en las cartas, y el Tanque está ante el muro de la nave en la ficha del universo
+• Army of the Dead: la Reina ocupa el centro de la ficha del universo
+• Cartas del mazo: ya no se sale ninguna columna de la pantalla al abrirla
 </es-ES>
 
 <it-IT>
-Novità: l’universo Army of the Dead!
-• Le 18 carte Zombie di Army of the Dead: un gioco di Zombicide: Shambler, Alpha, Valentine e la Regina, come quelle stampate
-• Il mazzo Ordini di Zeus, pescato dopo le zone di generazione
-• Gli Abomini restano sul tabellone finché non li uccidete; uccidere la Regina fa arrivare Zeus
-• Nuova schermata «Carte del mazzo» nel menu di ogni universo: togli singole carte dal mazzo
+Novità: Zombie Deck funziona anche nel browser! Gli amici con iPhone o iPad possono aggiungerlo alla schermata Home: zombiedeck.pages.dev
+• Fantascienza: gli Xeno mostrano i loro colori sulle carte, e il Tank sta davanti alla parete della nave nel riquadro dell’universo
+• Army of the Dead: la Regina prende il centro del riquadro dell’universo
+• Carte del mazzo: nessuna colonna esce più dallo schermo all’apertura
 </it-IT>
 
 <pl-PL>
-Nowość: świat Army of the Dead!
-• 18 kart Zombie z Army of the Dead: gra z serii Zombicide: Szuracze, Alfy, Valentine i Królowa, jak drukowane
-• Talia Rozkazów Zeusa, dobierana po strefach namnażania
-• Abominacje zostają na planszy, dopóki ich nie zabijecie; zabicie Królowej sprowadza Zeusa
-• Nowy ekran „Karty talii” w menu każdego świata: wyjmuj pojedyncze karty z talii
+Nowość: Zombie Deck działa też w przeglądarce! Znajomi z iPhone’em lub iPadem mogą dodać go do ekranu początkowego: zombiedeck.pages.dev
+• Sci-fi: Ksenomorfy mają na kartach własne kolory, a Czołg stoi przed ścianą statku na kafelku świata
+• Army of the Dead: Królowa stoi na środku kafelka świata
+• Karty talii: przy otwieraniu żadna kolumna nie wychodzi już poza ekran
 </pl-PL>
 
 <pt-BR>
-Novidade: o universo Army of the Dead!
-• As 18 cartas de Zumbi de Army of the Dead: Um Jogo Zombicide: Shamblers, Alphas, Valentine e The Queen, como as impressas
-• O baralho de Ordens de Zeus, comprado depois das zonas de geração
-• As Abominações ficam no tabuleiro até vocês as matarem; matar The Queen traz Zeus
-• Nova tela “Cartas do baralho” no menu de cada universo: retire cartas uma a uma do baralho
+Novidade: o Zombie Deck também roda no navegador! Amigos com iPhone ou iPad podem adicioná-lo à tela de início: zombiedeck.pages.dev
+• Ficção científica: os Xenos mostram as próprias cores nas cartas, e o Tanque fica diante da parede da nave no quadro do universo
+• Army of the Dead: The Queen fica no centro do quadro do universo
+• Cartas do baralho: nenhuma coluna sai mais da tela ao abrir
 </pt-BR>
 
 <ru-RU>
-Новое: мир Army of the Dead!
-• 18 карт зомби из Army of the Dead: игра Zombicide: Shamblers, Alphas, Valentine и The Queen, как печатные
-• Колода приказов Зевса, берётся после зон появления
-• Отродья остаются на поле, пока вы их не убьёте; убийство The Queen приводит Зевса
-• Новый экран «Карты колоды» в меню каждого мира: убирайте отдельные карты из колоды
+Новое: Zombie Deck работает и в браузере! Друзья с iPhone или iPad могут добавить его на экран «Домой»: zombiedeck.pages.dev
+• Научная фантастика: ксеноморфы на картах в своих настоящих цветах, а Танк стоит у стены корабля на плитке мира
+• Army of the Dead: The Queen в центре плитки мира
+• Карты колоды: при открытии ни один столбец больше не выходит за экран
 </ru-RU>
 
 <uk>
-Нове: світ Army of the Dead!
-• 18 карт зомбі з Army of the Dead: гра Zombicide: Shamblers, Alphas, Valentine і The Queen, як друковані
-• Колода наказів Зевса, береться після зон появи
-• Потвори лишаються на полі, доки ви їх не вб’єте; убивство The Queen приводить Зевса
-• Новий екран «Карти колоди» в меню кожного світу: прибирайте окремі карти з колоди
+Нове: Zombie Deck працює і в браузері! Друзі з iPhone або iPad можуть додати його на початковий екран: zombiedeck.pages.dev
+• Наукова фантастика: ксеноморфи на картах у своїх справжніх кольорах, а Танк стоїть біля стіни корабля на плитці світу
+• Army of the Dead: The Queen у центрі плитки світу
+• Карти колоди: під час відкриття жоден стовпець більше не виходить за екран
 </uk>
 
 <cs-CZ>
-Novinka: svět Army of the Dead!
-• 18 karet zombií z Army of the Dead: hra Zombicide: Shamblers, Alphas, Valentine a The Queen, jako ty tištěné
-• Balíček Diových rozkazů, tažený po zónách zjevení
-• Zrůdy zůstávají na herním plánu, dokud je nezabijete; zabití The Queen přivede Dia
-• Nová obrazovka „Karty balíčku“ v nabídce každého světa: odeberte jednotlivé karty z balíčku
+Novinka: Zombie Deck běží i v prohlížeči! Přátelé s iPhonem nebo iPadem si ho můžou přidat na plochu: zombiedeck.pages.dev
+• Sci-fi: Xenové mají na kartách své skutečné barvy a Tank stojí na dlaždici světa před stěnou lodi
+• Army of the Dead: The Queen je uprostřed dlaždice světa
+• Karty balíčku: při otevření už žádný sloupec nepřesahuje obrazovku
 </cs-CZ>
