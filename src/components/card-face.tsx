@@ -13,7 +13,7 @@ import { ClassicFace, classicRule, classicSpoken, classicTitle } from '@/compone
 import { AotdFace, aotdSpoken, aotdTitle } from '@/components/aotd-face';
 import { NoldFace, noldSpoken, noldTitle } from '@/components/nold-face';
 import { MarvelFace, marvelHasRuleBox, MarvelSidearmReminder, SIDEARM } from '@/components/marvel-face';
-import { type ArtSubject, artSubject, isInvaderCutout, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
+import { type ArtSubject, artSubject, npcWalkerArt, WESTERN_BACKDROP, westernCardArt, westernWhiteBruteArt, westernWindow, ZombieFigure } from '@/components/zombie-art';
 import { marvelModeOf } from '@/data/marvel';
 import { ABOMINATIONS, BOSS_RULE_IDS, type BossRuleId, NAMED_NECROMANCERS, NAMED_ZOMBIES, PLAIN_RULE_NECROMANCERS } from '@/data/fantasy';
 import { type BossName, isBossName, isModernAbomination, isWesternAbomination } from '@/data/threat';
@@ -150,8 +150,6 @@ const INVADER_RULE_INSET = '4%';
 // Keeps the bevel of the white tab visible.
 const INVADER_TAB_TINT_OPACITY = 0.76;
 const INVADER_TAB_DIM_OPACITY = 0.85;
-const INVADER_BACKDROP_OPACITY = 0.88;
-const INVADER_ART_VEIL_OPACITY = 0.4;
 const FANTASY_STAMP = { width: '26%', margin: '2%', right: '1.5%', cellRight: '25%' } as const;
 const INVADER_COUNT_SHADOW_RADIUS = 2;
 const INVADER_COUNT_MIN_SCALE = 0.45;
@@ -940,7 +938,6 @@ function InvaderFace({ card, danger, text, footerOnFront }: { card: InvaderCard;
   const fonts = invaderFonts(language);
   const current = cardDisplay === 'current';
   const extra = card.kind === 'xenoExtra';
-  const cutout = isInvaderCutout(card.zombie);
   const hasLevels = card.kind === 'xeno' || extra;
   const rule = !extra && footerOnFront ? text.footer : undefined;
   const number = card.id.slice(-3);
@@ -959,10 +956,8 @@ function InvaderFace({ card, danger, text, footerOnFront }: { card: InvaderCard;
   return (
     <View style={[styles.face, styles.invaderFace]} {...readerProps(text, announced)}>
       <Image source={INVADER_PARTS.background} style={styles.invaderLayer} resizeMode="stretch" />
-      {!cutout && <View style={styles.invaderBackdrop} />}
       <View style={styles.invaderArt}>
         <ZombieFigure subject={card.zombie} anchor="fill" />
-        {!cutout && <View style={styles.invaderArtTint} />}
       </View>
       <Image source={INVADER_PARTS.frame} style={styles.invaderLayer} resizeMode="stretch" />
       <Image source={INVADER_PARTS.hazardBand} style={styles.invaderHazard} resizeMode="stretch" />
@@ -2102,10 +2097,7 @@ function makeStyles(s: number) {
     fantasyBigLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 * s, minWidth: 0 },
     invaderFace: { backgroundColor: INVADER_COLORS.backdrop },
     invaderLayer: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
-    invaderBackdrop: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: INVADER_COLORS.backdrop, opacity: INVADER_BACKDROP_OPACITY },
     invaderArt: { position: 'absolute', top: '15%', bottom: '2%', left: '3%', right: '3%', overflow: 'hidden' },
-    // The official renders sit on a navy backdrop; a red veil makes them read like the printed card's red picture.
-    invaderArtTint: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: INVADER_COLORS.backdrop, opacity: INVADER_ART_VEIL_OPACITY },
     invaderHazard: { position: 'absolute', bottom: '1%', left: '5%', width: '90%', height: '8%' },
     invaderTitlePlate: { position: 'absolute', top: '1%', left: '3%', width: '94%', height: '16.5%' },
     // The red inside the plate's metal rim, measured on title-plate.png (760x190): x 53-700 (the notch for the badge
