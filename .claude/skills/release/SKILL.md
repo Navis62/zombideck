@@ -31,8 +31,9 @@ Depuis le dernier tag ou les 15 derniers commits : !`git log --oneline -15`
    the right number of Runners »).
 5. **Commande** à donner à l'utilisateur, dans un bloc à part :
    - OTA : `npx eas-cli@latest update --channel production --message "<message>"`
-   - Build : `npx eas-cli@latest build --platform android --profile production`, puis l'envoi au Play Store
-     (`npx eas-cli@latest submit --platform android`) ou depuis la console Play.
+   - Build : `npx eas-cli@latest build --platform android --profile production`, puis l'envoi à la main : télécharger
+     le `.aab` sur expo.dev, le déposer dans la console Play (Production, créer une version), coller les notes de
+     version de `store/listing.md`, envoyer en examen. Ne propose pas la commande d'envoi d'EAS (choix de l'utilisateur).
    Pour tester d'abord : même commande avec `--channel preview` (build `preview` installé en APK) : celle-là, tu
    peux la lancer après accord.
 6. Rends compte : OTA ou build et pourquoi, la liste des changements, la commande, et ce qu'il faut vérifier sur un
