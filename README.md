@@ -35,6 +35,7 @@ Unofficial companion app for Zombicide 2nd Edition: it replaces the physical zom
 - The drawn card is read out by screen readers (TalkBack, VoiceOver), rule included, without turning it over.
 - The discard pile can be browsed, most recent card first; reshuffling everything asks for a second tap.
 - Optional vibration on each draw; the app follows the device language until another one is chosen.
+- A web app as well, for iPhone and iPad players without the App Store and Android players who prefer it (`https://zombiedeck.expo.app`): added to the home screen it opens full screen and plays offline once loaded (a service worker keeps every card and picture), asks to be turned sideways when held upright (a browser cannot lock the orientation), and its About screen links to the Google Play app. No vibration on iPhone; new versions arrive once the app was closed.
 - Corrections to cards and translations ship over the air with EAS Update (`npx eas-cli@latest update --channel production`).
 
 ## Development
@@ -45,11 +46,14 @@ npx expo start     # dev server
 npm test           # game engine and deck data tests
 npm run typecheck
 npm run lint
+npm run build:web  # web app in dist/: Expo export, then the Workbox service worker
+npx eas-cli@latest deploy --prod   # publishes dist/ to https://zombiedeck.expo.app
 ```
 
 ## Project layout
 
 - `src/app/`: screens (Expo Router routes)
+- `public/`: copied as is into the web export: the page with its iOS home screen tags, the web app manifest and its icons; `workbox-config.js` sets what the service worker keeps offline
 - `src/components/`: card faces, card back, discard sheet, buttons, artwork, background and hazard stripes
 - `src/data/decks.ts`: cards transcribed from the physical decks
 - `src/data/fantasy.ts`: the fantasy era cards (Black Plague, Green Horde and their expansions), checked against the printed cards

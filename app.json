@@ -47,7 +47,12 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Zombie Deck",
+      "shortName": "Zombie Deck",
+      "themeColor": "#14130f",
+      "backgroundColor": "#14130f"
     },
     "plugins": [
       "expo-router",

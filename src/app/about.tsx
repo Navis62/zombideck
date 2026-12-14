@@ -12,6 +12,7 @@ const LINKS = {
   privacy: `${REPOSITORY}/blob/master/PRIVACY.md`,
   report: `${REPOSITORY}/issues`,
   support: 'https://buymeacoffee.com/navis62',
+  android: 'https://play.google.com/store/apps/details?id=com.navis62.zombiedeck',
 };
 
 const open = (url: string) => Linking.openURL(url).catch((error) => console.warn('Could not open', url, error));
@@ -35,6 +36,10 @@ export default function AboutScreen() {
         <ScrollView style={styles.column} contentContainerStyle={styles.content}>
           <Button label={t('about.privacy')} detail={t('about.privacyDetail')} onPress={() => open(LINKS.privacy)} />
           <Button label={t('about.report')} detail={t('about.reportDetail')} onPress={() => open(LINKS.report)} />
+          {/* The web app points Android players to the store app, which plays offline from the first launch. */}
+          {Platform.OS === 'web' && (
+            <Button label={t('about.android')} detail={t('about.androidDetail')} onPress={() => open(LINKS.android)} />
+          )}
           {/* The App Store only allows tips through in-app purchase: the link stays off iOS. */}
           {Platform.OS !== 'ios' && (
             <Button label={t('about.support')} detail={t('about.supportDetail')} onPress={() => open(LINKS.support)} />

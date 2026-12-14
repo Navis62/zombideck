@@ -2,9 +2,10 @@ import { useFonts } from 'expo-font';
 import { type ErrorBoundaryProps, SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { LandscapeHint } from '@/components/landscape-hint';
 import { AppProvider, useApp } from '@/game/store';
 import { deviceLanguage } from '@/i18n/device-language';
 import { translator } from '@/i18n/translations';
@@ -12,6 +13,12 @@ import { COLORS, FANTASY_FONT_FILES, INVADER_FONT_FILES, MARVEL_FONT_FILES, WEST
 
 // Splash stays up until the card fonts load, so no card flashes in a fallback face.
 SplashScreen.preventAutoHideAsync();
+
+// The web app plays offline through the service worker that `npm run build:web` writes next to the export. The dev
+// server has none, and a worker left over from a local test of the export would serve it stale files.
+if (Platform.OS === 'web' && !__DEV__ && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch((error) => console.warn('Could not register the service worker', error));
+}
 
 function Navigator() {
   const { t } = useApp();
@@ -47,6 +54,7 @@ export default function RootLayout() {
     <AppProvider>
       <StatusBar hidden />
       <Navigator />
+      <LandscapeHint />
     </AppProvider>
   );
 }
