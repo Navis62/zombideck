@@ -290,6 +290,7 @@ export const fr = {
   'game.shuffle': 'Tout remélanger',
   'game.reshuffled': 'Pioche vide : défausse remélangée.',
   'game.back': 'Menu',
+  'nav.back': 'Retour',
   'game.livingTeam': 'Équipe des Vivants',
   'game.zombieTeam': 'Équipe Zombie',
   'game.switchTeamHint': 'Affiche la pioche de cette équipe.',

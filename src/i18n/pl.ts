@@ -294,6 +294,7 @@ export const pl: Record<TranslationKey, string> = {
   'game.shuffle': 'Przetasuj wszystko',
   'game.reshuffled': 'Talia pusta: odrzucone karty przetasowane.',
   'game.back': 'Menu',
+  'nav.back': 'Wstecz',
   'game.livingTeam': 'Drużyna Żywych',
   'game.zombieTeam': 'Drużyna Zombie',
   'game.switchTeamHint': 'Pokazuje talię namnażania tej drużyny.',

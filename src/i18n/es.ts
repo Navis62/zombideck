@@ -292,6 +292,7 @@ export const es: Record<TranslationKey, string> = {
   'game.shuffle': 'Barajar todo',
   'game.reshuffled': 'Mazo vacío: descarte barajado.',
   'game.back': 'Menú',
+  'nav.back': 'Volver',
   'game.livingTeam': 'Equipo de los Vivos',
   'game.zombieTeam': 'Equipo Zombi',
   'game.switchTeamHint': 'Muestra el mazo de aparición de este equipo.',

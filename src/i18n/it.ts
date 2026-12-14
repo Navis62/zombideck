@@ -294,6 +294,7 @@ export const it: Record<TranslationKey, string> = {
   'game.shuffle': 'Rimescola tutto',
   'game.reshuffled': 'Mazzo esaurito: scarti rimescolati.',
   'game.back': 'Menu',
+  'nav.back': 'Indietro',
   'game.livingTeam': 'Squadra dei Vivi',
   'game.zombieTeam': 'Squadra Zombie',
   'game.switchTeamHint': 'Mostra il mazzo Generazione di questa squadra.',

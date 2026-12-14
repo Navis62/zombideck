@@ -292,6 +292,7 @@ export const en: Record<TranslationKey, string> = {
   'game.shuffle': 'Reshuffle all',
   'game.reshuffled': 'Deck empty: discard reshuffled.',
   'game.back': 'Menu',
+  'nav.back': 'Back',
   'game.livingTeam': 'Living Team',
   'game.zombieTeam': 'Zombie Team',
   'game.switchTeamHint': 'Shows this team’s spawn deck.',

@@ -292,6 +292,7 @@ export const uk: Record<TranslationKey, string> = {
   'game.shuffle': 'Перетасувати все',
   'game.reshuffled': 'Колода порожня: скид перетасовано.',
   'game.back': 'Меню',
+  'nav.back': 'Назад',
   'game.livingTeam': 'Команда живих',
   'game.zombieTeam': 'Команда зомбі',
   'game.switchTeamHint': 'Показує колоду появи цієї команди.',

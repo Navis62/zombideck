@@ -294,6 +294,7 @@ export const ru: Record<TranslationKey, string> = {
   'game.shuffle': 'Перемешать всё',
   'game.reshuffled': 'Колода закончилась: сброс перемешан.',
   'game.back': 'Меню',
+  'nav.back': 'Назад',
   'game.livingTeam': 'Команда живых',
   'game.zombieTeam': 'Команда зомби',
   'game.switchTeamHint': 'Показывает колоду появления этой команды.',

@@ -292,6 +292,7 @@ export const pt: Record<TranslationKey, string> = {
   'game.shuffle': 'Embaralhar tudo',
   'game.reshuffled': 'Baralho vazio: descarte embaralhado.',
   'game.back': 'Menu',
+  'nav.back': 'Voltar',
   'game.livingTeam': 'Equipe dos Vivos',
   'game.zombieTeam': 'Equipe Zumbi',
   'game.switchTeamHint': 'Mostra o baralho de invasão desta equipe.',

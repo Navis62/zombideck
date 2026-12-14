@@ -295,6 +295,7 @@ export const cs: Record<TranslationKey, string> = {
   'game.shuffle': 'Vše znovu zamíchat',
   'game.reshuffled': 'Balíček je prázdný: odhozené karty byly znovu zamíchány.',
   'game.back': 'Menu',
+  'nav.back': 'Zpět',
   'game.livingTeam': 'Tým živých',
   'game.zombieTeam': 'Tým zombie',
   'game.switchTeamHint': 'Zobrazí balíček oživení tohoto týmu.',

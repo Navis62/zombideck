@@ -292,6 +292,7 @@ export const de: Record<TranslationKey, string> = {
   'game.shuffle': 'Alles neu mischen',
   'game.reshuffled': 'Stapel leer: Ablage neu gemischt.',
   'game.back': 'Menü',
+  'nav.back': 'Zurück',
   'game.livingTeam': 'Team der Lebenden',
   'game.zombieTeam': 'Zombie-Team',
   'game.switchTeamHint': 'Zeigt den Erscheinen-Stapel dieses Teams.',

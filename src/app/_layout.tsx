@@ -1,19 +1,15 @@
 import { useFonts } from 'expo-font';
-import { type ErrorBoundaryProps, SplashScreen, Stack } from 'expo-router';
+import { type ErrorBoundaryProps, router, SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { LandscapeHint } from '@/components/landscape-hint';
 import { AppProvider, useApp } from '@/game/store';
 import { deviceLanguage } from '@/i18n/device-language';
 import { translator } from '@/i18n/translations';
-import { COLORS, FANTASY_FONT_FILES, INVADER_FONT_FILES, MARVEL_FONT_FILES, WESTERN_FONT_FILES } from '@/theme';
-
-// A screen opened straight from its address (a reload of the web app, a deep link) keeps the universe grid under it,
-// so its header has a back arrow: a home screen web app has no browser back button.
-export const unstable_settings = { anchor: 'index' };
+import { COLORS, FANTASY_FONT_FILES, PRESSED, INVADER_FONT_FILES, MARVEL_FONT_FILES, WESTERN_FONT_FILES } from '@/theme';
 
 // Splash stays up until the card fonts load, so no card flashes in a fallback face.
 SplashScreen.preventAutoHideAsync();
@@ -28,11 +24,24 @@ function Navigator() {
   const { t } = useApp();
   return (
     <Stack
-      screenOptions={{
+      screenOptions={({ navigation }) => ({
         headerStyle: { backgroundColor: COLORS.background },
         headerTintColor: COLORS.text,
         contentStyle: { backgroundColor: COLORS.background },
-      }}
+        // Our own arrow: the stock one is a picture of the navigation package, which the web app host does not serve.
+        // A screen opened straight from its address has nothing under it, so the arrow leads to the universe grid.
+        headerLeft: () => (
+          <Pressable
+            onPress={() => (navigation.canGoBack() ? navigation.goBack() : router.replace('/'))}
+            style={({ pressed }) => [styles.back, pressed && PRESSED]}
+            accessibilityRole="button"
+            accessibilityLabel={t('nav.back')}
+            hitSlop={BACK_HIT_SLOP}
+          >
+            <Text style={styles.backArrow}>←</Text>
+          </Pressable>
+        ),
+      })}
     >
       <Stack.Screen name="index" options={{ title: t('appName'), headerShown: false }} />
       <Stack.Screen name="menu" options={{ title: t('appName'), headerShown: false }} />
@@ -78,7 +87,12 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   );
 }
 
+const BACK_HIT_SLOP = 12;
+const BACK_ARROW_SIZE = 26;
+
 const styles = StyleSheet.create({
+  back: { paddingHorizontal: 8, marginRight: 8 },
+  backArrow: { color: COLORS.text, fontSize: BACK_ARROW_SIZE, fontWeight: '700' },
   error: { flex: 1, backgroundColor: COLORS.background, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   errorTitle: { color: COLORS.text, fontSize: 20, fontWeight: '800' },
   errorText: { color: COLORS.text, fontSize: 15, textAlign: 'center' },
