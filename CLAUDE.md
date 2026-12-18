@@ -32,4 +32,4 @@ npx expo install <paquet>   # jamais npm install <paquet>
 - Règles détaillées par zone : `.claude/rules/` (chargées selon les fichiers touchés).
 - Agents : `zd-architect` (conception, lecture seule), `zd-engine` (moteur, sauvegarde), `zd-content` (cartes,
   extensions, traductions), `zd-ui` (écrans), `zd-tester`, `zd-reviewer` (relecture, lecture seule).
-- Skills : `/check`, `/add-expansion`, `/add-language`, `/release`, `/livrer`, `/ub-mode`, `/tech-debt-audit`.
+- Skills : `/check`, `/add-expansion`, `/add-language`, `/release`, `/livrer`, `/debug`, `/ub-mode`, `/tech-debt-audit`.
